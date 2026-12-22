@@ -45,6 +45,15 @@ export const perfumeSchema = z.object({
 
 export type PerfumeValues = z.infer<typeof perfumeSchema>
 
+/** Quita la marca si el nombre la repite: "Kevin" + "Kevin Black" → "Black". */
+export function stripBrand(marca: string, nombre: string): string {
+  const brand = `${marca.trim()} `
+  const name = nombre.trim()
+  return brand.trim() && normalize(name).startsWith(normalize(brand) + ' ')
+    ? name.slice(brand.length).trim()
+    : name
+}
+
 type Identity = { marca: string; nombre: string; concentracion: string }
 
 /**
@@ -53,7 +62,7 @@ type Identity = { marca: string; nombre: string; concentracion: string }
  * si una no se conoce, se considera el mismo.
  */
 export function isSamePerfume(a: Identity, b: Identity): boolean {
-  const key = (p: Identity) => normalize(`${p.marca} ${p.nombre}`)
+  const key = (p: Identity) => normalize(`${p.marca} ${stripBrand(p.marca, p.nombre)}`)
   if (!a.marca.trim() || !a.nombre.trim() || key(a) !== key(b)) return false
   return !a.concentracion || !b.concentracion || a.concentracion === b.concentracion
 }

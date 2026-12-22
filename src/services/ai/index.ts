@@ -3,7 +3,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { es } from '../../i18n/es.ts'
-import { CONCENTRATIONS, FAMILIES, INTENSITIES } from '../../lib/perfume.ts'
+import { CONCENTRATIONS, FAMILIES, INTENSITIES, stripBrand } from '../../lib/perfume.ts'
 import { compressImage } from '../image.ts'
 import { supabase } from '../supabase.ts'
 
@@ -47,5 +47,6 @@ export async function readLabel(file: File): Promise<Result> {
   const reading = labelSchema.safeParse(data)
   if (!reading.success) return { error: errors.generic }
   if (!reading.data.encontrado) return { error: errors.notFound }
-  return { data: reading.data }
+  const { marca, nombre } = reading.data
+  return { data: { ...reading.data, nombre: stripBrand(marca, nombre) } }
 }

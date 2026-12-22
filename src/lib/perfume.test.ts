@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { isSamePerfume, normalize, parseAccords, perfumeSchema } from './perfume.ts'
+import {
+  isSamePerfume,
+  normalize,
+  stripBrand,
+  parseAccords,
+  perfumeSchema,
+} from './perfume.ts'
 
 const valid = {
   marca: ' Lattafa ',
@@ -37,5 +43,13 @@ describe('perfumes', () => {
     expect(isSamePerfume(read, saved)).toBe(true)
     expect(isSamePerfume({ ...read, concentracion: 'Parfum' }, saved)).toBe(false)
     expect(isSamePerfume({ ...read, nombre: 'Red' }, saved)).toBe(false)
+  })
+
+  it('quita la marca repetida en el nombre', () => {
+    expect(stripBrand('Kevin', 'Kevin Black')).toBe('Black')
+    expect(stripBrand('Kevin', 'Kevingston')).toBe('Kevingston')
+    expect(stripBrand('Kevin', 'Kevin')).toBe('Kevin')
+    const saved = { marca: 'Kevin', nombre: 'Black', concentracion: '' }
+    expect(isSamePerfume({ ...saved, nombre: 'KEVIN Black' }, saved)).toBe(true)
   })
 })
