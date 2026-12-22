@@ -46,8 +46,8 @@ export const es = {
   legal: {
     updated: 'Última actualización: 22 de diciembre de 2026',
     back: 'Volver',
-    contact: 'Contacto del autor',
-    contactUrl: 'https://github.com/SantinoGaldin1',
+    contactTitle: '¿Tenés alguna duda?',
+    contactEmail: 'santugaldin8@gmail.com',
     privacy: {
       title: 'Política de privacidad',
       sections: [
@@ -73,7 +73,7 @@ export const es = {
         },
         {
           heading: 'Tus derechos',
-          body: 'Podés pedir ver, corregir o borrar tus datos contactando al autor. No publiques datos personales en ese pedido.',
+          body: 'Podés pedir ver, corregir o borrar tus datos escribiendo al email de contacto.',
         },
       ],
     },
