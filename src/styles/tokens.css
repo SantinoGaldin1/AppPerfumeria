@@ -1,0 +1,31 @@
+:root {
+  --bg-primary: #111113;
+  --bg-card: #1a1a1e;
+  --bg-elevated: #26262b;
+  --border-soft: #33333a;
+  --accent-purple: #5b5bd6;
+  --accent-purple-soft: #8e8ef0;
+  --accent-gold: #c9a24b;
+  --accent-gold-light: #e6c77a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+
+  --font-title: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+
+  --radius-md: 1rem;
+  --radius-full: 999px;
+
+  --app-max-width: 430px;
+}
