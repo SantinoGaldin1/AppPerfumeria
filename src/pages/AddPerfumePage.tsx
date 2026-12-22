@@ -35,11 +35,13 @@ export function AddPerfumePage() {
   const owned = useLoad(listCollection)?.data
 
   const [photo, setPhoto] = useState('')
-  // Libera la memoria de la foto anterior al cambiarla o salir
-  useEffect(() => () => URL.revokeObjectURL(photo), [photo])
+  // Cada paso empieza desde arriba: en el celular la pantalla podía quedar scrolleada
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [step.name])
 
   async function analyze(file: File) {
-    setPhoto(URL.createObjectURL(file))
+    setPhoto('')
     setStep({ name: 'analyzing' })
     // Si algo falla, se vuelve a la foto: la carga manual sigue disponible
     const result = await readLabel(file).catch(() => ({ error: t.errors.generic }))
@@ -47,6 +49,7 @@ export function AddPerfumePage() {
       setStep({ name: 'photo', error: result.error })
       return
     }
+    setPhoto(result.photo)
     // Avisar ya, antes de mostrar el formulario
     const match = owned?.find((item) => isSamePerfume(result.data, item.perfumes))
     if (match) {
@@ -88,6 +91,10 @@ export function AddPerfumePage() {
         <p className="analyzing" role="status">
           {t.analyzing}
         </p>
+      )}
+
+      {photo && (step.name === 'owned' || (step.name === 'form' && step.reading)) && (
+        <img className="result-photo" src={photo} alt={es.confirm.photoAlt} />
       )}
 
       {step.name === 'owned' && (

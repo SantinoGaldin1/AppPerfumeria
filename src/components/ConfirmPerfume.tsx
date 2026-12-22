@@ -9,7 +9,7 @@ const t = es.confirm
 
 type Props = {
   perfume: CatalogPerfume
-  /** URL local de la foto que sacó el usuario */
+  /** La foto que sacó el usuario, recortada al frasco */
   photo: string
   position: number
   total: number
@@ -45,7 +45,7 @@ export function ConfirmPerfume(props: Props) {
     <div className="confirm">
       {total > 1 && <p className="confirm__count">{t.count(position, total)}</p>}
       <h2>{t.title}</h2>
-      <img className="confirm__photo" src={photo} alt={t.photoAlt} />
+      <img className="result-photo" src={photo} alt={t.photoAlt} />
       <div className="card confirm__card">
         <span data-family={perfume.familias[0]}>
           <BottleIllustration />

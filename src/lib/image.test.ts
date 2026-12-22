@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitSize } from './image.ts'
+import { cropBox, fitSize } from './image.ts'
 
 describe('fitSize', () => {
   it('reduce manteniendo la proporción, vertical u horizontal', () => {
@@ -9,5 +9,23 @@ describe('fitSize', () => {
 
   it('no agranda una foto chica', () => {
     expect(fitSize(640, 480, 1280)).toEqual({ width: 640, height: 480 })
+  })
+})
+
+describe('cropBox', () => {
+  it('recorta alrededor del frasco dejando margen', () => {
+    expect(cropBox([100, 300, 900, 700], 1000, 1000)).toEqual({
+      x: 268,
+      y: 36,
+      width: 464,
+      height: 928,
+    })
+  })
+
+  it('usa la foto entera si la caja no sirve', () => {
+    const full = { x: 0, y: 0, width: 800, height: 600 }
+    expect(cropBox([], 800, 600)).toEqual(full)
+    expect(cropBox([900, 300, 100, 700], 800, 600)).toEqual(full)
+    expect(cropBox([0, 0, 5000, 10], 800, 600)).toEqual(full)
   })
 })
