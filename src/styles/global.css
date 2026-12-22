@@ -114,6 +114,17 @@ button:disabled {
   cursor: default;
 }
 
+/* ---------- Privacidad y términos ---------- */
+
+.legal h2 {
+  font-size: var(--fs-lg);
+}
+
+.legal p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
 /* ---------- Pantallas de cuenta ---------- */
 
 .auth {
@@ -164,4 +175,14 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.auth__legal {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Enlaces dentro de una oración: sin la altura de botón */
+.auth__legal a {
+  display: inline;
 }

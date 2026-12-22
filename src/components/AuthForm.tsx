@@ -12,6 +12,8 @@ type Props<T> = {
   fields: Field[]
   schema: z.ZodType<T>
   onSubmit: (values: T) => Promise<Result>
+  /** Contenido entre el formulario y los enlaces (ej: botón de Google) */
+  extra?: ReactNode
   /** Enlaces debajo del botón */
   children?: ReactNode
 }
@@ -68,6 +70,7 @@ export function AuthForm<T>(props: Props<T>) {
           {sending ? es.auth.loading : props.submitLabel}
         </button>
       </form>
+      {props.extra}
       <nav>{props.children}</nav>
     </main>
   )
