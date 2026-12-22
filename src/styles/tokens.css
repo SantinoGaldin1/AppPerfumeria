@@ -1,17 +1,17 @@
 :root {
-  --bg-primary: #111113;
-  --bg-card: #1a1a1e;
-  --bg-elevated: #26262b;
-  --border-soft: #33333a;
-  --accent-purple: #5b5bd6;
-  --accent-purple-soft: #8e8ef0;
+  --bg-primary: #0e0a14;
+  --bg-card: #1a1325;
+  --bg-elevated: #2a1f3d;
+  --border-soft: #2a1f3d;
+  --accent-purple: #6d3fc0;
+  --accent-purple-soft: #8b5cf6;
   --accent-gold: #c9a24b;
   --accent-gold-light: #e6c77a;
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
+  --text-primary: #f5f0e8;
+  --text-secondary: #a89fb5;
 
-  --font-title: system-ui, sans-serif;
-  --font-body: system-ui, sans-serif;
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
   --fs-sm: 0.875rem;
   --fs-md: 1rem;

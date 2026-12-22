@@ -1,7 +1,7 @@
-# saas-mobile-starter
+# Perfumería IA
 
-Plantilla base para apps web mobile-first: React, TypeScript estricto y Vite, con
-ESLint, Prettier, Vitest, CI en GitHub Actions y Dependabot.
+App web mobile-first para tu colección de perfumes: identifica cada frasco a partir de una
+foto y recomienda cuál usar según el clima y la ocasión. En desarrollo.
 
 ## Uso
 
