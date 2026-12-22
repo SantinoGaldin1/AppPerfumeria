@@ -1,7 +1,9 @@
+# Dependabot: propone actualizaciones de dependencias contra la rama dev.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule:
       interval: weekly
     groups:
@@ -9,5 +11,6 @@ updates:
         patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: monthly
