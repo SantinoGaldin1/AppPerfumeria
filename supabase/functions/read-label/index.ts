@@ -5,10 +5,8 @@ import { withSupabase } from 'npm:@supabase/server@1'
 import { z } from 'npm:zod@4'
 import { CONCENTRATIONS, FAMILIES, INTENSITIES } from '../_shared/lists.ts'
 
-// Reconocer un frasco es más difícil que leer texto: la búsqueda prueba primero un
-// modelo más capaz y, si falla o no tiene cuota, usa el liviano
-const LITE = 'gemini-3.5-flash-lite'
-const MODELS = { label: [LITE], search: ['gemini-3.8-flash', LITE] }
+// Modelo liviano en los dos modos: es el que tiene más cuota gratuita
+const MODEL = 'gemini-3.5-flash-lite'
 // Máximos por usuario y por día, para cuidar la cuota gratuita.
 // Valores de prueba: antes de pasar a main van 20 lecturas y 3 búsquedas
 const MODES = {
@@ -85,7 +83,7 @@ ${PHOTO_RULES}`,
 
 const fail = (code: string, status: number) => Response.json({ code }, { status })
 
-async function askGemini(mode: keyof typeof MODES, image: string, model: string) {
+async function askGemini(mode: keyof typeof MODES, image: string) {
   const schema = mode === 'label' ? labelSchema : searchSchema
   const response = await fetch(
     'https://generativelanguage.googleapis.com/v1beta/interactions',
@@ -96,7 +94,7 @@ async function askGemini(mode: keyof typeof MODES, image: string, model: string)
         'x-goog-api-key': Deno.env.get('GEMINI_API_KEY')!,
       },
       body: JSON.stringify({
-        model,
+        model: MODEL,
         store: false, // no guardar la foto ni la respuesta en Google
         input: [
           { type: 'text', text: PROMPTS[mode] },
@@ -123,17 +121,6 @@ async function askGemini(mode: keyof typeof MODES, image: string, model: string)
   return schema.parse(JSON.parse(text))
 }
 
-async function askWithFallback(mode: keyof typeof MODES, image: string) {
-  const [model, fallback] = MODELS[mode]
-  try {
-    return await askGemini(mode, image, model)
-  } catch (cause) {
-    if (!fallback) throw cause
-    console.error(model, cause)
-    return askGemini(mode, image, fallback)
-  }
-}
-
 export default {
   fetch: withSupabase({ auth: 'user' }, async (request, context) => {
     const body = requestSchema.safeParse(await request.json().catch(() => null))
@@ -153,7 +140,7 @@ export default {
     if (!allowed) return fail('daily_limit', 429)
 
     try {
-      return Response.json(await askWithFallback(mode, image))
+      return Response.json(await askGemini(mode, image))
     } catch (cause) {
       console.error(cause)
       const quota = cause instanceof Error && cause.message === 'quota'
