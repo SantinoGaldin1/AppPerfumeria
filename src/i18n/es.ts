@@ -126,6 +126,9 @@ export const es = {
     analyzing: 'Leyendo la etiqueta…',
     review: 'Esto es lo que leyó la IA. Puede equivocarse: revisalo antes de guardar.',
     retry: 'Usar otra foto',
+    owned: 'Ya tenés este perfume en tu colección.',
+    seeOwned: 'Ver el que tengo',
+    addAnyway: 'Es otra versión, cargarlo igual',
     errors: {
       badImage: 'No pudimos abrir esa imagen. Probá con otra.',
       notFound: 'No pudimos reconocer el perfume. Probá con otra foto o cargalo a mano.',

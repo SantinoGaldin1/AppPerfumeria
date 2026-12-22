@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
 import {
   CONCENTRATIONS,
   FAMILIES,
   INTENSITIES,
+  isSamePerfume,
   perfumeSchema,
   type PerfumeValues,
 } from '../lib/perfume.ts'
@@ -16,16 +18,36 @@ type Props = {
   defaults?: Partial<CollectionItem['perfumes']>
   /** false: solo se puede cambiar la nota (perfume de otro usuario) */
   canEditPerfume: boolean
+  /** Para avisar mientras se escribe que ese perfume ya está en la colección */
+  owned?: CollectionItem[]
   /** Devuelve el mensaje de error, o null si guardó */
   onSubmit: (values: PerfumeValues) => Promise<string | null>
 }
 
 const t = es.perfume
 
-export function PerfumeForm({ item, defaults, canEditPerfume, onSubmit }: Props) {
+export function PerfumeForm({ item, defaults, owned, canEditPerfume, onSubmit }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const perfume = item?.perfumes ?? defaults
+
+  const findOwned = (marca: string, nombre: string, concentracion: string) =>
+    owned?.find((other) =>
+      isSamePerfume({ marca, nombre, concentracion }, other.perfumes),
+    )
+  const [duplicate, setDuplicate] = useState(() =>
+    findOwned(
+      defaults?.marca ?? '',
+      defaults?.nombre ?? '',
+      defaults?.concentracion ?? '',
+    ),
+  )
+
+  function handleChange(event: FormEvent<HTMLFormElement>) {
+    const data = new FormData(event.currentTarget)
+    const text = (name: string) => String(data.get(name) ?? '')
+    setDuplicate(findOwned(text('marca'), text('nombre'), text('concentracion')))
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -56,7 +78,7 @@ export function PerfumeForm({ item, defaults, canEditPerfume, onSubmit }: Props)
   }
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form className="form" onSubmit={handleSubmit} onChange={handleChange} noValidate>
       {!canEditPerfume && <p>{t.sharedNotice}</p>}
       <fieldset className="form__group" disabled={!canEditPerfume}>
         <label>
@@ -119,6 +141,12 @@ export function PerfumeForm({ item, defaults, canEditPerfume, onSubmit }: Props)
           defaultValue={item?.nota_personal ?? ''}
         />
       </label>
+      {duplicate && (
+        <p className="card" role="status">
+          {es.photo.owned}{' '}
+          <Link to={`/perfume/${duplicate.id}`}>{es.photo.seeOwned}</Link>
+        </p>
+      )}
       {error && (
         <p className="auth__error" role="alert">
           {error}

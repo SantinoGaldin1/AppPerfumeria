@@ -44,3 +44,16 @@ export const perfumeSchema = z.object({
 })
 
 export type PerfumeValues = z.infer<typeof perfumeSchema>
+
+type Identity = { marca: string; nombre: string; concentracion: string }
+
+/**
+ * ¿Son el mismo perfume? Se compara marca y nombre juntos, porque la IA a veces
+ * reparte distinto las palabras. Dos concentraciones distintas son dos perfumes;
+ * si una no se conoce, se considera el mismo.
+ */
+export function isSamePerfume(a: Identity, b: Identity): boolean {
+  const key = (p: Identity) => normalize(`${p.marca} ${p.nombre}`)
+  if (!a.marca.trim() || !a.nombre.trim() || key(a) !== key(b)) return false
+  return !a.concentracion || !b.concentracion || a.concentracion === b.concentracion
+}

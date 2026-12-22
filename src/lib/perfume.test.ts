@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalize, parseAccords, perfumeSchema } from './perfume.ts'
+import { isSamePerfume, normalize, parseAccords, perfumeSchema } from './perfume.ts'
 
 const valid = {
   marca: ' Lattafa ',
@@ -29,5 +29,13 @@ describe('perfumes', () => {
   it('exige marca, familia e intensidad', () => {
     for (const change of [{ marca: '  ' }, { familias: [] }, { intensidad: undefined }])
       expect(perfumeSchema.safeParse({ ...valid, ...change }).success).toBe(false)
+  })
+
+  it('reconoce un repetido aunque cambien tildes o falte la concentración', () => {
+    const saved = { marca: 'Kevin', nombre: 'Black', concentracion: 'Eau de Toilette' }
+    const read = { marca: 'KEVIN', nombre: ' black ', concentracion: '' }
+    expect(isSamePerfume(read, saved)).toBe(true)
+    expect(isSamePerfume({ ...read, concentracion: 'Parfum' }, saved)).toBe(false)
+    expect(isSamePerfume({ ...read, nombre: 'Red' }, saved)).toBe(false)
   })
 })
