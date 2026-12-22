@@ -18,6 +18,7 @@ const labelSchema = z.object({
   intensidad: z.enum(INTENSITIES),
   // Si el backend no la manda, se muestra la foto sin recortar
   caja: z.array(z.number()).default([]),
+  giro: z.enum(['0', '90', '180', '270']).default('0'),
 })
 
 export type LabelReading = z.infer<typeof labelSchema>
@@ -51,8 +52,10 @@ export async function readLabel(file: File): Promise<Result> {
   if (!reading.success) return { error: errors.generic }
   if (!reading.data.encontrado) return { error: errors.notFound }
   const { marca, nombre } = reading.data
-  const photo = await cropPhoto(image, reading.data.caja).catch(
-    () => `data:image/jpeg;base64,${image}`,
-  )
+  const photo = await cropPhoto(
+    image,
+    reading.data.caja,
+    Number(reading.data.giro),
+  ).catch(() => `data:image/jpeg;base64,${image}`)
   return { data: { ...reading.data, nombre: stripBrand(marca, nombre) }, photo }
 }
