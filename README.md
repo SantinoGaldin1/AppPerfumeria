@@ -1,7 +1,9 @@
-# Perfumería IA
+# FragApp
 
 App web mobile-first para tu colección de perfumes: identifica cada frasco a partir de una
 foto y recomienda cuál usar según el clima y la ocasión. En desarrollo.
+
+**Demo:** https://fragapp.pages.dev
 
 ## Uso
 
@@ -34,13 +36,12 @@ npm run dev
 - `dev`: acá llegan primero los cambios. Se prueban localmente con `npm run dev`.
 - `main`: versión publicada.
 
-## Deploy (Cloudflare Workers)
+## Deploy (Cloudflare Pages)
 
-La configuración está en `wrangler.jsonc`. En el panel de Cloudflare, con este repositorio
-conectado:
+Configuración del proyecto conectado a este repositorio:
 
 | Campo | Valor |
 | --- | --- |
 | Rama de producción | `main` |
 | Comando de build | `npm run build` |
-| Comando de deploy | `npx wrangler deploy` |
+| Carpeta de salida | `dist` |

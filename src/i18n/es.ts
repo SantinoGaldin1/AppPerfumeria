@@ -3,7 +3,7 @@
  * Los componentes no escriben texto propio: lo leen de acá.
  */
 export const es = {
-  appName: 'Perfumería IA',
+  appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
   comingSoon: 'Muy pronto',
 } as const
