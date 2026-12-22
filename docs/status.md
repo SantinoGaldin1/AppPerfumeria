@@ -9,14 +9,15 @@
 
 ## Sigue
 
-- Pasos 4 y 5 hechos y probados por el autor en PC y celular (en `dev`, no en `main`).
-- A verificar: que la IA enderece bien la foto (hay botón para girar a mano).
-- Después: paso 6, "Buscar con IA" con candidatos (reutiliza la pantalla "¿Es este?").
+- Pasos 4 y 5 hechos (en `main`).
+- Paso 6 ("Buscar con IA"): código en `dev`. Falta aplicar la migración `ai_search`,
+  publicar `read-label` y probar con frascos reales.
+- Después: paso 7, clima con Open-Meteo.
 
 ## Pendientes anotados
 
-- **Antes del próximo PR a `main`:** volver `DAILY_LIMIT` de 50 a 20 en `read-label` (está
-  en 50 solo para las pruebas del autor) y volver a publicar la función.
+- **Antes del próximo PR a `main`:** en `read-label`, volver los límites de prueba
+  (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
 
 - Eliminar cuenta (Edge Function con la clave secreta).
 - Filtros por familia en la colección (wireframe 01).

@@ -4,10 +4,16 @@ import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { ResultPhoto } from '../components/ResultPhoto.tsx'
+import { SearchCard } from '../components/SearchCard.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { cropPhoto } from '../services/image.ts'
-import { readLabel, type LabelReading } from '../services/ai/index.ts'
+import {
+  readLabel,
+  searchPerfume,
+  type Candidate,
+  type LabelReading,
+} from '../services/ai/index.ts'
 import { isSamePerfume } from '../lib/perfume.ts'
 import {
   addPerfume,
@@ -21,7 +27,9 @@ const t = es.photo
 
 type Step =
   | { name: 'photo'; error?: string }
-  | { name: 'analyzing' }
+  | { name: 'analyzing'; message: string }
+  // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo
+  | { name: 'candidates'; list: Candidate[]; index: number; reading?: LabelReading }
   | { name: 'owned'; reading: LabelReading; itemId: string }
   // Ya está en el catálogo: se pregunta antes de agregarlo
   | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[]; index: number }
@@ -37,6 +45,8 @@ export function AddPerfumePage() {
   const owned = useLoad(listCollection)?.data
 
   const [photo, setPhoto] = useState('')
+  // Se guarda la última foto para buscar con IA sin tener que sacarla de nuevo
+  const [file, setFile] = useState<File>()
   // Cada paso empieza desde arriba: en el celular la pantalla podía quedar scrolleada
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -47,11 +57,33 @@ export function AddPerfumePage() {
     setPhoto(await cropPhoto(photo.split(',')[1], [], 90))
   }
 
-  async function analyze(file: File) {
+  function restart() {
     setPhoto('')
-    setStep({ name: 'analyzing' })
+    setFile(undefined)
+    setStep({ name: 'photo' })
+  }
+
+  async function search(picked: File, reading?: LabelReading) {
+    setFile(picked)
+    setPhoto('')
+    setStep({ name: 'analyzing', message: t.searching })
+    const result = await searchPerfume(picked).catch(() => ({
+      error: t.errors.generic,
+    }))
+    if (!('data' in result)) {
+      setStep({ name: 'photo', error: result.error })
+      return
+    }
+    setPhoto(result.photo)
+    setStep({ name: 'candidates', list: result.data, index: 0, reading })
+  }
+
+  async function analyze(picked: File) {
+    setFile(picked)
+    setPhoto('')
+    setStep({ name: 'analyzing', message: t.analyzing })
     // Si algo falla, se vuelve a la foto: la carga manual sigue disponible
-    const result = await readLabel(file).catch(() => ({ error: t.errors.generic }))
+    const result = await readLabel(picked).catch(() => ({ error: t.errors.generic }))
     if (!('data' in result)) {
       setStep({ name: 'photo', error: result.error })
       return
@@ -91,16 +123,17 @@ export function AddPerfumePage() {
           >
             {t.manual}
           </button>
+          <SearchCard file={file} onSearch={search} />
         </>
       )}
 
       {step.name === 'analyzing' && (
         <p className="analyzing" role="status">
-          {t.analyzing}
+          {step.message}
         </p>
       )}
 
-      {photo && (step.name === 'owned' || (step.name === 'form' && step.reading)) && (
+      {photo && (step.name === 'owned' || step.name === 'form') && (
         <ResultPhoto photo={photo} onRotate={rotate} />
       )}
 
@@ -115,11 +148,7 @@ export function AddPerfumePage() {
           <Link className="button-primary" to={`/perfume/${step.itemId}`}>
             {t.seeOwned}
           </Link>
-          <button
-            className="button-secondary"
-            type="button"
-            onClick={() => setStep({ name: 'photo' })}
-          >
+          <button className="button-secondary" type="button" onClick={restart}>
             {t.retry}
           </button>
           <button
@@ -156,6 +185,36 @@ export function AddPerfumePage() {
         />
       )}
 
+      {step.name === 'candidates' && (
+        <ConfirmPerfume
+          key={step.index}
+          perfume={step.list[step.index]}
+          notice={
+            owned?.some((item) => isSamePerfume(step.list[step.index], item.perfumes))
+              ? t.owned
+              : undefined
+          }
+          photo={photo}
+          onRotate={rotate}
+          position={step.index + 1}
+          total={step.list.length}
+          onYes={async () => {
+            const values = { ...step.list[step.index], nota_personal: '' }
+            const error = await addPerfume(values, 'estimado_ia')
+            if (!error) await navigate('/')
+            return error
+          }}
+          onNo={() =>
+            setStep(
+              step.index + 1 < step.list.length
+                ? { ...step, index: step.index + 1 }
+                : { name: 'form', reading: step.reading },
+            )
+          }
+          onManual={() => setStep({ name: 'form', reading: step.reading })}
+        />
+      )}
+
       {step.name === 'form' && (
         <>
           {step.reading && <p className="card">{t.review}</p>}
@@ -170,11 +229,16 @@ export function AddPerfumePage() {
               return error
             }}
           />
-          <button
-            className="link-button"
-            type="button"
-            onClick={() => setStep({ name: 'photo' })}
-          >
+          {file && (
+            <button
+              className="link-button"
+              type="button"
+              onClick={() => search(file, step.reading)}
+            >
+              {t.notThis}
+            </button>
+          )}
+          <button className="link-button" type="button" onClick={restart}>
             {t.retry}
           </button>
         </>

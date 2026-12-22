@@ -10,3 +10,5 @@ Fecha: 2026-12-22
 - Los datos que completa la IA se guardan como `estimado_ia` y `sin_verificar`.
 - La IA devuelve además dónde está el frasco, y la app recorta la foto en el celular.
 - Cuota gratuita vista en AI Studio el 2026-12-22: 500 pedidos por día y 15 por minuto.
+- "Buscar con IA" es un segundo modo de la misma función, con el mismo modelo y su propio
+  límite diario (`busquedas_ia`). Si reconoce poco, se prueba un modelo más potente.

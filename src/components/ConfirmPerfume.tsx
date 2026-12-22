@@ -9,7 +9,12 @@ import { ResultPhoto } from './ResultPhoto.tsx'
 const t = es.confirm
 
 type Props = {
-  perfume: CatalogPerfume
+  perfume: Pick<
+    CatalogPerfume,
+    'marca' | 'nombre' | 'concentracion' | 'familias' | 'acordes' | 'intensidad'
+  >
+  /** Aviso sobre este candidato, por ejemplo que ya está en la colección */
+  notice?: string
   /** La foto que sacó el usuario, recortada al frasco */
   photo: string
   onRotate: () => void
@@ -24,6 +29,7 @@ type Props = {
 /** "¿Es este tu perfume?" (wireframe 02). */
 export function ConfirmPerfume(props: Props) {
   const { perfume, photo, onRotate, position, total, onYes, onNo, onManual } = props
+  const { notice } = props
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const tags = perfume.acordes.length
@@ -61,6 +67,7 @@ export function ConfirmPerfume(props: Props) {
           ))}
         </ul>
         <IntensityBar intensity={perfume.intensidad} />
+        {notice && <p role="status">{notice}</p>}
       </div>
       <a
         className="button-secondary confirm__button"

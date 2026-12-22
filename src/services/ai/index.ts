@@ -3,32 +3,52 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { es } from '../../i18n/es.ts'
-import { CONCENTRATIONS, FAMILIES, INTENSITIES, stripBrand } from '../../lib/perfume.ts'
+import {
+  CONCENTRATIONS,
+  FAMILIES,
+  INTENSITIES,
+  perfumeSchema,
+  stripBrand,
+  type PerfumeValues,
+} from '../../lib/perfume.ts'
 import { degreesToUpright, DIRECTIONS } from '../../lib/image.ts'
 import { compressImage, cropPhoto } from '../image.ts'
 import { supabase } from '../supabase.ts'
 
 // La respuesta del backend es un dato externo: se valida
-const labelSchema = z.object({
-  encontrado: z.boolean(),
+const perfumeFields = {
   marca: z.string(),
   nombre: z.string(),
   concentracion: z.enum(['', ...CONCENTRATIONS]),
   familias: z.array(z.enum(FAMILIES)),
   acordes: z.array(z.string()),
   intensidad: z.enum(INTENSITIES),
-  // Si el backend no la manda, se muestra la foto sin recortar
+}
+const photoFields = {
+  // Si el backend no los manda, se muestra la foto tal cual
   caja: z.array(z.number()).default([]),
   orientacion: z.enum(DIRECTIONS).default('arriba'),
+}
+const labelSchema = z.object({
+  encontrado: z.boolean(),
+  ...perfumeFields,
+  ...photoFields,
+})
+const searchSchema = z.object({
+  candidatos: z.array(z.object(perfumeFields)),
+  ...photoFields,
 })
 
 export type LabelReading = z.infer<typeof labelSchema>
+/** Un perfume propuesto por la búsqueda, ya validado para guardarlo. */
+export type Candidate = Omit<PerfumeValues, 'nota_personal'>
 /** photo: la foto recortada al frasco, para mostrarla */
-type Result = { data: LabelReading; photo: string } | { error: string }
+type Result<T> = { data: T; photo: string } | { error: string }
 
 const { errors } = es.photo
 
-export async function readLabel(file: File): Promise<Result> {
+/** Comprime la foto y se la manda al backend en el modo pedido. */
+async function ask(mode: 'label' | 'search', file: File) {
   let image: string
   try {
     image = await compressImage(file)
@@ -37,26 +57,62 @@ export async function readLabel(file: File): Promise<Result> {
   }
 
   const { data, error } = await supabase.functions.invoke('read-label', {
-    body: { image },
+    body: { mode, image },
   })
-  if (error) {
-    const body =
-      error instanceof FunctionsHttpError
-        ? await error.context.json().catch(() => null)
-        : null
-    if (body?.code === 'daily_limit') return { error: errors.dailyLimit }
-    if (body?.code === 'quota') return { error: errors.quota }
-    return { error: errors.generic }
-  }
+  if (!error) return { data: data as unknown, image }
 
-  const reading = labelSchema.safeParse(data)
+  const body =
+    error instanceof FunctionsHttpError
+      ? await error.context.json().catch(() => null)
+      : null
+  if (body?.code === 'daily_limit') {
+    return { error: mode === 'label' ? errors.dailyLimit : errors.searchLimit }
+  }
+  if (body?.code === 'quota') return { error: errors.quota }
+  return { error: errors.generic }
+}
+
+/** Recorta y endereza la foto; si algo falla, se muestra como llegó. */
+function preparePhoto(
+  image: string,
+  { caja, orientacion }: { caja: number[]; orientacion: (typeof DIRECTIONS)[number] },
+) {
+  return cropPhoto(image, caja, degreesToUpright(orientacion)).catch(
+    () => `data:image/jpeg;base64,${image}`,
+  )
+}
+
+export async function readLabel(file: File): Promise<Result<LabelReading>> {
+  const response = await ask('label', file)
+  if ('error' in response) return { error: response.error! }
+
+  const reading = labelSchema.safeParse(response.data)
   if (!reading.success) return { error: errors.generic }
   if (!reading.data.encontrado) return { error: errors.notFound }
   const { marca, nombre } = reading.data
-  const photo = await cropPhoto(
-    image,
-    reading.data.caja,
-    degreesToUpright(reading.data.orientacion),
-  ).catch(() => `data:image/jpeg;base64,${image}`)
-  return { data: { ...reading.data, nombre: stripBrand(marca, nombre) }, photo }
+  return {
+    data: { ...reading.data, nombre: stripBrand(marca, nombre) },
+    photo: await preparePhoto(response.image, reading.data),
+  }
+}
+
+/** "Buscar con IA": hasta 3 candidatos, del más probable al menos probable. */
+export async function searchPerfume(file: File): Promise<Result<Candidate[]>> {
+  const response = await ask('search', file)
+  if ('error' in response) return { error: response.error! }
+
+  const result = searchSchema.safeParse(response.data)
+  if (!result.success) return { error: errors.generic }
+  // Se descartan los candidatos que no se podrían guardar (sin nombre, sin familia...)
+  const candidates = result.data.candidatos.flatMap((candidate) => {
+    const parsed = perfumeSchema.safeParse({
+      ...candidate,
+      nombre: stripBrand(candidate.marca, candidate.nombre),
+      acordes: candidate.acordes.join(', '),
+      nota_personal: '',
+    })
+    return parsed.success ? [parsed.data] : []
+  })
+  if (!candidates.length) return { error: errors.noCandidates }
+  return { data: candidates, photo: await preparePhoto(response.image, result.data) }
 }
