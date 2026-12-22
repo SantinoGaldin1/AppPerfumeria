@@ -28,3 +28,18 @@ npm run dev
 - `src/styles/tokens.css`: colores, tipografías y espaciados. Único lugar con valores sueltos.
 - `src/i18n/es.ts`: textos de la interfaz.
 - `docs/decisions/`: una nota corta por decisión importante.
+
+## Ramas
+
+- `dev`: acá llegan primero los cambios. Se prueban localmente con `npm run dev`.
+- `main`: versión publicada.
+
+## Deploy (Cloudflare Pages)
+
+Configuración del proyecto conectado a este repositorio:
+
+| Campo | Valor |
+| --- | --- |
+| Rama de producción | `main` |
+| Comando de build | `npm run build` |
+| Carpeta de salida | `dist` |

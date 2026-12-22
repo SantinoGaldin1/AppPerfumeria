@@ -1,3 +1,4 @@
+# Dependabot: propone actualizaciones de dependencias contra la rama dev.
 version: 2
 updates:
   - package-ecosystem: npm

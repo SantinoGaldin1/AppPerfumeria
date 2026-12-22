@@ -1,3 +1,4 @@
+/* Estilos base de toda la app. Los valores vienen de tokens.css. */
 @import './tokens.css';
 
 *,
@@ -21,6 +22,7 @@ h3 {
   font-family: var(--font-title);
 }
 
+/* En escritorio la app se ve como un celular centrado */
 #root {
   max-width: var(--app-max-width);
   min-height: 100dvh;
@@ -28,12 +30,53 @@ h3 {
   padding: var(--space-3);
 }
 
+/* 44px: tamaño mínimo cómodo para tocar con el dedo */
 button {
   min-height: 44px;
   font: inherit;
 }
 
+/* Foco visible para navegar con teclado (accesibilidad) */
 :focus-visible {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
+}
+
+/* ---------- Pantalla de bienvenida ---------- */
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: calc(100dvh - 2 * var(--space-3));
+  text-align: center;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.welcome p {
+  margin: 0;
+}
+
+.welcome__tagline {
+  color: var(--text-secondary);
+}
+
+.welcome__status {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  color: var(--accent-gold-light);
+  font-size: var(--fs-sm);
+}
+
+/* El SVG toma su color de "color" gracias a stroke="currentColor" */
+.bottle {
+  width: var(--illustration-width);
+  color: var(--accent-gold);
 }

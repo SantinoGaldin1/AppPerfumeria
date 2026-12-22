@@ -1,3 +1,4 @@
+# Se ejecuta en cada push a main o dev y en cada PR: si algo falla, queda en rojo.
 name: CI
 
 on:

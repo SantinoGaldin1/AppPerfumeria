@@ -1,12 +1,11 @@
-import { es } from './i18n/es.ts'
+import { WelcomePage } from './pages/WelcomePage.tsx'
 
+/**
+ * Componente raíz. Cuando haya más de una pantalla, acá van las rutas
+ * (incluidas las protegidas, que exigen sesión iniciada).
+ */
 function App() {
-  return (
-    <main>
-      <h1>{es.appName}</h1>
-      <p>{es.tagline}</p>
-    </main>
-  )
+  return <WelcomePage />
 }
 
 export default App
