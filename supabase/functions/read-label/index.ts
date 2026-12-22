@@ -5,7 +5,7 @@ import { z } from 'npm:zod@4'
 import { CONCENTRATIONS, FAMILIES, INTENSITIES } from '../_shared/lists.ts'
 
 const MODEL = 'gemini-3.5-flash-lite'
-const DAILY_LIMIT = 20 // lecturas por usuario, para cuidar la cuota gratuita
+const DAILY_LIMIT = 50 // lecturas por usuario, para cuidar la cuota gratuita
 const MAX_IMAGE_CHARS = 2_000_000 // ~1,5 MB en base64
 
 // Lo que manda la app: una foto JPEG ya comprimida

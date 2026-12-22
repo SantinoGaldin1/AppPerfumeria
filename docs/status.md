@@ -15,6 +15,9 @@
 
 ## Pendientes anotados
 
+- **Antes del próximo PR a `main`:** volver `DAILY_LIMIT` de 50 a 20 en `read-label` (está
+  en 50 solo para las pruebas del autor) y volver a publicar la función.
+
 - Eliminar cuenta (Edge Function con la clave secreta).
 - Filtros por familia en la colección (wireframe 01).
 - Botón "+" sin centrar en la barra inferior (el autor lo dejó así por ahora).
