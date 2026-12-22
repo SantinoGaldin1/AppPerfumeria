@@ -9,8 +9,9 @@
 
 ## Sigue
 
-- Paso 4: foto → la IA lee la etiqueta. Requiere clave gratis de Gemini (la crea el autor)
-  y la primera Supabase Edge Function. Proponer plan y esperar confirmación.
+- Paso 4 (foto con IA): código en `dev`. Falta que el autor cargue la clave de Gemini,
+  aplique la migración `label_reads`, despliegue `read-label` y pruebe con fotos reales.
+- Después: paso 5 (buscar en el catálogo y confirmar).
 
 ## Pendientes anotados
 

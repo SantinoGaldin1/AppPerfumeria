@@ -9,11 +9,8 @@ import {
 } from './pages/AuthPages.tsx'
 import { LegalPage } from './pages/LegalPage.tsx'
 import { CollectionPage } from './pages/CollectionPage.tsx'
-import {
-  AddPerfumePage,
-  EditPerfumePage,
-  PerfumeDetailPage,
-} from './pages/PerfumePages.tsx'
+import { AddPerfumePage } from './pages/AddPerfumePage.tsx'
+import { EditPerfumePage, PerfumeDetailPage } from './pages/PerfumePages.tsx'
 import { ProfilePage, TodayPage } from './pages/SimplePages.tsx'
 
 /** Componente raíz: la tabla de rutas de la app. */

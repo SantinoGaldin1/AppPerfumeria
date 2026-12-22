@@ -12,6 +12,8 @@ import type { CollectionItem } from '../services/collection.ts'
 type Props = {
   /** Si viene, el formulario edita ese perfume */
   item?: CollectionItem
+  /** Valores iniciales de un perfume nuevo (lo que leyó la IA) */
+  defaults?: Partial<CollectionItem['perfumes']>
   /** false: solo se puede cambiar la nota (perfume de otro usuario) */
   canEditPerfume: boolean
   /** Devuelve el mensaje de error, o null si guardó */
@@ -20,10 +22,10 @@ type Props = {
 
 const t = es.perfume
 
-export function PerfumeForm({ item, canEditPerfume, onSubmit }: Props) {
+export function PerfumeForm({ item, defaults, canEditPerfume, onSubmit }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
-  const perfume = item?.perfumes
+  const perfume = item?.perfumes ?? defaults
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -34,7 +36,7 @@ export function PerfumeForm({ item, canEditPerfume, onSubmit }: Props) {
         ? { ...Object.fromEntries(data), familias: data.getAll('familias') }
         : {
             ...perfume,
-            acordes: perfume?.acordes.join(', '),
+            acordes: perfume?.acordes?.join(', '),
             nota_personal: data.get('nota_personal'),
           },
     )
@@ -82,7 +84,7 @@ export function PerfumeForm({ item, canEditPerfume, onSubmit }: Props) {
                 type="checkbox"
                 name="familias"
                 value={family}
-                defaultChecked={perfume?.familias.includes(family)}
+                defaultChecked={perfume?.familias?.includes(family)}
               />
               {t.familyNames[family]}
             </label>
@@ -104,7 +106,7 @@ export function PerfumeForm({ item, canEditPerfume, onSubmit }: Props) {
         </fieldset>
         <label>
           {t.accords}
-          <input name="acordes" defaultValue={perfume?.acordes.join(', ')} />
+          <input name="acordes" defaultValue={perfume?.acordes?.join(', ')} />
           <small>{t.accordsHint}</small>
         </label>
       </fieldset>

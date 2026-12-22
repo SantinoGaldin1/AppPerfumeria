@@ -1,26 +1,14 @@
 // Reglas de los perfumes: listas cerradas, normalización y validación. Sin React ni red.
 import { z } from 'zod'
+import {
+  CONCENTRATIONS,
+  FAMILIES,
+  INTENSITIES,
+} from '../../supabase/functions/_shared/lists.ts'
 import { es } from '../i18n/es.ts'
 
 // La recomendación diaria se va a basar en estas listas, por eso son cerradas
-export const FAMILIES = [
-  'citrica',
-  'acuatica',
-  'fresca',
-  'floral',
-  'frutal',
-  'especiada',
-  'amaderada',
-  'ambar',
-  'gourmand',
-] as const
-export const CONCENTRATIONS = [
-  'Eau de Cologne',
-  'Eau de Toilette',
-  'Eau de Parfum',
-  'Parfum',
-] as const
-export const INTENSITIES = ['liviano', 'medio', 'pesado'] as const
+export { CONCENTRATIONS, FAMILIES, INTENSITIES }
 
 export type Family = (typeof FAMILIES)[number]
 export type Intensity = (typeof INTENSITIES)[number]

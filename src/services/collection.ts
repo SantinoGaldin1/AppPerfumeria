@@ -67,8 +67,14 @@ function toPerfume(values: PerfumeValues) {
 }
 
 /** Devuelve el id del perfume del catálogo; si no existe, lo crea. */
-async function findOrCreatePerfume(values: PerfumeValues): Promise<string> {
-  const perfume = toPerfume(values)
+/** De dónde salieron los datos de un perfume nuevo del catálogo. */
+type Source = 'editado_por_usuario' | 'estimado_ia'
+
+async function findOrCreatePerfume(
+  values: PerfumeValues,
+  fuente: Source,
+): Promise<string> {
+  const perfume = { ...toPerfume(values), fuente }
   const find = () =>
     supabase
       .from('perfumes')
@@ -92,8 +98,11 @@ async function findOrCreatePerfume(values: PerfumeValues): Promise<string> {
   throw created.error
 }
 
-export async function addPerfume(values: PerfumeValues): Promise<string | null> {
-  const perfumeId = await findOrCreatePerfume(values)
+export async function addPerfume(
+  values: PerfumeValues,
+  source: Source,
+): Promise<string | null> {
+  const perfumeId = await findOrCreatePerfume(values, source)
   const { error } = await supabase
     .from('coleccion')
     .insert({ perfume_id: perfumeId, nota_personal: values.nota_personal || null })

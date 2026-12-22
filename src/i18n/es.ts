@@ -68,6 +68,10 @@ export const es = {
           body: 'La cuenta y la base de datos están en Supabase. La web se publica con Cloudflare y las tipografías se cargan desde Google Fonts. Esos servicios pueden registrar datos técnicos como tu dirección IP.',
         },
         {
+          heading: 'Las fotos de tus perfumes',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales.',
+        },
+        {
           heading: 'Tu sesión',
           body: 'Se guarda en tu navegador para que no tengas que entrar cada vez. Se borra al cerrar sesión.',
         },
@@ -113,6 +117,22 @@ export const es = {
     addFirst: 'Agregar perfume',
     search: 'Buscar por marca o nombre',
     noResults: 'Ningún perfume coincide con la búsqueda.',
+  },
+  photo: {
+    hint: 'Sacá una foto del frasco, con la etiqueta a la vista',
+    take: 'Sacar foto',
+    gallery: 'Subir desde galería',
+    manual: 'Cargar manualmente',
+    analyzing: 'Leyendo la etiqueta…',
+    review: 'Esto es lo que leyó la IA. Puede equivocarse: revisalo antes de guardar.',
+    retry: 'Usar otra foto',
+    errors: {
+      badImage: 'No pudimos abrir esa imagen. Probá con otra.',
+      notFound: 'No pudimos reconocer el perfume. Probá con otra foto o cargalo a mano.',
+      dailyLimit: 'Llegaste al límite de fotos por hoy. Podés cargarlo a mano.',
+      quota: 'La IA no está disponible por ahora. Podés cargarlo a mano.',
+      generic: 'No pudimos analizar la foto. Probá de nuevo o cargalo a mano.',
+    },
   },
   perfume: {
     addTitle: 'Agregar perfume',

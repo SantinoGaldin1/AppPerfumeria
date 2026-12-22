@@ -530,3 +530,67 @@ fieldset {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
+
+/* ---------- Foto ---------- */
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Marco punteado dorado del wireframe */
+.photo__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  /* Se adapta al alto del celular para que los botones queden a la vista */
+  min-height: 32dvh;
+  padding: var(--space-4);
+  border: 1px dashed var(--accent-gold);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--accent-gold);
+  text-align: center;
+}
+
+.photo__frame p {
+  color: var(--text-primary);
+}
+
+.photo__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* El input queda invisible pero se puede usar con teclado */
+.photo__button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.photo__button:has(input:focus-visible) {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.analyzing {
+  padding: var(--space-5) 0;
+  color: var(--accent-gold-light);
+  text-align: center;
+}

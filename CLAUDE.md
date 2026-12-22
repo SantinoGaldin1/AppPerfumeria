@@ -18,7 +18,7 @@ Se construye primero como **web responsive mobile-first** para probar rápido y 
 - Base de datos, login y almacenamiento: Supabase (Postgres y Supabase Auth). Verificar los límites actuales del plan gratuito.
 
 **Propuesto (confirmar con el autor antes de implementar):**
-- Funciones de backend para llamar a la IA: función serverless (Supabase Edge Functions o Cloudflare Workers).
+- Funciones de backend para llamar a la IA: Supabase Edge Functions (elegido, ver `docs/decisions/0004-ai-label-reading.md`). Claves como secretos de Supabase.
 - Hosting del frontend: Cloudflare Pages (elegido, ver `docs/decisions/0002-hosting-cloudflare-pages.md`).
 
 ## Estructura del repositorio
@@ -185,3 +185,4 @@ Requiere Node 24.
 - `npm run format` / `npm run format:check`: Prettier.
 - `npm run preview`: ver el build.
 - `npx supabase db push --remote`: aplicar migraciones nuevas al proyecto de Supabase.
+- `npx supabase functions deploy read-label --use-api`: publicar la función de IA.

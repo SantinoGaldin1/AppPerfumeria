@@ -1,4 +1,4 @@
-// Agregar, ver y editar un perfume.
+// Ver y editar un perfume.
 import { Link, useNavigate, useParams } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
@@ -6,27 +6,9 @@ import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
-import { addPerfume, getItem, removeItem, updateItem } from '../services/collection.ts'
+import { getItem, removeItem, updateItem } from '../services/collection.ts'
 
 const t = es.perfume
-
-export function AddPerfumePage() {
-  const navigate = useNavigate()
-
-  return (
-    <main className="screen">
-      <h1>{t.addTitle}</h1>
-      <PerfumeForm
-        canEditPerfume
-        onSubmit={async (values) => {
-          const error = await addPerfume(values)
-          if (!error) await navigate('/')
-          return error
-        }}
-      />
-    </main>
-  )
-}
 
 /** Carga el perfume de la URL y muestra los estados comunes a detalle y edición. */
 function useItem() {
