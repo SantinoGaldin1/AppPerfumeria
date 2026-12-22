@@ -28,6 +28,8 @@ h3 {
   min-height: 100dvh;
   margin: 0 auto;
   padding: var(--space-3);
+  /* No quedar debajo de la muesca ni de la hora del celular */
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }
 
 /* 44px: tamaño mínimo cómodo para tocar con el dedo */
@@ -256,7 +258,7 @@ button:disabled {
   flex-direction: column;
   gap: var(--space-3);
   /* Espacio para que la barra no tape el final */
-  padding-bottom: calc(var(--nav-height) + var(--space-4));
+  padding-bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
 }
 
 .screen h1,
@@ -285,7 +287,9 @@ a.button-primary {
   align-items: center;
   width: 100%;
   max-width: var(--app-max-width);
-  height: var(--nav-height);
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  /* Deja libre la barra de gestos */
+  padding-bottom: env(safe-area-inset-bottom);
   transform: translateX(-50%);
   border-top: 1px solid var(--border-soft);
   background: var(--bg-card);
@@ -329,6 +333,8 @@ a.button-primary {
 }
 
 a.perfume-card {
+  padding: var(--space-4) var(--space-2);
+  hyphens: auto;
   flex: 1;
   flex-direction: column;
   gap: var(--space-2);

@@ -45,7 +45,8 @@ AppPerfumeria/
 - **Separar la lógica de la interfaz.** Reglas de negocio y llamadas a servicios van en `src/lib/` y `src/services/`, nunca dentro de los componentes. Así se reutilizan al pasar a app móvil.
 - **Proveedores intercambiables:** IA y clima encapsulados detrás de interfaces en `src/services/ai/` y `src/services/weather/`.
 - **Mobile-first:** ancho máximo ~430 px centrado en escritorio, botones táctiles de al menos 44 px.
-- **Pensar siempre como app de celular:** la web es solo para probar. Diseñar, revisar y mostrar cada pantalla en tamaño celular (375 x 812), no de escritorio.
+- **Pensar siempre como app de celular:** la web es solo para probar. Las dimensiones importan: cada pantalla se revisa a 320, 375 y 430 px de ancho, sin desbordes y respetando zonas seguras (muesca y barra de gestos).
+- **Al empezar una sesión,** leé `docs/status.md` (estado actual y pendientes) y actualizalo al cerrar cada paso.
 - **Cámara en web:** `<input type="file" accept="image/*" capture="environment">`.
 - **Claves:** `.env` en `.gitignore` y un `.env.example` con solo los nombres de las variables. Solo la URL y la clave pública (publishable) de Supabase pueden ir en el frontend (variables `VITE_*`), protegidas por RLS. La `service_role` de Supabase, la clave de Gemini y cualquier otro secreto viven solo en el backend, nunca en el frontend ni en el repositorio.
 
