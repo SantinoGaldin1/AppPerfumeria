@@ -130,7 +130,8 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - **Tokens** solo en `src/styles/tokens.css`, definidos antes de crear la primera pantalla. Nunca hardcodear hex ni tamaños sueltos en los componentes.
   - Colores: `--bg-primary`, `--bg-card`, `--bg-elevated`, `--border-soft`, `--accent-purple`, `--accent-purple-soft`, `--accent-gold`, `--accent-gold-light`, `--text-primary`, `--text-secondary`.
   - Tipografías `--font-title` y `--font-body`, tamaños de texto `--fs-*`, espaciados `--space-*` y radios `--radius-*`.
-- Tipografías (Google Fonts, sin cursivas): **Playfair Display** para títulos e **Inter** para textos y botones.
+- Tipografías (Google Fonts, sin cursivas): **Plus Jakarta Sans** para títulos e **Inter** para textos y botones.
+- Títulos de pantalla centrados. Favicon (`public/favicon.png`) y logo (`src/assets/logo.webp`) salen de las referencias del autor.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
 - Un único margen lateral y una única barra de navegación inferior en todas las pantallas: Colección, Hoy, Perfil y botón central dorado "+". Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.

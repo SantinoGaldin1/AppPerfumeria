@@ -539,25 +539,68 @@ fieldset {
   gap: var(--space-3);
 }
 
-/* Marco punteado dorado del wireframe */
-.photo__frame {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
+/* ---------- Escáner ---------- */
+
+.scanner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   /* Se adapta al alto del celular para que los botones queden a la vista */
-  min-height: 32dvh;
-  padding: var(--space-4);
-  border: 1px dashed var(--accent-gold);
+  height: 36dvh;
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  color: var(--accent-gold);
-  text-align: center;
 }
 
-.photo__frame p {
-  color: var(--text-primary);
+.scanner .bottle {
+  width: auto;
+  height: 70%;
+  color: var(--text-secondary);
+  opacity: 0.45;
+}
+
+/* Las cuatro esquinas doradas, dibujadas con degradados */
+.scanner__corners {
+  --corner: linear-gradient(var(--accent-gold), var(--accent-gold));
+  --long: 2rem;
+  --thick: 3px;
+  position: absolute;
+  inset: var(--space-3);
+  background:
+    var(--corner) top left / var(--long) var(--thick),
+    var(--corner) top left / var(--thick) var(--long),
+    var(--corner) top right / var(--long) var(--thick),
+    var(--corner) top right / var(--thick) var(--long),
+    var(--corner) bottom left / var(--long) var(--thick),
+    var(--corner) bottom left / var(--thick) var(--long),
+    var(--corner) bottom right / var(--long) var(--thick),
+    var(--corner) bottom right / var(--thick) var(--long);
+  background-repeat: no-repeat;
+}
+
+/* Línea violeta que sube y baja, con su resplandor */
+.scanner__line {
+  position: absolute;
+  inset-inline: var(--space-3);
+  top: 20%;
+  height: 3px;
+  background: var(--accent-purple-soft);
+  box-shadow: 0 0 1.5rem 0.4rem var(--accent-purple);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  to {
+    top: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner__line {
+    top: 50%;
+    animation: none;
+  }
 }
 
 .photo__button {
@@ -819,4 +862,16 @@ body {
 
 .confirm__actions .photos-link {
   padding-inline: var(--space-2);
+}
+
+/* ---------- Títulos y logo ---------- */
+
+.screen h1 {
+  text-align: center;
+}
+
+.auth__logo {
+  align-self: center;
+  width: min(75%, 18rem);
+  height: auto;
 }
