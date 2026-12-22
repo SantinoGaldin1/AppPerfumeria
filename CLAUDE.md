@@ -150,7 +150,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
-- [ ] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS).
+- [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). Queda pendiente "Eliminar cuenta" (ver Autenticación).
 - [ ] 3. Carga manual de perfumes a la colección.
 - [ ] 4. Foto → lectura de etiqueta con IA.
 - [ ] 5. Búsqueda en la base y confirmación del usuario.

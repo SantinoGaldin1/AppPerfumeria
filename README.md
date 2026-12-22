@@ -109,7 +109,8 @@ cargadas en Cloudflare Pages. El motivo de cada decisión está en
 - [x] Proyecto base, CI y deploy
 - [x] Base de datos con Row Level Security
 - [x] Registro, inicio de sesión y contraseña con email
-- [ ] Continuar con Google, privacidad, términos y eliminar cuenta
+- [x] Continuar con Google, privacidad y términos
+- [ ] Eliminar cuenta
 - [ ] Carga manual de perfumes
 - [ ] Identificación por foto y búsqueda con IA
 - [ ] Clima y recomendación diaria
