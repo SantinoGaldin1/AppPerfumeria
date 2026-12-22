@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
@@ -128,11 +129,7 @@ export function AddPerfumePage() {
         </>
       )}
 
-      {step.name === 'analyzing' && (
-        <p className="analyzing" role="status">
-          {step.message}
-        </p>
-      )}
+      {step.name === 'analyzing' && <Analyzing message={step.message} />}
 
       {photo && (step.name === 'owned' || step.name === 'form') && (
         <ResultPhoto photo={photo} onRotate={rotate} />

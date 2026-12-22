@@ -129,6 +129,7 @@ export const es = {
     searchHint: '¿No lo encontrás?',
     search: 'Buscar con IA',
     searching: 'Buscando candidatos…',
+    wait: 'Puede tardar unos segundos',
     notThis: '¿No es este? Buscar con IA',
     owned: 'Ya tenés este perfume en tu colección.',
     seeOwned: 'Ver el que tengo',

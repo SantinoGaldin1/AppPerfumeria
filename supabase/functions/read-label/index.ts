@@ -72,8 +72,8 @@ ${VERSION_RULES}
 ${PHOTO_RULES}`,
   search: `Sos un experto en perfumes. Identificá qué perfume puede ser el de la foto, aunque
 no tenga texto: usá la forma del frasco, la tapa, los colores, el texto y su idioma.
-Considerá también marcas nacionales argentinas. Proponé 3 candidatos distintos (menos solo
-si estás seguro), del más probable al menos probable, incluyendo otras versiones de la
+Considerá también marcas nacionales argentinas. Proponé SIEMPRE 3 candidatos distintos, aunque estés bastante seguro del primero; lista vacía
+solo si no hay un perfume. Ordenalos del más probable al menos probable, incluyendo otras versiones de la
 misma línea, cada uno con sus familias olfativas (de 1 a 3), acordes
 principales en español e intensidad. Dejá concentracion vacía si no la sabés. Si en la
 foto no hay un perfume, devolvé candidatos vacío.
