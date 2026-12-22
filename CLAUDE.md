@@ -45,6 +45,7 @@ AppPerfumeria/
 - **Separar la lógica de la interfaz.** Reglas de negocio y llamadas a servicios van en `src/lib/` y `src/services/`, nunca dentro de los componentes. Así se reutilizan al pasar a app móvil.
 - **Proveedores intercambiables:** IA y clima encapsulados detrás de interfaces en `src/services/ai/` y `src/services/weather/`.
 - **Mobile-first:** ancho máximo ~430 px centrado en escritorio, botones táctiles de al menos 44 px.
+- **Pensar siempre como app de celular:** la web es solo para probar. Diseñar, revisar y mostrar cada pantalla en tamaño celular (375 x 812), no de escritorio.
 - **Cámara en web:** `<input type="file" accept="image/*" capture="environment">`.
 - **Claves:** `.env` en `.gitignore` y un `.env.example` con solo los nombres de las variables. Solo la URL y la clave pública (publishable) de Supabase pueden ir en el frontend (variables `VITE_*`), protegidas por RLS. La `service_role` de Supabase, la clave de Gemini y cualquier otro secreto viven solo en el backend, nunca en el frontend ni en el repositorio.
 
@@ -151,7 +152,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
 - [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). Queda pendiente "Eliminar cuenta" (ver Autenticación).
-- [ ] 3. Carga manual de perfumes a la colección.
+- [x] 3. Carga manual de perfumes a la colección.
 - [ ] 4. Foto → lectura de etiqueta con IA.
 - [ ] 5. Búsqueda en la base y confirmación del usuario.
 - [ ] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
