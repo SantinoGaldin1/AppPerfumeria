@@ -23,7 +23,7 @@ FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un cr
 La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
 no gasta cuota.
 
-> Hoy funcionan los pasos de cuenta: registro, inicio de sesión y contraseña. El resto está
+> Hoy funcionan la cuenta y la carga manual de perfumes. El resto está
 > en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
 ## Así se va a ver
@@ -111,7 +111,7 @@ cargadas en Cloudflare Pages. El motivo de cada decisión está en
 - [x] Registro, inicio de sesión y contraseña con email
 - [x] Continuar con Google, privacidad y términos
 - [ ] Eliminar cuenta
-- [ ] Carga manual de perfumes
+- [x] Carga manual de perfumes: agregar, ver, editar y quitar
 - [ ] Identificación por foto y búsqueda con IA
 - [ ] Clima y recomendación diaria
 - [ ] Combinación de perfumes (layering)
