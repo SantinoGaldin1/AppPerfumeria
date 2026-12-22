@@ -30,3 +30,7 @@ dist-ssr
 
 # Configuración local de herramientas
 .claude/
+
+# Archivos temporales de la CLI de Supabase
+supabase/.temp/
+supabase/.branches/

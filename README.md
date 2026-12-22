@@ -45,3 +45,18 @@ Configuración del proyecto conectado a este repositorio:
 | Rama de producción | `main` |
 | Comando de build | `npm run build` |
 | Carpeta de salida | `dist` |
+
+## Supabase
+
+1. Copiá `.env.example` como `.env.local` y completá la URL y la clave publishable.
+2. Aplicá las migraciones de `supabase/migrations/`:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <id-del-proyecto>
+npx supabase db push --remote
+```
+
+3. En el panel, **Authentication → URL Configuration**: Site URL con la dirección publicada
+   y `http://localhost:5173/**` en las URLs de redirección.
+4. En Cloudflare Pages, cargá las mismas dos variables `VITE_*`.
