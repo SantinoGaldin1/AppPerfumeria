@@ -137,6 +137,16 @@ export const es = {
       generic: 'No pudimos analizar la foto. Probá de nuevo o cargalo a mano.',
     },
   },
+  confirm: {
+    title: '¿Es este tu perfume?',
+    count: (position: number, total: number) => `Candidato ${position} de ${total}`,
+    photoAlt: 'Tu foto',
+    seePhotos: 'Ver fotos de este perfume',
+    yes: 'Sí, es este',
+    next: 'No, mostrar otro',
+    no: 'No es este',
+    manual: 'Cargar manualmente',
+  },
   perfume: {
     addTitle: 'Agregar perfume',
     editTitle: 'Editar perfume',

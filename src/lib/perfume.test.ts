@@ -52,4 +52,11 @@ describe('perfumes', () => {
     const saved = { marca: 'Kevin', nombre: 'Black', concentracion: '' }
     expect(isSamePerfume({ ...saved, nombre: 'KEVIN Black' }, saved)).toBe(true)
   })
+
+  it('ignora la marca repetida en cualquier perfume y en cualquier lugar', () => {
+    expect(stripBrand('The Icon', 'The Icon Banderas')).toBe('Banderas')
+    expect(stripBrand('Antonio Banderas', 'The Icon Antonio Banderas')).toBe('The Icon')
+    const saved = { marca: 'Antonio Banderas', nombre: 'The Icon', concentracion: '' }
+    expect(isSamePerfume({ ...saved, nombre: 'The Icon Banderas' }, saved)).toBe(true)
+  })
 })

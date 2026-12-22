@@ -1,12 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { readLabel, type LabelReading } from '../services/ai/index.ts'
 import { isSamePerfume } from '../lib/perfume.ts'
-import { addPerfume, listCollection } from '../services/collection.ts'
+import {
+  addPerfume,
+  addToCollection,
+  findInCatalog,
+  listCollection,
+  type CatalogPerfume,
+} from '../services/collection.ts'
 
 const t = es.photo
 
@@ -14,6 +21,8 @@ type Step =
   | { name: 'photo'; error?: string }
   | { name: 'analyzing' }
   | { name: 'owned'; reading: LabelReading; itemId: string }
+  // Ya está en el catálogo: se pregunta antes de agregarlo
+  | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[]; index: number }
   // reading vacío = carga manual
   | { name: 'form'; reading?: LabelReading }
 
@@ -25,7 +34,12 @@ export function AddPerfumePage() {
   // Si no se puede cargar, no pasa nada: la base igual rechaza el repetido al guardar
   const owned = useLoad(listCollection)?.data
 
+  const [photo, setPhoto] = useState('')
+  // Libera la memoria de la foto anterior al cambiarla o salir
+  useEffect(() => () => URL.revokeObjectURL(photo), [photo])
+
   async function analyze(file: File) {
+    setPhoto(URL.createObjectURL(file))
     setStep({ name: 'analyzing' })
     // Si algo falla, se vuelve a la foto: la carga manual sigue disponible
     const result = await readLabel(file).catch(() => ({ error: t.errors.generic }))
@@ -35,9 +49,15 @@ export function AddPerfumePage() {
     }
     // Avisar ya, antes de mostrar el formulario
     const match = owned?.find((item) => isSamePerfume(result.data, item.perfumes))
+    if (match) {
+      setStep({ name: 'owned', reading: result.data, itemId: match.id })
+      return
+    }
+    // Si la búsqueda falla, se sigue con el formulario: no se pierde la lectura
+    const found = await findInCatalog(result.data).catch(() => [])
     setStep(
-      match
-        ? { name: 'owned', reading: result.data, itemId: match.id }
+      found.length
+        ? { name: 'confirm', reading: result.data, found, index: 0 }
         : { name: 'form', reading: result.data },
     )
   }
@@ -96,6 +116,29 @@ export function AddPerfumePage() {
             {t.addAnyway}
           </button>
         </>
+      )}
+
+      {step.name === 'confirm' && (
+        <ConfirmPerfume
+          key={step.found[step.index].id}
+          perfume={step.found[step.index]}
+          photo={photo}
+          position={step.index + 1}
+          total={step.found.length}
+          onYes={async () => {
+            const error = await addToCollection(step.found[step.index].id)
+            if (!error) await navigate('/')
+            return error
+          }}
+          onNo={() =>
+            setStep(
+              step.index + 1 < step.found.length
+                ? { ...step, index: step.index + 1 }
+                : { name: 'form', reading: step.reading },
+            )
+          }
+          onManual={() => setStep({ name: 'form', reading: step.reading })}
+        />
       )}
 
       {step.name === 'form' && (

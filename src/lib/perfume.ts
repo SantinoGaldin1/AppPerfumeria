@@ -45,24 +45,35 @@ export const perfumeSchema = z.object({
 
 export type PerfumeValues = z.infer<typeof perfumeSchema>
 
-/** Quita la marca si el nombre la repite: "Kevin" + "Kevin Black" → "Black". */
+/**
+ * Quita la marca si el nombre la repite, al principio o al final:
+ * "Kevin" + "Kevin Black" → "Black". Si el nombre es solo la marca, se deja.
+ */
 export function stripBrand(marca: string, nombre: string): string {
-  const brand = `${marca.trim()} `
-  const name = nombre.trim()
-  return brand.trim() && normalize(name).startsWith(normalize(brand) + ' ')
-    ? name.slice(brand.length).trim()
-    : name
+  const brand = normalize(marca)
+  const words = nombre.trim().split(/\s+/)
+  const size = brand.split(' ').length
+  if (!brand || words.length <= size) return nombre.trim()
+  if (normalize(words.slice(0, size).join(' ')) === brand) {
+    return words.slice(size).join(' ')
+  }
+  if (normalize(words.slice(-size).join(' ')) === brand) {
+    return words.slice(0, -size).join(' ')
+  }
+  return words.join(' ')
 }
 
 type Identity = { marca: string; nombre: string; concentracion: string }
 
 /**
- * ¿Son el mismo perfume? Se compara marca y nombre juntos, porque la IA a veces
- * reparte distinto las palabras. Dos concentraciones distintas son dos perfumes;
- * si una no se conoce, se considera el mismo.
+ * ¿Son el mismo perfume? Se comparan las palabras de marca y nombre juntas, sin
+ * importar el orden ni las repetidas, porque la IA a veces las reparte distinto.
+ * Dos concentraciones distintas son dos perfumes; si una no se conoce, se
+ * considera el mismo.
  */
 export function isSamePerfume(a: Identity, b: Identity): boolean {
-  const key = (p: Identity) => normalize(`${p.marca} ${stripBrand(p.marca, p.nombre)}`)
+  const key = (p: Identity) =>
+    [...new Set(normalize(`${p.marca} ${p.nombre}`).split(' '))].sort().join(' ')
   if (!a.marca.trim() || !a.nombre.trim() || key(a) !== key(b)) return false
   return !a.concentracion || !b.concentracion || a.concentracion === b.concentracion
 }

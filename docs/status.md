@@ -9,9 +9,10 @@
 
 ## Sigue
 
-- Paso 4 (foto con IA): código en `dev`. Falta que el autor cargue la clave de Gemini,
-  aplique la migración `label_reads`, despliegue `read-label` y pruebe con fotos reales.
-- Después: paso 5 (buscar en el catálogo y confirmar).
+- Paso 4 (foto con IA): hecho y probado por el autor en PC y celular.
+- Paso 5 (buscar en el catálogo y confirmar): código en `dev`, falta probarlo con
+  datos reales.
+- Después: paso 6, "Buscar con IA" con candidatos (reutiliza la pantalla "¿Es este?").
 
 ## Pendientes anotados
 
