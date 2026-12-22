@@ -3,6 +3,8 @@
 App web mobile-first para tu colección de perfumes: identifica cada frasco a partir de una
 foto y recomienda cuál usar según el clima y la ocasión. En desarrollo.
 
+**Demo:** https://appperfumeria.santinonahuel-galdin.workers.dev
+
 ## Uso
 
 Requiere Node 24.

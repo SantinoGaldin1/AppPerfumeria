@@ -148,7 +148,7 @@ Wireframes en `ImagenesDisenio/`, generados con IA (guía visual, no pixel-perfe
 **Queda para después:** layering, foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
 
 ## Orden de desarrollo
-- [ ] 1. Proyecto base desplegado, con README inicial.
+- [x] 1. Proyecto base desplegado, con README inicial.
 - [ ] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS).
 - [ ] 3. Carga manual de perfumes a la colección.
 - [ ] 4. Foto → lectura de etiqueta con IA.
