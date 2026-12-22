@@ -23,7 +23,7 @@ FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un cr
 La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
 no gasta cuota.
 
-> Hoy funcionan los pasos de cuenta: registro, inicio de sesión y contraseña. El resto está
+> Hoy funcionan la cuenta y la carga manual de perfumes. El resto está
 > en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
 ## Así se va a ver
@@ -46,7 +46,7 @@ Frontend  ── React en Cloudflare Pages
 Supabase
       ├─► Auth        (cuentas y sesiones)
       ├─► PostgreSQL  (perfiles, catálogo y colecciones, con RLS)
-      └─► Edge Functions (planeado) ─► Gemini API  (lectura de la foto)
+      └─► Edge Function ─► Gemini API  (lectura de la foto)
 
 Clima (planeado): Open-Meteo
 ```
@@ -65,7 +65,7 @@ Clima (planeado): Open-Meteo
 | Frontend | [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/), [React Router](https://reactrouter.com/) y [Zod](https://zod.dev/) |
 | Base de datos y login | [PostgreSQL](https://www.postgresql.org/) y Auth en [Supabase](https://supabase.com/) |
 | Hosting | [Cloudflare Pages](https://pages.cloudflare.com/) |
-| IA (planeado) | [Gemini API](https://ai.google.dev/) |
+| IA | [Gemini API](https://ai.google.dev/), desde Supabase Edge Functions |
 | Clima (planeado) | [Open-Meteo](https://open-meteo.com/) |
 | Calidad | [Vitest](https://vitest.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
 | CI/CD | [GitHub Actions](https://github.com/features/actions), Dependabot y deploy automático |
@@ -96,7 +96,15 @@ Requiere Node 24 y un proyecto de Supabase.
 
 4. En Supabase, **Authentication → URL Configuration**, agregá `http://localhost:5173/**`
    a las URLs de redirección.
-5. `npm run dev`
+5. Para la lectura de fotos, cargá una clave de
+   [Google AI Studio](https://aistudio.google.com/apikey) como secreto y publicá la función:
+
+   ```bash
+   npx supabase secrets set GEMINI_API_KEY=<tu-clave>
+   npx supabase functions deploy read-label --use-api
+   ```
+
+6. `npm run dev`
 
 Antes de subir cambios: `npm run lint`, `npm run format:check`, `npm test` y `npm run build`.
 
@@ -109,8 +117,9 @@ cargadas en Cloudflare Pages. El motivo de cada decisión está en
 - [x] Proyecto base, CI y deploy
 - [x] Base de datos con Row Level Security
 - [x] Registro, inicio de sesión y contraseña con email
-- [ ] Continuar con Google, privacidad, términos y eliminar cuenta
-- [ ] Carga manual de perfumes
+- [x] Continuar con Google, privacidad y términos
+- [ ] Eliminar cuenta
+- [x] Carga manual de perfumes: agregar, ver, editar y quitar
 - [ ] Identificación por foto y búsqueda con IA
 - [ ] Clima y recomendación diaria
 - [ ] Combinación de perfumes (layering)

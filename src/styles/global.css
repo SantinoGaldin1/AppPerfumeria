@@ -28,6 +28,8 @@ h3 {
   min-height: 100dvh;
   margin: 0 auto;
   padding: var(--space-3);
+  /* No quedar debajo de la muesca ni de la hora del celular */
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }
 
 /* 44px: tamaño mínimo cómodo para tocar con el dedo */
@@ -40,39 +42,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
-}
-
-/* ---------- Pantalla de bienvenida ---------- */
-
-.welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  min-height: calc(100dvh - 2 * var(--space-3));
-  text-align: center;
-}
-
-.welcome h1 {
-  margin: 0;
-  font-size: var(--fs-xl);
-}
-
-.welcome p {
-  margin: 0;
-}
-
-.welcome__tagline {
-  color: var(--text-secondary);
-}
-
-.welcome__status {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--accent-gold);
-  border-radius: var(--radius-full);
-  color: var(--accent-gold-light);
-  font-size: var(--fs-sm);
 }
 
 /* El SVG toma su color de "color" gracias a stroke="currentColor" */
@@ -280,4 +249,429 @@ button:disabled {
 /* Enlaces dentro de una oración: sin la altura de botón */
 .auth__legal a {
   display: inline;
+}
+
+/* ---------- Pantallas con barra inferior ---------- */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Espacio para que la barra no tape el final */
+  padding-bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.screen h1,
+.screen h2,
+.screen p {
+  margin: 0;
+}
+
+/* Enlaces con aspecto de botón */
+a.button-primary,
+a.button-secondary {
+  justify-content: center;
+  text-decoration: none;
+}
+
+a.button-primary {
+  color: var(--bg-primary);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  /* Deja libre la barra de gestos */
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateX(-50%);
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card);
+}
+
+.bottom-nav a {
+  flex-direction: column;
+  justify-content: center;
+  justify-self: center;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.bottom-nav a.active {
+  color: var(--accent-gold);
+}
+
+.bottom-nav a.bottom-nav__add {
+  width: var(--icon-button);
+  height: var(--icon-button);
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+/* ---------- Colección ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid li {
+  display: flex;
+}
+
+a.perfume-card {
+  padding: var(--space-4) var(--space-2);
+  hyphens: auto;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--text-primary);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.perfume-card .bottle,
+.detail__header .bottle {
+  width: var(--space-5);
+}
+
+.perfume-card__brand {
+  color: var(--accent-gold);
+  font-size: var(--fs-sm);
+}
+
+.perfume-card__name {
+  font-family: var(--font-title);
+  font-size: var(--fs-lg);
+}
+
+[data-family] .bottle {
+  color: var(--family-color, var(--accent-gold));
+}
+
+[data-family='citrica'] {
+  --family-color: var(--family-citrica);
+}
+[data-family='acuatica'] {
+  --family-color: var(--family-acuatica);
+}
+[data-family='fresca'] {
+  --family-color: var(--family-fresca);
+}
+[data-family='floral'] {
+  --family-color: var(--family-floral);
+}
+[data-family='frutal'] {
+  --family-color: var(--family-frutal);
+}
+[data-family='especiada'] {
+  --family-color: var(--family-especiada);
+}
+[data-family='amaderada'] {
+  --family-color: var(--family-amaderada);
+}
+[data-family='ambar'] {
+  --family-color: var(--family-ambar);
+}
+[data-family='gourmand'] {
+  --family-color: var(--family-gourmand);
+}
+
+.intensity {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.intensity__bar {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.intensity__bar span {
+  width: var(--space-4);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--border-soft);
+}
+
+.intensity__bar span[data-filled] {
+  background: var(--accent-gold);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) 0;
+  text-align: center;
+}
+
+/* ---------- Detalle ---------- */
+
+.detail__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.detail {
+  margin: 0;
+}
+
+.detail dt {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.detail dd {
+  margin: 0 0 var(--space-3);
+}
+
+/* ---------- Formularios ---------- */
+
+.form,
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form__group:disabled {
+  opacity: 0.6;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.input,
+.form input:not([type='checkbox'], [type='radio']),
+.form select,
+.form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chips legend {
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.form label.chip {
+  position: relative;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+/* El casillero queda invisible pero accesible: toda la pastilla es el control */
+.chip input {
+  position: absolute;
+  opacity: 0;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent-gold);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Foto ---------- */
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Marco punteado dorado del wireframe */
+.photo__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  /* Se adapta al alto del celular para que los botones queden a la vista */
+  min-height: 32dvh;
+  padding: var(--space-4);
+  border: 1px dashed var(--accent-gold);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--accent-gold);
+  text-align: center;
+}
+
+.photo__frame p {
+  color: var(--text-primary);
+}
+
+.photo__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* El input queda invisible pero se puede usar con teclado */
+.photo__button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.photo__button:has(input:focus-visible) {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.analyzing {
+  padding: var(--space-5) 0;
+  color: var(--accent-gold-light);
+  text-align: center;
+}
+
+/* ---------- ¿Es este tu perfume? ---------- */
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.confirm__count {
+  color: var(--accent-gold);
+}
+
+/* La foto del usuario siempre entera: contain nunca corta el frasco */
+.result-photo {
+  position: relative;
+  flex-shrink: 0;
+  height: 30dvh;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.result-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.result-photo button {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--accent-gold);
+  cursor: pointer;
+}
+
+.confirm__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+/* Frasco chico: la marca y el nombre tienen que verse sin bajar mucho */
+.confirm__card .bottle {
+  width: auto;
+  height: 12dvh;
+}
+
+.confirm__tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.confirm__tags li {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.confirm__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
 }

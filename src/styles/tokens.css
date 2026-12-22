@@ -16,6 +16,17 @@
   --text-secondary: #a89fb5;
   --danger: #f08a8a;
 
+  /* Color del frasco según la familia olfativa */
+  --family-citrica: #e8c547;
+  --family-acuatica: #5bb8d4;
+  --family-fresca: #7ccfa2;
+  --family-floral: #e58fb1;
+  --family-frutal: #ef8a6b;
+  --family-especiada: #d4683f;
+  --family-amaderada: #b58a5f;
+  --family-ambar: #e09a3e;
+  --family-gourmand: #b98ae0;
+
   /* Tipografías */
   --font-title: 'Playfair Display', serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -39,4 +50,6 @@
 
   --app-max-width: 430px;
   --illustration-width: 6rem;
+  --nav-height: 4.5rem;
+  --icon-button: 3.5rem;
 }

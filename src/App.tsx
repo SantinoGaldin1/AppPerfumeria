@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AppLayout } from './components/AppLayout.tsx'
 import { SessionRoute } from './components/SessionRoute.tsx'
 import {
   ChangePasswordPage,
@@ -7,7 +8,10 @@ import {
   RegisterPage,
 } from './pages/AuthPages.tsx'
 import { LegalPage } from './pages/LegalPage.tsx'
-import { WelcomePage } from './pages/WelcomePage.tsx'
+import { CollectionPage } from './pages/CollectionPage.tsx'
+import { AddPerfumePage } from './pages/AddPerfumePage.tsx'
+import { EditPerfumePage, PerfumeDetailPage } from './pages/PerfumePages.tsx'
+import { ProfilePage, TodayPage } from './pages/SimplePages.tsx'
 
 /** Componente raíz: la tabla de rutas de la app. */
 function App() {
@@ -25,7 +29,14 @@ function App() {
         </Route>
         {/* Protegidas */}
         <Route element={<SessionRoute requireSession />}>
-          <Route path="/" element={<WelcomePage />} />
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<CollectionPage />} />
+            <Route path="/agregar" element={<AddPerfumePage />} />
+            <Route path="/perfume/:id" element={<PerfumeDetailPage />} />
+            <Route path="/perfume/:id/editar" element={<EditPerfumePage />} />
+            <Route path="/hoy" element={<TodayPage />} />
+            <Route path="/perfil" element={<ProfilePage />} />
+          </Route>
           <Route path="/cambiar-clave" element={<ChangePasswordPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

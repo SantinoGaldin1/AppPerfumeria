@@ -18,7 +18,7 @@ Se construye primero como **web responsive mobile-first** para probar rápido y 
 - Base de datos, login y almacenamiento: Supabase (Postgres y Supabase Auth). Verificar los límites actuales del plan gratuito.
 
 **Propuesto (confirmar con el autor antes de implementar):**
-- Funciones de backend para llamar a la IA: función serverless (Supabase Edge Functions o Cloudflare Workers).
+- Funciones de backend para llamar a la IA: Supabase Edge Functions (elegido, ver `docs/decisions/0004-ai-label-reading.md`). Claves como secretos de Supabase.
 - Hosting del frontend: Cloudflare Pages (elegido, ver `docs/decisions/0002-hosting-cloudflare-pages.md`).
 
 ## Estructura del repositorio
@@ -45,6 +45,8 @@ AppPerfumeria/
 - **Separar la lógica de la interfaz.** Reglas de negocio y llamadas a servicios van en `src/lib/` y `src/services/`, nunca dentro de los componentes. Así se reutilizan al pasar a app móvil.
 - **Proveedores intercambiables:** IA y clima encapsulados detrás de interfaces en `src/services/ai/` y `src/services/weather/`.
 - **Mobile-first:** ancho máximo ~430 px centrado en escritorio, botones táctiles de al menos 44 px.
+- **Pensar siempre como app de celular:** la web es solo para probar. Las dimensiones importan: cada pantalla se revisa a 320, 375 y 430 px de ancho, sin desbordes y respetando zonas seguras (muesca y barra de gestos).
+- **Al empezar una sesión,** leé `docs/status.md` (estado actual y pendientes) y actualizalo al cerrar cada paso.
 - **Cámara en web:** `<input type="file" accept="image/*" capture="environment">`.
 - **Claves:** `.env` en `.gitignore` y un `.env.example` con solo los nombres de las variables. Solo la URL y la clave pública (publishable) de Supabase pueden ir en el frontend (variables `VITE_*`), protegidas por RLS. La `service_role` de Supabase, la clave de Gemini y cualquier otro secreto viven solo en el backend, nunca en el frontend ni en el repositorio.
 
@@ -150,10 +152,10 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
-- [ ] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS).
-- [ ] 3. Carga manual de perfumes a la colección.
-- [ ] 4. Foto → lectura de etiqueta con IA.
-- [ ] 5. Búsqueda en la base y confirmación del usuario.
+- [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). Queda pendiente "Eliminar cuenta" (ver Autenticación).
+- [x] 3. Carga manual de perfumes a la colección.
+- [x] 4. Foto → lectura de etiqueta con IA.
+- [x] 5. Búsqueda en la base y confirmación del usuario.
 - [ ] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [ ] 7. Clima con Open-Meteo.
 - [ ] 8. Recomendación diaria por reglas.
@@ -183,3 +185,4 @@ Requiere Node 24.
 - `npm run format` / `npm run format:check`: Prettier.
 - `npm run preview`: ver el build.
 - `npx supabase db push --remote`: aplicar migraciones nuevas al proyecto de Supabase.
+- `npx supabase functions deploy read-label --use-api`: publicar la función de IA.
