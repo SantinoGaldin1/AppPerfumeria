@@ -1,4 +1,4 @@
-# Perfumería IA: contexto del proyecto
+# FragApp: contexto del proyecto
 
 ## Qué es
 App de perfumes para portfolio. El usuario fotografía los perfumes de su colección, la IA los identifica y la app recomienda cada día cuál usar según clima y ocasión. Más adelante sugiere combinaciones (layering).
@@ -19,10 +19,10 @@ Se construye primero como **web responsive mobile-first** para probar rápido y 
 
 **Propuesto (confirmar con el autor antes de implementar):**
 - Funciones de backend para llamar a la IA: función serverless (Supabase Edge Functions o Cloudflare Workers).
-- Hosting del frontend: Cloudflare Workers con archivos estáticos (elegido, ver `docs/decisions/0002-hosting-cloudflare-workers.md`).
+- Hosting del frontend: Cloudflare Pages (elegido, ver `docs/decisions/0002-hosting-cloudflare-pages.md`).
 
 ## Estructura del repositorio
-El proyecto vive en el Escritorio del autor: `Escritorio/Programacion/AppPerfumeria/`. Esa carpeta es la raíz del repositorio (donde se ejecuta Claude Code) y ya contiene `CLAUDE.md` e `ImagenesDisenio/`. Crear el proyecto de Vite dentro de ella, sin crear una carpeta nueva. El nombre del paquete en `package.json` va en minúsculas (`perfumeria-ia`), aunque la carpeta se llame `AppPerfumeria`.
+El proyecto vive en el Escritorio del autor: `Escritorio/Programacion/AppPerfumeria/`. Esa carpeta es la raíz del repositorio (donde se ejecuta Claude Code) y ya contiene `CLAUDE.md` e `ImagenesDisenio/`. Crear el proyecto de Vite dentro de ella, sin crear una carpeta nueva. El nombre del paquete en `package.json` va en minúsculas (`fragapp`), aunque la carpeta se llame `AppPerfumeria`.
 ```
 AppPerfumeria/
 ├─ CLAUDE.md
