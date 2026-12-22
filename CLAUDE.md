@@ -54,6 +54,7 @@ AppPerfumeria/
 - **Textos de la interfaz** en `src/i18n/es.ts`, no escritos dentro de los componentes.
 - **Git:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`). Todo cambio se sube primero a `dev`, se prueba localmente y recién después pasa a `main` (lo que ven todos). `main` siempre desplegable.
 - **Nunca abrir un PR ni mergear a ninguna rama sin consentimiento explícito del autor.**
+- **Cada PR describe qué se hizo en cada parte del código** (por archivo o módulo), en español y sin jerga innecesaria.
 - **Comentarios:** el código importante lleva comentarios en español que expliquen qué hace y por qué, para que lo entienda quien lo abra. Sin claves, contraseñas ni datos sensibles.
 - **Calidad:** ESLint y Prettier. Scripts `lint`, `typecheck`, `test` y `build`, que corre también un workflow de GitHub Actions en cada pull request.
 - **Base de datos:** cambios solo con migraciones SQL versionadas en el repo, nunca a mano desde el panel. Row Level Security activado en todas las tablas, con políticas por usuario.
