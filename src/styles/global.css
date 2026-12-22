@@ -668,7 +668,7 @@ fieldset {
   background: var(--bg-elevated);
 }
 
-.confirm__button {
+.photos-link {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -692,4 +692,9 @@ fieldset {
 
 .search-card .photo__button {
   gap: var(--space-2);
+}
+
+/* Como en una app: deslizar hacia abajo no recarga la página ni pierde la foto */
+body {
+  overscroll-behavior-y: contain;
 }

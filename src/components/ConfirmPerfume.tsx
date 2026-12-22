@@ -1,9 +1,9 @@
-import { ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { es } from '../i18n/es.ts'
 import type { CatalogPerfume } from '../services/collection.ts'
 import { BottleIllustration } from './BottleIllustration.tsx'
 import { IntensityBar } from './IntensityBar.tsx'
+import { PhotosLink } from './PhotosLink.tsx'
 import { ResultPhoto } from './ResultPhoto.tsx'
 
 const t = es.confirm
@@ -35,7 +35,6 @@ export function ConfirmPerfume(props: Props) {
   const tags = perfume.acordes.length
     ? perfume.acordes
     : perfume.familias.map((family) => es.perfume.familyNames[family])
-  const search = encodeURIComponent(`${perfume.marca} ${perfume.nombre} perfume`)
 
   async function confirm() {
     setSending(true)
@@ -69,15 +68,7 @@ export function ConfirmPerfume(props: Props) {
         <IntensityBar intensity={perfume.intensidad} />
         {notice && <p role="status">{notice}</p>}
       </div>
-      <a
-        className="button-secondary confirm__button"
-        href={`https://www.google.com/search?tbm=isch&q=${search}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <ExternalLink aria-hidden="true" />
-        {t.seePhotos}
-      </a>
+      <PhotosLink marca={perfume.marca} nombre={perfume.nombre} />
       {error && (
         <p className="auth__error" role="alert">
           {error}

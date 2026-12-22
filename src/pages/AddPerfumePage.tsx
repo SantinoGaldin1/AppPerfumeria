@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
+import { PhotosLink } from '../components/PhotosLink.tsx'
 import { ResultPhoto } from '../components/ResultPhoto.tsx'
 import { SearchCard } from '../components/SearchCard.tsx'
 import { useLoad } from '../components/useLoad.ts'
@@ -217,7 +218,12 @@ export function AddPerfumePage() {
 
       {step.name === 'form' && (
         <>
-          {step.reading && <p className="card">{t.review}</p>}
+          {step.reading && (
+            <>
+              <p className="card">{t.review}</p>
+              <PhotosLink marca={step.reading.marca} nombre={step.reading.nombre} />
+            </>
+          )}
           <PerfumeForm
             canEditPerfume
             owned={owned}

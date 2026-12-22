@@ -5,7 +5,10 @@ import { withSupabase } from 'npm:@supabase/server@1'
 import { z } from 'npm:zod@4'
 import { CONCENTRATIONS, FAMILIES, INTENSITIES } from '../_shared/lists.ts'
 
-const MODEL = 'gemini-3.5-flash-lite'
+// Reconocer un frasco es más difícil que leer texto: la búsqueda prueba primero un
+// modelo más capaz y, si falla o no tiene cuota, usa el liviano
+const LITE = 'gemini-3.5-flash-lite'
+const MODELS = { label: [LITE], search: ['gemini-3.8-flash', LITE] }
 // Máximos por usuario y por día, para cuidar la cuota gratuita.
 // Valores de prueba: antes de pasar a main van 20 lecturas y 3 búsquedas
 const MODES = {
@@ -48,6 +51,10 @@ const searchSchema = z.object({
   ...photoFields,
 })
 
+const VERSION_RULES = `Muchas líneas tienen varias versiones con frascos parecidos. Fijate en
+el color del frasco, los dibujos y los adornos, y poné en nombre el nombre completo de la
+versión exacta, no solo el de la línea.`
+
 const PHOTO_RULES = `En caja poné [ymin, xmin, ymax, xmax] del frasco entero, con la tapa, en
 una escala de 0 a 1000 sobre la foto. Si no se ve un frasco, dejá caja vacía.
 En orientacion indicá hacia qué borde de la foto apunta la parte de arriba de las LETRAS
@@ -63,19 +70,22 @@ Según lo que sepas de ese perfume, estimá sus familias olfativas (de 1 a 3), s
 principales en español y su intensidad. Si la etiqueta no dice la concentración, dejá
 concentracion vacía. Si no hay un perfume o no se lee ni marca ni nombre, respondé
 encontrado = false.
+${VERSION_RULES}
 ${PHOTO_RULES}`,
   search: `Sos un experto en perfumes. Identificá qué perfume puede ser el de la foto, aunque
 no tenga texto: usá la forma del frasco, la tapa, los colores, el texto y su idioma.
-Considerá también marcas nacionales argentinas. Proponé hasta 3 candidatos distintos, del
-más probable al menos probable, cada uno con sus familias olfativas (de 1 a 3), acordes
+Considerá también marcas nacionales argentinas. Proponé 3 candidatos distintos (menos solo
+si estás seguro), del más probable al menos probable, incluyendo otras versiones de la
+misma línea, cada uno con sus familias olfativas (de 1 a 3), acordes
 principales en español e intensidad. Dejá concentracion vacía si no la sabés. Si en la
 foto no hay un perfume, devolvé candidatos vacío.
+${VERSION_RULES}
 ${PHOTO_RULES}`,
 }
 
 const fail = (code: string, status: number) => Response.json({ code }, { status })
 
-async function askGemini(mode: keyof typeof MODES, image: string) {
+async function askGemini(mode: keyof typeof MODES, image: string, model: string) {
   const schema = mode === 'label' ? labelSchema : searchSchema
   const response = await fetch(
     'https://generativelanguage.googleapis.com/v1beta/interactions',
@@ -86,7 +96,7 @@ async function askGemini(mode: keyof typeof MODES, image: string) {
         'x-goog-api-key': Deno.env.get('GEMINI_API_KEY')!,
       },
       body: JSON.stringify({
-        model: MODEL,
+        model,
         store: false, // no guardar la foto ni la respuesta en Google
         input: [
           { type: 'text', text: PROMPTS[mode] },
@@ -113,6 +123,17 @@ async function askGemini(mode: keyof typeof MODES, image: string) {
   return schema.parse(JSON.parse(text))
 }
 
+async function askWithFallback(mode: keyof typeof MODES, image: string) {
+  const [model, fallback] = MODELS[mode]
+  try {
+    return await askGemini(mode, image, model)
+  } catch (cause) {
+    if (!fallback) throw cause
+    console.error(model, cause)
+    return askGemini(mode, image, fallback)
+  }
+}
+
 export default {
   fetch: withSupabase({ auth: 'user' }, async (request, context) => {
     const body = requestSchema.safeParse(await request.json().catch(() => null))
@@ -132,7 +153,7 @@ export default {
     if (!allowed) return fail('daily_limit', 429)
 
     try {
-      return Response.json(await askGemini(mode, image))
+      return Response.json(await askWithFallback(mode, image))
     } catch (cause) {
       console.error(cause)
       const quota = cause instanceof Error && cause.message === 'quota'
