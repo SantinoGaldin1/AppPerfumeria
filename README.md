@@ -1,89 +1,90 @@
-# FragApp
+# FragApp — Qué perfume usar hoy
 
-**Tu colección de perfumes, con una recomendación para cada día.**
+Aplicación web para que quien tiene varios perfumes sepa **cuál usar cada día**. Sacás una
+foto de tus frascos, la app arma tu colección y te recomienda uno según el clima y la
+ocasión.
 
-FragApp es una aplicación web pensada primero para el celular. La idea: sacás una foto de
-tus perfumes, la inteligencia artificial los identifica y la app te sugiere cuál usar según
-el clima y la ocasión.
+**Demo:** https://fragapp.pages.dev · **Estado:** en desarrollo
 
-**Demo:** https://fragapp.pages.dev
+## El problema que resuelve
 
-> Proyecto en desarrollo. Abajo está el detalle de qué funciona hoy y qué falta.
+Con varios perfumes en el estante, se termina usando siempre el mismo, o uno pesado un día
+de calor. Y las apps de fragancias suelen ignorar las marcas nacionales o poco conocidas.
+FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un criterio claro.
 
-## A qué apunta
+## Cómo va a funcionar
 
-- **A quién:** personas con varios perfumes que no saben cuál elegir cada día, incluidas
-  las que usan marcas nacionales o poco conocidas.
-- **Qué resuelve:** ordena la colección y recomienda con criterio (temperatura, lluvia,
-  momento del día y ocasión).
-- **Decisión de diseño:** la IA solo lee etiquetas y redacta explicaciones. La
-  recomendación sale de **reglas propias**: es predecible, se puede testear y no gasta cuota.
-- **Restricción:** funciona entera con planes gratuitos.
+1. Creás tu cuenta y sacás una foto del perfume.
+2. La IA lee la etiqueta (marca, nombre y concentración) y lo busca en el catálogo.
+3. Confirmás que es ese y queda en **tu colección**.
+4. Si no está, **Buscar con IA** propone hasta 3 candidatos, o lo cargás a mano.
+5. Cada día la app cruza clima, momento del día y ocasión, y te **recomienda cuál usar**.
 
-## Estado
+La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
+no gasta cuota.
 
-| Funcionalidad | Estado |
-| --- | --- |
-| Proyecto base, CI y deploy | ✅ Listo |
-| Base de datos con Row Level Security | ✅ Listo |
-| Registro, inicio de sesión y cambio de contraseña con email | ✅ Listo |
-| Continuar con Google, privacidad, términos y eliminar cuenta | ⏳ En curso |
-| Carga manual de perfumes a la colección | 🔜 Planeado |
-| Identificación por foto con IA | 🔜 Planeado |
-| Búsqueda con IA para perfumes poco conocidos | 🔜 Planeado |
-| Clima y recomendación diaria | 🔜 Planeado |
-| Combinación de perfumes (layering) | 🔜 Planeado |
-| Versión móvil | 🔜 Planeado |
+> Hoy funcionan los pasos de cuenta: registro, inicio de sesión y contraseña. El resto está
+> en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
-## Diseño previsto
-
-Wireframes generados con IA, usados como guía visual. Todavía no son capturas de la app.
+## Así se va a ver
 
 | Colección | ¿Es este tu perfume? | Hoy | Agregar |
-| --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: |
 | <img src="docs/wireframes/01-coleccion.jpeg" width="180" alt="Wireframe de la colección de perfumes"> | <img src="docs/wireframes/02-es-este.jpeg" width="180" alt="Wireframe de confirmación de un perfume"> | <img src="docs/wireframes/03-hoy.jpeg" width="180" alt="Wireframe de la recomendación del día"> | <img src="docs/wireframes/04-agregar.jpeg" width="180" alt="Wireframe para agregar un perfume"> |
+
+_Wireframes generados con IA como guía visual; todavía no son capturas de la app._
+
+## Arquitectura
+
+```
+Usuario (celular o PC)
+      │
+      ▼
+Frontend  ── React en Cloudflare Pages
+      │  HTTPS (sesión del usuario)
+      ▼
+Supabase
+      ├─► Auth        (cuentas y sesiones)
+      ├─► PostgreSQL  (perfiles, catálogo y colecciones, con RLS)
+      └─► Edge Functions (planeado) ─► Gemini API  (lectura de la foto)
+
+Clima (planeado): Open-Meteo
+```
+
+- **Seguridad:** el frontend solo conoce la clave publicable. Las políticas **Row Level
+  Security** hacen que cada usuario acceda únicamente a lo suyo; las claves secretas viven
+  solo en el backend.
+- **Interfaz separada de la lógica:** reglas en `src/lib/` y servicios en `src/services/`,
+  para reutilizarlos en la futura app móvil.
+- **Todo gratuito:** solo herramientas con plan gratuito.
 
 ## Tecnologías
 
-| Área | Herramienta |
+| Capa | Herramienta |
 | --- | --- |
-| Interfaz | React 19, TypeScript estricto, React Router, CSS con variables |
-| Build | Vite |
-| Validación | Zod |
-| Base de datos y autenticación | Supabase (PostgreSQL, Auth, Row Level Security) |
-| Calidad | ESLint, Prettier, Vitest, GitHub Actions, Dependabot |
-| Hosting | Cloudflare Pages |
-| IA (planeado) | Gemini API, llamada solo desde el backend (Supabase Edge Functions) |
+| Frontend | [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/), [React Router](https://reactrouter.com/) y [Zod](https://zod.dev/) |
+| Base de datos y login | [PostgreSQL](https://www.postgresql.org/) y Auth en [Supabase](https://supabase.com/) |
+| Hosting | [Cloudflare Pages](https://pages.cloudflare.com/) |
+| IA (planeado) | [Gemini API](https://ai.google.dev/) |
 | Clima (planeado) | [Open-Meteo](https://open-meteo.com/) |
+| Calidad | [Vitest](https://vitest.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
+| CI/CD | [GitHub Actions](https://github.com/features/actions), Dependabot y deploy automático |
 
-## Arquitectura y seguridad
-
-- La interfaz está separada de las reglas (`src/lib/`) y de los servicios externos
-  (`src/services/`), para reutilizarlos en la versión móvil.
-- El frontend solo conoce la URL y la clave publicable de Supabase. Lo que protege los
-  datos son las políticas **RLS**: cada usuario accede únicamente a lo suyo.
-- Las claves secretas viven solo en el backend, nunca en el repositorio.
-- Cambios en la base únicamente con migraciones SQL versionadas.
-
-## Estructura
+## Estructura del repositorio
 
 ```
-├─ src/
-│  ├─ pages/         Pantallas
-│  ├─ components/    Piezas reutilizables
-│  ├─ lib/           Reglas puras, con sus tests
-│  ├─ services/      Conexión con Supabase
-│  ├─ styles/        Sistema de diseño (tokens.css)
-│  └─ i18n/          Textos de la interfaz
-├─ supabase/         Migraciones SQL
-└─ docs/             Decisiones técnicas y wireframes
+src/        Aplicación: pantallas, componentes, reglas, servicios, estilos y textos.
+supabase/   Migraciones SQL: tablas, permisos y políticas.
+docs/       Decisiones técnicas y wireframes.
+public/     Archivos estáticos (ícono).
+.github/    Workflow de CI y configuración de Dependabot.
 ```
 
 ## Cómo ejecutarlo
 
 Requiere Node 24 y un proyecto de Supabase.
 
-1. Instalá las dependencias con `npm install`.
+1. `npm install`
 2. Copiá `.env.example` como `.env.local` y completá la URL y la clave publicable.
 3. Aplicá la base de datos:
 
@@ -93,28 +94,29 @@ Requiere Node 24 y un proyecto de Supabase.
    npx supabase db push --remote
    ```
 
-4. En Supabase, **Authentication → URL Configuration**: agregá `http://localhost:5173/**`
-   y tu dirección publicada a las URLs de redirección.
-5. Levantá la app con `npm run dev`.
+4. En Supabase, **Authentication → URL Configuration**, agregá `http://localhost:5173/**`
+   a las URLs de redirección.
+5. `npm run dev`
 
-| Script | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Chequeo de tipos y build de producción |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | Chequeo de tipos |
-| `npm test` | Tests con Vitest |
-| `npm run format` | Formatea con Prettier |
+Antes de subir cambios: `npm run lint`, `npm run format:check`, `npm test` y `npm run build`.
 
-## Flujo de trabajo y deploy
+Los cambios llegan primero a `dev`; `main` es lo publicado, con las variables `VITE_*`
+cargadas en Cloudflare Pages. El motivo de cada decisión está en
+[`docs/decisions/`](docs/decisions/).
 
-- `dev`: reciben primero los cambios, que se prueban localmente.
-- `main`: versión publicada. Cloudflare Pages la compila sola (`npm run build`, carpeta
-  `dist`) con las variables `VITE_*` cargadas en el panel.
+## Estado y hoja de ruta
 
-Las decisiones técnicas, con su motivo, están en [`docs/decisions/`](docs/decisions/).
+- [x] Proyecto base, CI y deploy
+- [x] Base de datos con Row Level Security
+- [x] Registro, inicio de sesión y contraseña con email
+- [ ] Continuar con Google, privacidad, términos y eliminar cuenta
+- [ ] Carga manual de perfumes
+- [ ] Identificación por foto y búsqueda con IA
+- [ ] Clima y recomendación diaria
+- [ ] Combinación de perfumes (layering)
+- [ ] Versión móvil
 
-## Autor y derechos
+---
 
-Proyecto de portfolio de [SantinoGaldin1](https://github.com/SantinoGaldin1).
-El código es público para consulta; todos los derechos reservados.
+Proyecto de portfolio de [SantinoGaldin1](https://github.com/SantinoGaldin1). Código público
+para consulta; todos los derechos reservados.
