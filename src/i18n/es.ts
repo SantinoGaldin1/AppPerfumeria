@@ -150,9 +150,9 @@ export const es = {
     rotate: 'Girar foto',
     seePhotos: 'Ver fotos de este perfume',
     yes: 'Sí, es este',
-    next: 'No, mostrar otro',
-    no: 'No es este',
-    manual: 'Cargar manualmente',
+    swipe: (total: number) => `Hay ${total} opciones: deslizá para verlas`,
+    none: '¿No es ninguno? Cargalo manualmente',
+    notThis: '¿No es este? Cargalo manualmente',
   },
   perfume: {
     addTitle: 'Agregar perfume',

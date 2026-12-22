@@ -16,6 +16,9 @@
 
 ## Pendientes anotados
 
+- **Foto en la colección** (hacer después del paso 6): mostrar en la grilla y en el detalle
+  la foto recortada que sacó el usuario. Se guarda achicada en `coleccion.foto` (la columna
+  ya existe). No usar fotos de Google: son de terceros y quedan fuera del MVP.
 - **Antes del próximo PR a `main`:** en `read-label`, volver los límites de prueba
   (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
 

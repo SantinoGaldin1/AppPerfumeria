@@ -650,7 +650,7 @@ fieldset {
 /* Frasco chico: la marca y el nombre tienen que verse sin bajar mucho */
 .confirm__card .bottle {
   width: auto;
-  height: 12dvh;
+  height: 8dvh;
 }
 
 .confirm__tags {
@@ -697,4 +697,69 @@ fieldset {
 /* Como en una app: deslizar hacia abajo no recarga la página ni pierde la foto */
 body {
   overscroll-behavior-y: contain;
+}
+
+/* ---------- Tarjetas deslizables de candidatos ---------- */
+
+/* Deslizamiento nativo: cada tarjeta se acomoda sola en el centro */
+.carousel {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel > li {
+  /* Menos del ancho total, para que se asome la siguiente */
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+
+.carousel > li:only-child {
+  flex-basis: 100%;
+}
+
+.confirm__actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.confirm__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.confirm__dots button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.confirm__dots button[aria-current='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Más compacto, para que la tarjeta entera entre en pantallas chicas */
+.confirm .result-photo {
+  height: 22dvh;
+}
+
+.confirm__card.card {
+  padding: var(--space-3);
+}
+
+.confirm__actions .photos-link {
+  padding-inline: var(--space-2);
 }

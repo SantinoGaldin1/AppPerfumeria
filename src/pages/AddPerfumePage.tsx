@@ -30,10 +30,10 @@ type Step =
   | { name: 'photo'; error?: string }
   | { name: 'analyzing'; message: string }
   // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo
-  | { name: 'candidates'; list: Candidate[]; index: number; reading?: LabelReading }
+  | { name: 'candidates'; list: Candidate[]; reading?: LabelReading }
   | { name: 'owned'; reading: LabelReading; itemId: string }
   // Ya está en el catálogo: se pregunta antes de agregarlo
-  | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[]; index: number }
+  | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[] }
   // reading vacío = carga manual
   | { name: 'form'; reading?: LabelReading }
 
@@ -76,7 +76,7 @@ export function AddPerfumePage() {
       return
     }
     setPhoto(result.photo)
-    setStep({ name: 'candidates', list: result.data, index: 0, reading })
+    setStep({ name: 'candidates', list: result.data, reading })
   }
 
   async function analyze(picked: File) {
@@ -100,7 +100,7 @@ export function AddPerfumePage() {
     const found = await findInCatalog(result.data).catch(() => [])
     setStep(
       found.length
-        ? { name: 'confirm', reading: result.data, found, index: 0 }
+        ? { name: 'confirm', reading: result.data, found }
         : { name: 'form', reading: result.data },
     )
   }
@@ -164,54 +164,35 @@ export function AddPerfumePage() {
 
       {step.name === 'confirm' && (
         <ConfirmPerfume
-          key={step.found[step.index].id}
-          perfume={step.found[step.index]}
+          candidates={step.found}
           photo={photo}
           onRotate={rotate}
-          position={step.index + 1}
-          total={step.found.length}
-          onYes={async () => {
-            const error = await addToCollection(step.found[step.index].id)
+          onYes={async (index) => {
+            const error = await addToCollection(step.found[index].id)
             if (!error) await navigate('/')
             return error
           }}
-          onNo={() =>
-            setStep(
-              step.index + 1 < step.found.length
-                ? { ...step, index: step.index + 1 }
-                : { name: 'form', reading: step.reading },
-            )
-          }
           onManual={() => setStep({ name: 'form', reading: step.reading })}
+          onSearch={file && (() => search(file, step.reading))}
         />
       )}
 
       {step.name === 'candidates' && (
         <ConfirmPerfume
-          key={step.index}
-          perfume={step.list[step.index]}
-          notice={
-            owned?.some((item) => isSamePerfume(step.list[step.index], item.perfumes))
+          candidates={step.list.map((candidate) => ({
+            ...candidate,
+            notice: owned?.some((item) => isSamePerfume(candidate, item.perfumes))
               ? t.owned
-              : undefined
-          }
+              : undefined,
+          }))}
           photo={photo}
           onRotate={rotate}
-          position={step.index + 1}
-          total={step.list.length}
-          onYes={async () => {
-            const values = { ...step.list[step.index], nota_personal: '' }
+          onYes={async (index) => {
+            const values = { ...step.list[index], nota_personal: '' }
             const error = await addPerfume(values, 'estimado_ia')
             if (!error) await navigate('/')
             return error
           }}
-          onNo={() =>
-            setStep(
-              step.index + 1 < step.list.length
-                ? { ...step, index: step.index + 1 }
-                : { name: 'form', reading: step.reading },
-            )
-          }
           onManual={() => setStep({ name: 'form', reading: step.reading })}
         />
       )}
