@@ -22,7 +22,7 @@ Se construye primero como **web responsive mobile-first** para probar rápido y 
 - Hosting del frontend: Cloudflare Pages (elegido, ver `docs/decisions/0002-hosting-cloudflare-pages.md`).
 
 ## Estructura del repositorio
-El proyecto vive en el Escritorio del autor: `Escritorio/Programacion/AppPerfumeria/`. Esa carpeta es la raíz del repositorio (donde se ejecuta Claude Code) y ya contiene `CLAUDE.md` e `ImagenesDisenio/`. Crear el proyecto de Vite dentro de ella, sin crear una carpeta nueva. El nombre del paquete en `package.json` va en minúsculas (`fragapp`), aunque la carpeta se llame `AppPerfumeria`.
+El proyecto vive en el Escritorio del autor: `Escritorio/Programacion/AppPerfumeria/`, que es la raíz del repositorio (donde se ejecuta Claude Code). No agregar archivos sueltos en la raíz si pueden ir en una carpeta o en `package.json`. Crear el proyecto de Vite dentro de ella, sin crear una carpeta nueva. El nombre del paquete en `package.json` va en minúsculas (`fragapp`), aunque la carpeta se llame `AppPerfumeria`.
 ```
 AppPerfumeria/
 ├─ CLAUDE.md
@@ -30,7 +30,7 @@ AppPerfumeria/
 ├─ LICENSE                 (decidir con el autor antes del primer push público)
 ├─ .gitignore  .env.example  .editorconfig  .nvmrc
 ├─ .github/workflows/ci.yml
-├─ ImagenesDisenio/        (wireframes)
+├─ docs/wireframes/         (wireframes)
 ├─ docs/decisions/         (una nota corta por decisión importante)
 ├─ supabase/migrations/    (migraciones SQL de Supabase)
 └─ src/
@@ -120,7 +120,7 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Evitar combinar dos perfumes pesados y dulces. Máximo 2 perfumes por combinación.
 
 ## Diseño
-Wireframes en `ImagenesDisenio/`, generados con IA (guía visual, no pixel-perfect): `01-coleccion.jpeg` (Mi colección), `02-es-este.jpeg` (¿Es este tu perfume?), `03-hoy.jpeg` (Hoy) y `04-agregar.jpeg` (Agregar perfume).
+Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfect): `01-coleccion.jpeg` (Mi colección), `02-es-este.jpeg` (¿Es este tu perfume?), `03-hoy.jpeg` (Hoy) y `04-agregar.jpeg` (Agregar perfume).
 
 **Sistema de diseño (valores iniciales; ajustar mirando los wireframes):**
 - Solo modo oscuro. Colores: fondo `#0E0A14`, tarjetas `#1A1325`, superficie elevada y bordes suaves `#2A1F3D`, violeta `#6D3FC0` y `#8B5CF6` (suave), dorado `#C9A24B` (acentos, botón principal, ítem activo) y `#E6C77A` (claro), texto `#F5F0E8` y secundario `#A89FB5`.
@@ -130,7 +130,7 @@ Wireframes en `ImagenesDisenio/`, generados con IA (guía visual, no pixel-perfe
 - Tipografías (Google Fonts, sin cursivas): **Playfair Display** para títulos e **Inter** para textos y botones.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
 - Un único margen lateral y una única barra de navegación inferior en todas las pantallas: Colección, Hoy, Perfil y botón central dorado "+". Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
-- Si un mockup nuevo adjuntado en el chat difiere de `ImagenesDisenio/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
+- Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
 - No hay imágenes de catálogo de los perfumes. Mostrar la foto del usuario (recortada) o una ilustración genérica de frasco, con color según la familia olfativa.
