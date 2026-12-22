@@ -80,3 +80,88 @@ button {
   width: var(--illustration-width);
   color: var(--accent-gold);
 }
+
+/* ---------- Enlaces y botones ---------- */
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-gold-light);
+}
+
+.button-primary,
+.button-secondary {
+  padding: 0 var(--space-4);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------- Pantallas de cuenta ---------- */
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: calc(100dvh - 2 * var(--space-3));
+  text-align: center;
+}
+
+.auth form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+.auth label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* 16px (fs-md) evita que iOS haga zoom al enfocar el campo */
+.auth input {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+
+.auth p {
+  margin: 0;
+}
+
+.auth__error {
+  color: var(--danger);
+}
+
+.auth nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

@@ -1,11 +1,33 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { SessionRoute } from './components/SessionRoute.tsx'
+import {
+  ChangePasswordPage,
+  LoginPage,
+  RecoverPage,
+  RegisterPage,
+} from './pages/AuthPages.tsx'
 import { WelcomePage } from './pages/WelcomePage.tsx'
 
-/**
- * Componente raíz. Cuando haya más de una pantalla, acá van las rutas
- * (incluidas las protegidas, que exigen sesión iniciada).
- */
+/** Componente raíz: la tabla de rutas de la app. */
 function App() {
-  return <WelcomePage />
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Solo sin sesión */}
+        <Route element={<SessionRoute requireSession={false} />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/registro" element={<RegisterPage />} />
+          <Route path="/recuperar" element={<RecoverPage />} />
+        </Route>
+        {/* Protegidas */}
+        <Route element={<SessionRoute requireSession />}>
+          <Route path="/" element={<WelcomePage />} />
+          <Route path="/cambiar-clave" element={<ChangePasswordPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App
