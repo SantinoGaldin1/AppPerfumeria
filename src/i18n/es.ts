@@ -141,6 +141,7 @@ export const es = {
     title: '¿Es este tu perfume?',
     count: (position: number, total: number) => `Candidato ${position} de ${total}`,
     photoAlt: 'Tu foto',
+    rotate: 'Girar foto',
     seePhotos: 'Ver fotos de este perfume',
     yes: 'Sí, es este',
     next: 'No, mostrar otro',

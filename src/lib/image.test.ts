@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cropBox, fitSize } from './image.ts'
+import { cropBox, degreesToUpright, fitSize } from './image.ts'
 
 describe('fitSize', () => {
   it('reduce manteniendo la proporción, vertical u horizontal', () => {
@@ -27,5 +27,14 @@ describe('cropBox', () => {
     expect(cropBox([], 800, 600)).toEqual(full)
     expect(cropBox([900, 300, 100, 700], 800, 600)).toEqual(full)
     expect(cropBox([0, 0, 5000, 10], 800, 600)).toEqual(full)
+  })
+})
+
+describe('degreesToUpright', () => {
+  it('gira según hacia dónde apunta la parte de arriba', () => {
+    expect(degreesToUpright('arriba')).toBe(0)
+    expect(degreesToUpright('abajo')).toBe(180)
+    expect(degreesToUpright('izquierda')).toBe(90)
+    expect(degreesToUpright('derecha')).toBe(270)
   })
 })

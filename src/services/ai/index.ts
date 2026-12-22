@@ -4,6 +4,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { es } from '../../i18n/es.ts'
 import { CONCENTRATIONS, FAMILIES, INTENSITIES, stripBrand } from '../../lib/perfume.ts'
+import { degreesToUpright, DIRECTIONS } from '../../lib/image.ts'
 import { compressImage, cropPhoto } from '../image.ts'
 import { supabase } from '../supabase.ts'
 
@@ -18,7 +19,7 @@ const labelSchema = z.object({
   intensidad: z.enum(INTENSITIES),
   // Si el backend no la manda, se muestra la foto sin recortar
   caja: z.array(z.number()).default([]),
-  giro: z.enum(['0', '90', '180', '270']).default('0'),
+  orientacion: z.enum(DIRECTIONS).default('arriba'),
 })
 
 export type LabelReading = z.infer<typeof labelSchema>
@@ -55,7 +56,7 @@ export async function readLabel(file: File): Promise<Result> {
   const photo = await cropPhoto(
     image,
     reading.data.caja,
-    Number(reading.data.giro),
+    degreesToUpright(reading.data.orientacion),
   ).catch(() => `data:image/jpeg;base64,${image}`)
   return { data: { ...reading.data, nombre: stripBrand(marca, nombre) }, photo }
 }

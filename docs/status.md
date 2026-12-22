@@ -9,9 +9,8 @@
 
 ## Sigue
 
-- Paso 4 (foto con IA): hecho y probado por el autor en PC y celular.
-- Paso 5 (buscar en el catálogo y confirmar): código en `dev`, falta probarlo con
-  datos reales.
+- Pasos 4 y 5 hechos y probados por el autor en PC y celular (en `dev`, no en `main`).
+- A verificar: que la IA enderece bien la foto (hay botón para girar a mano).
 - Después: paso 6, "Buscar con IA" con candidatos (reutiliza la pantalla "¿Es este?").
 
 ## Pendientes anotados

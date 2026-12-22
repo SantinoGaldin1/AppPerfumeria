@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
+import { ResultPhoto } from '../components/ResultPhoto.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
+import { cropPhoto } from '../services/image.ts'
 import { readLabel, type LabelReading } from '../services/ai/index.ts'
 import { isSamePerfume } from '../lib/perfume.ts'
 import {
@@ -39,6 +41,11 @@ export function AddPerfumePage() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [step.name])
+
+  // Gira a mano en el dispositivo: no gasta cuota de la IA
+  async function rotate() {
+    setPhoto(await cropPhoto(photo.split(',')[1], [], 90))
+  }
 
   async function analyze(file: File) {
     setPhoto('')
@@ -94,7 +101,7 @@ export function AddPerfumePage() {
       )}
 
       {photo && (step.name === 'owned' || (step.name === 'form' && step.reading)) && (
-        <img className="result-photo" src={photo} alt={es.confirm.photoAlt} />
+        <ResultPhoto photo={photo} onRotate={rotate} />
       )}
 
       {step.name === 'owned' && (
@@ -130,6 +137,7 @@ export function AddPerfumePage() {
           key={step.found[step.index].id}
           perfume={step.found[step.index]}
           photo={photo}
+          onRotate={rotate}
           position={step.index + 1}
           total={step.found.length}
           onYes={async () => {

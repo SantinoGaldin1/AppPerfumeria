@@ -155,7 +155,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). Queda pendiente "Eliminar cuenta" (ver Autenticación).
 - [x] 3. Carga manual de perfumes a la colección.
 - [x] 4. Foto → lectura de etiqueta con IA.
-- [ ] 5. Búsqueda en la base y confirmación del usuario.
+- [x] 5. Búsqueda en la base y confirmación del usuario.
 - [ ] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [ ] 7. Clima con Open-Meteo.
 - [ ] 8. Recomendación diaria por reglas.

@@ -4,6 +4,7 @@ import { es } from '../i18n/es.ts'
 import type { CatalogPerfume } from '../services/collection.ts'
 import { BottleIllustration } from './BottleIllustration.tsx'
 import { IntensityBar } from './IntensityBar.tsx'
+import { ResultPhoto } from './ResultPhoto.tsx'
 
 const t = es.confirm
 
@@ -11,6 +12,7 @@ type Props = {
   perfume: CatalogPerfume
   /** La foto que sacó el usuario, recortada al frasco */
   photo: string
+  onRotate: () => void
   position: number
   total: number
   /** Devuelve el mensaje de error, o null si guardó */
@@ -21,7 +23,7 @@ type Props = {
 
 /** "¿Es este tu perfume?" (wireframe 02). */
 export function ConfirmPerfume(props: Props) {
-  const { perfume, photo, position, total, onYes, onNo, onManual } = props
+  const { perfume, photo, onRotate, position, total, onYes, onNo, onManual } = props
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const tags = perfume.acordes.length
@@ -45,7 +47,7 @@ export function ConfirmPerfume(props: Props) {
     <div className="confirm">
       {total > 1 && <p className="confirm__count">{t.count(position, total)}</p>}
       <h2>{t.title}</h2>
-      <img className="result-photo" src={photo} alt={t.photoAlt} />
+      <ResultPhoto photo={photo} onRotate={onRotate} />
       <div className="card confirm__card">
         <span data-family={perfume.familias[0]}>
           <BottleIllustration />

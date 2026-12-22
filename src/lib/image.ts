@@ -28,3 +28,13 @@ export function cropBox(box: number[], width: number, height: number, margin = 0
     height: Math.round(Math.min(1, bottom + padY) * height) - y,
   }
 }
+
+export const DIRECTIONS = ['arriba', 'derecha', 'abajo', 'izquierda'] as const
+
+/**
+ * Grados a girar (sentido horario) para que quede arriba lo que en la foto apunta
+ * hacia "direction". La IA solo dice hacia dónde apunta: la cuenta la hacemos acá.
+ */
+export function degreesToUpright(direction: (typeof DIRECTIONS)[number]) {
+  return { arriba: 0, derecha: 270, abajo: 180, izquierda: 90 }[direction]
+}

@@ -610,13 +610,33 @@ fieldset {
 
 /* La foto del usuario siempre entera: contain nunca corta el frasco */
 .result-photo {
+  position: relative;
   flex-shrink: 0;
-  width: 100%;
   height: 30dvh;
-  object-fit: contain;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   background: var(--bg-card);
+}
+
+.result-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.result-photo button {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--accent-gold);
+  cursor: pointer;
 }
 
 .confirm__card {
