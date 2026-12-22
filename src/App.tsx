@@ -6,6 +6,7 @@ import {
   RecoverPage,
   RegisterPage,
 } from './pages/AuthPages.tsx'
+import { LegalPage } from './pages/LegalPage.tsx'
 import { WelcomePage } from './pages/WelcomePage.tsx'
 
 /** Componente raíz: la tabla de rutas de la app. */
@@ -13,6 +14,9 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Públicas */}
+        <Route path="/privacidad" element={<LegalPage document="privacy" />} />
+        <Route path="/terminos" element={<LegalPage document="terms" />} />
         {/* Solo sin sesión */}
         <Route element={<SessionRoute requireSession={false} />}>
           <Route path="/login" element={<LoginPage />} />

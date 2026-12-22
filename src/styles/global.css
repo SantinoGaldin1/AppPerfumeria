@@ -114,6 +114,112 @@ button:disabled {
   cursor: default;
 }
 
+/* ---------- Privacidad y términos ---------- */
+
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.legal > a {
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.legal h1,
+.legal h2,
+.legal p {
+  margin: 0;
+}
+
+.legal p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Encabezado centrado, separado por una línea dorada de 1px */
+.legal__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--accent-gold);
+  text-align: center;
+}
+
+.legal__header .bottle {
+  width: var(--space-5);
+}
+
+.legal__header h1 {
+  font-size: var(--fs-xl);
+}
+
+.legal__header p {
+  font-size: var(--fs-sm);
+}
+
+.legal .legal__brand {
+  color: var(--accent-gold-light);
+  font-family: var(--font-title);
+}
+
+.legal__sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: section;
+}
+
+.legal__sections li {
+  counter-increment: section;
+}
+
+.legal__sections h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-lg);
+}
+
+/* Número dorado dentro de un círculo */
+.legal__sections h2::before {
+  content: counter(section);
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  color: var(--accent-gold);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+}
+
+.legal__contact {
+  border-color: var(--accent-purple);
+  text-align: center;
+}
+
+.legal__contact h2 {
+  font-size: var(--fs-lg);
+}
+
 /* ---------- Pantallas de cuenta ---------- */
 
 .auth {
@@ -164,4 +270,14 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.auth__legal {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+/* Enlaces dentro de una oración: sin la altura de botón */
+.auth__legal a {
+  display: inline;
 }

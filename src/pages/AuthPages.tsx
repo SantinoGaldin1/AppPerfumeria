@@ -1,6 +1,7 @@
 // Las cuatro pantallas de cuenta. Comparten AuthForm y solo cambian campos y acción.
 import { Link } from 'react-router'
 import { AuthForm, type Field } from '../components/AuthForm.tsx'
+import { GoogleButton } from '../components/GoogleButton.tsx'
 import { es } from '../i18n/es.ts'
 import {
   loginSchema,
@@ -32,6 +33,7 @@ export function LoginPage() {
       submitLabel={t.loginButton}
       fields={[emailField, passwordField]}
       schema={loginSchema}
+      extra={<GoogleButton />}
       onSubmit={async ({ email, password }) => ({
         error: await signIn(email, password),
       })}
@@ -49,6 +51,7 @@ export function RegisterPage() {
       submitLabel={t.registerButton}
       fields={[emailField, newPasswordField]}
       schema={registerSchema}
+      extra={<GoogleButton />}
       onSubmit={async ({ email, password }) => {
         const { error, needsConfirmation } = await signUp(email, password)
         return { error, success: needsConfirmation ? t.confirmEmail : undefined }
