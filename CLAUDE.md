@@ -181,4 +181,4 @@ Requiere Node 24.
 - `npm run typecheck`: TypeScript sin generar archivos.
 - `npm run format` / `npm run format:check`: Prettier.
 - `npm run preview`: ver el build.
-- `npx supabase db push`: aplicar migraciones nuevas al proyecto de Supabase.
+- `npx supabase db push --remote`: aplicar migraciones nuevas al proyecto de Supabase.

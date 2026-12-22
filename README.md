@@ -54,7 +54,7 @@ Configuración del proyecto conectado a este repositorio:
 ```bash
 npx supabase login
 npx supabase link --project-ref <id-del-proyecto>
-npx supabase db push
+npx supabase db push --remote
 ```
 
 3. En el panel, **Authentication → URL Configuration**: Site URL con la dirección publicada
