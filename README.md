@@ -34,12 +34,13 @@ npm run dev
 - `dev`: acá llegan primero los cambios. Se prueban localmente con `npm run dev`.
 - `main`: versión publicada.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Configuración del proyecto conectado a este repositorio:
+La configuración está en `wrangler.jsonc`. En el panel de Cloudflare, con este repositorio
+conectado:
 
 | Campo | Valor |
 | --- | --- |
 | Rama de producción | `main` |
 | Comando de build | `npm run build` |
-| Carpeta de salida | `dist` |
+| Comando de deploy | `npx wrangler deploy` |

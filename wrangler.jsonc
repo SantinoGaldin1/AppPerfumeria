@@ -1,0 +1,13 @@
+// Configuración de Cloudflare Workers: publica la app como archivos estáticos.
+// Acá no van claves ni datos secretos.
+{
+  // Tiene que coincidir con el nombre del proyecto en el panel de Cloudflare
+  "name": "appperfumeria",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    // Carpeta que genera "npm run build"
+    "directory": "./dist",
+    // Cualquier ruta devuelve index.html, así React maneja la navegación
+    "not_found_handling": "single-page-application",
+  },
+}
