@@ -1,6 +1,7 @@
 // Ver y editar un perfume.
 import { formatAccords } from '../lib/perfume.ts'
 import { Link, useNavigate, useParams } from 'react-router'
+import { BackLink } from '../components/BackLink.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
@@ -35,7 +36,7 @@ function useItem() {
   const fallback = message && (
     <main className="screen">
       <p role="status">{message}</p>
-      <Link to="/">{t.back}</Link>
+      <BackLink to="/" />
     </main>
   )
   return { item: state?.data, fallback }
@@ -60,7 +61,7 @@ export function PerfumeDetailPage() {
 
   return (
     <main className="screen">
-      <Link to="/">← {t.back}</Link>
+      <BackLink to="/" />
       <header className="detail__header">
         <PerfumeArt photo={item.foto} family={perfume.familias[0]} />
         <p className="perfume-card__brand">{perfume.marca}</p>
@@ -112,7 +113,7 @@ export function EditPerfumePage() {
 
   return (
     <main className="screen">
-      <Link to={`/perfume/${item.id}`}>← {t.back}</Link>
+      <BackLink to={`/perfume/${item.id}`} />
       <h1>{t.editTitle}</h1>
       <PerfumeForm
         item={item}

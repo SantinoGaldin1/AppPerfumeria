@@ -13,27 +13,28 @@ const citrus = {
 }
 
 describe('atomizaciones', () => {
-  it('siete para un pesado y más para un cítrico liviano', () => {
+  it('siete para un pesado y más para un cítrico liviano, sin pasar de nueve', () => {
     expect(spraysFor(heavy, 'templado', 'diario')).toBe(7)
-    expect(spraysFor(citrus, 'calor', 'diario')).toBe(11)
+    expect(spraysFor(citrus, 'calor', 'diario')).toBe(9)
   })
 
   it('cambian con la ocasión y con la presencia elegida', () => {
     expect(spraysFor(heavy, 'templado', 'trabajo')).toBe(5)
     expect(spraysFor(heavy, 'templado', 'salida')).toBe(9)
-    expect(spraysFor(heavy, 'templado', 'diario', 'tranquila')).toBe(5)
     expect(spraysFor(heavy, 'templado', 'diario', 'presencia')).toBe(9)
+    expect(spraysFor(heavy, 'templado', 'diario', 'tranquila')).toBe(5)
   })
 
-  it('no se pasa de los límites', () => {
+  it('mínimo 5, y 12 solo en una salida con presencia', () => {
     const extract = { ...heavy, concentracion: 'Parfum' }
-    expect(spraysFor(extract, 'calor', 'trabajo', 'tranquila')).toBe(3)
-    expect(spraysFor(citrus, 'frio', 'salida', 'presencia')).toBe(14)
+    expect(spraysFor(extract, 'calor', 'trabajo', 'tranquila')).toBe(5)
+    expect(spraysFor(citrus, 'frio', 'salida', 'presencia')).toBe(12)
+    expect(spraysFor(citrus, 'frio', 'cita', 'presencia')).toBe(9)
   })
 
   it('al combinar, la base lleva el doble que el de arriba', () => {
     expect(layeringSprays(heavy, citrus, 'templado', 'diario')).toEqual({
-      base: 6,
+      base: 5,
       top: 3,
     })
   })

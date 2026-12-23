@@ -36,7 +36,9 @@ export function spraysFor(
   // Con frío proyecta menos; con calor, un pesado puede saturar
   if (climate === 'frio') sprays += 1
   if (climate === 'calor' && perfume.intensidad === 'pesado') sprays -= 1
-  return Math.min(14, Math.max(3, sprays))
+  // Solo una salida en la que se pide presencia puede pasar de 9
+  const max = occasion === 'salida' && presence === 'presencia' ? 12 : 9
+  return Math.min(max, Math.max(5, sprays))
 }
 
 /**

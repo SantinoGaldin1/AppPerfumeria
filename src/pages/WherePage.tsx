@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { BackLink } from '../components/BackLink.tsx'
 import { Mannequin } from '../components/Mannequin.tsx'
 import { es } from '../i18n/es.ts'
 
@@ -8,7 +8,7 @@ const t = es.where
 export function WherePage() {
   return (
     <main className="screen">
-      <Link to="/hoy">← {es.perfume.back}</Link>
+      <BackLink to="/hoy" />
       <h1>{t.title}</h1>
       <p>{t.hint}</p>
       <Mannequin />

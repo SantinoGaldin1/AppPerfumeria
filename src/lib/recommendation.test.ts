@@ -3,6 +3,7 @@ import {
   climateOf,
   isNight,
   rankPerfumes,
+  suits,
   skyOf,
   type Context,
 } from './recommendation.ts'
@@ -54,6 +55,20 @@ describe('recomendación', () => {
   it('entre parecidos, prefiere el que no se usó hace poco', () => {
     const twins = [{ ...floral, recentlyUsed: true }, floral]
     expect(rankPerfumes(twins, (p) => p, base, 0)[0]).toBe(floral)
+  })
+
+  it('el mismo perfume no gana en todas las ocasiones', () => {
+    const woody = { familias: ['amaderada' as const], intensidad: 'medio' as const }
+    const sweet = { familias: ['gourmand' as const], intensidad: 'pesado' as const }
+    const top = (occasion: Context['occasion']) =>
+      rankPerfumes([woody, sweet], (p) => p, { ...base, temperature: 20, occasion }, 0)[0]
+    expect([top('diario'), top('salida'), top('cita')]).toEqual([woody, sweet, sweet])
+  })
+
+  it('avisa cuando un perfume no acompaña la ocasión', () => {
+    const at = (occasion: Context['occasion']) =>
+      suits(heavy, { ...base, temperature: 20, occasion })
+    expect([at('cita'), at('deporte'), at('trabajo')]).toEqual([true, false, false])
   })
 
   it('clasifica el clima y la hora', () => {

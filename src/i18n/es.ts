@@ -196,7 +196,9 @@ export const es = {
     },
     presenceLabel: 'Cuánta presencia querés',
     presence: { tranquila: 'Actividad tranquila', presencia: 'Quiero presencia' },
-    where: '¿Dónde atomizar el perfume?',
+    where: '¿Dónde atomizar?',
+    noMatch:
+      'Ninguno de tu colección es ideal para esta ocasión. Este es el que mejor zafa.',
   },
   wishlist: {
     add: 'Agregar a la Wishlist',

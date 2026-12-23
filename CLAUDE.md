@@ -126,7 +126,7 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Trabajar con familias, acordes e intensidad, no con la pirámide completa de notas.
 - Base más pesada abajo y perfume liviano arriba, nunca al revés. Mejor si comparten al menos un acorde.
 - Evitar combinar dos perfumes pesados y dulces. Máximo 2 perfumes por combinación.
-- Atomizaciones según intensidad, familia, concentración, clima, ocasión y presencia elegida: `src/lib/sprays.ts` (base 7 a 9, pedido del autor). En layering la base lleva dos tercios.
+- Atomizaciones según intensidad, familia, concentración, clima, ocasión y presencia elegida: `src/lib/sprays.ts` (mínimo 5, máximo 9; 12 solo en salida con presencia; pedido del autor). En layering la base lleva dos tercios.
 - Pantalla "Dónde atomizar": silueta 3D propia en canvas, sin librerías (`src/lib/body3d.ts`).
 
 ## Diseño

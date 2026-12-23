@@ -15,6 +15,7 @@ import {
   OCCASIONS,
   rankPerfumes,
   skyOf,
+  suits,
   type Occasion,
 } from '../lib/recommendation.ts'
 import { layeringSprays, spraysFor, type Presence } from '../lib/sprays.ts'
@@ -60,15 +61,16 @@ export function TodayPage() {
     uses.filter((use) => isRecent(use.fecha, today)).map((use) => use.perfumes.id),
   )
   const sky = weather ? skyOf(weather.code) : undefined
+  const context = {
+    temperature: weather?.temperature,
+    rain: sky === 'lluvia' || sky === 'tormenta',
+    night: isNight(now.getHours()),
+    occasion,
+  }
   const ranked = rankPerfumes(
     items,
     (item) => ({ ...item.perfumes, recentlyUsed: recent.has(item.perfumes.id) }),
-    {
-      temperature: weather?.temperature,
-      rain: sky === 'lluvia' || sky === 'tormenta',
-      night: isNight(now.getHours()),
-      occasion,
-    },
+    context,
     day,
   )
   const pick = ranked[skip % (ranked.length || 1)]
@@ -144,6 +146,11 @@ export function TodayPage() {
           ) : (
             <>
               <h2 className="today__label">{t.title}</h2>
+              {!suits(pick.perfumes, context) && (
+                <p className="today__date" role="status">
+                  {t.noMatch}
+                </p>
+              )}
               <Link
                 className="card today__pick"
                 to={`/perfume/${pick.id}`}
@@ -181,15 +188,20 @@ export function TodayPage() {
                 ))}
               </div>
               <UseButton perfumeId={pick.perfumes.id} />
-              {ranked.length > 1 && (
-                <button
-                  className="button-secondary"
-                  type="button"
-                  onClick={() => setSkip(skip + 1)}
-                >
-                  {t.another}
-                </button>
-              )}
+              <div className="today__actions">
+                {ranked.length > 1 && (
+                  <button
+                    className="button-secondary"
+                    type="button"
+                    onClick={() => setSkip(skip + 1)}
+                  >
+                    {t.another}
+                  </button>
+                )}
+                <Link className="button-secondary" to="/atomizar">
+                  {t.where}
+                </Link>
+              </div>
               {layering && sprays && (
                 <section className="card today__layering">
                   <h2>{t.layering.title}</h2>
@@ -221,9 +233,6 @@ export function TodayPage() {
               )}
             </>
           )}
-          <Link className="button-secondary" to="/atomizar">
-            {t.where}
-          </Link>
         </>
       )}
     </main>
