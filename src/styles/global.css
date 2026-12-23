@@ -1755,3 +1755,8 @@ a.card:active,
   font-size: var(--fs-sm);
   text-align: center;
 }
+
+/* En las pantallas de cuenta y legales el botón no se estira a todo el ancho */
+.back-link {
+  width: fit-content;
+}

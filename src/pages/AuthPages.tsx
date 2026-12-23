@@ -1,5 +1,6 @@
 // Las cuatro pantallas de cuenta. Comparten AuthForm y solo cambian campos y acción.
 import { Link } from 'react-router'
+import { BackLink } from '../components/BackLink.tsx'
 import { AuthForm, type Field } from '../components/AuthForm.tsx'
 import { GoogleButton } from '../components/GoogleButton.tsx'
 import { es } from '../i18n/es.ts'
@@ -92,7 +93,7 @@ export function ChangePasswordPage() {
         return { error, success: error ? undefined : t.passwordChanged }
       }}
     >
-      <Link to="/">{t.toHome}</Link>
+      <BackLink to="/" label={t.toHome} />
     </AuthForm>
   )
 }

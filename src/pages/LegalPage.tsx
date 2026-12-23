@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { BackLink } from '../components/BackLink.tsx'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { es } from '../i18n/es.ts'
 
@@ -9,7 +9,7 @@ export function LegalPage({ document }: { document: 'privacy' | 'terms' }) {
 
   return (
     <main className="legal">
-      <Link to="/">← {es.legal.back}</Link>
+      <BackLink to="/" label={es.legal.back} />
 
       <header className="legal__header">
         <BottleIllustration />
