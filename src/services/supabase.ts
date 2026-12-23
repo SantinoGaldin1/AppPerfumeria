@@ -2,6 +2,7 @@
 // son las políticas RLS de la base (ver supabase/migrations).
 import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
+import { cache } from '../lib/cache.ts'
 
 const env = z
   .object({
@@ -19,6 +20,7 @@ export const supabase = createClient(
 // Al entrar con el enlace de "olvidé mi contraseña", ir siempre a cambiarla, aunque
 // Supabase haya dejado al usuario en otra página (dirección no autorizada en el panel)
 supabase.auth.onAuthStateChange((event) => {
+  if (event === 'SIGNED_OUT') cache.clear()
   if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/cambiar-clave') {
     window.location.replace('/cambiar-clave')
   }

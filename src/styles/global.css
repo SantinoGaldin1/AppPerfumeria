@@ -258,7 +258,7 @@ button:disabled {
   flex-direction: column;
   gap: var(--space-3);
   /* Espacio para que la barra no tape el final */
-  padding-bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--nav-height) + var(--space-5) + env(safe-area-inset-bottom));
 }
 
 .screen h1,
@@ -291,8 +291,6 @@ a.button-primary {
   /* Deja libre la barra de gestos */
   padding-bottom: env(safe-area-inset-bottom);
   transform: translateX(-50%);
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-card);
 }
 
 .bottom-nav a {
@@ -307,14 +305,6 @@ a.button-primary {
 
 .bottom-nav a.active {
   color: var(--accent-gold);
-}
-
-.bottom-nav a.bottom-nav__add {
-  width: var(--icon-button);
-  height: var(--icon-button);
-  border-radius: var(--radius-full);
-  background: var(--accent-gold);
-  color: var(--bg-primary);
 }
 
 /* ---------- Colección ---------- */
@@ -1025,4 +1015,189 @@ textarea {
 
 .today__pick p {
   color: var(--text-secondary);
+}
+
+/* ---------- Deslizar entre pantallas ---------- */
+
+/* El margen lo pone cada pantalla, así al deslizar ocupan todo el ancho */
+#root:has(.pager) {
+  padding: 0;
+}
+
+.pager {
+  height: 100dvh;
+  overflow: clip;
+}
+
+.pager__track {
+  display: flex;
+  height: 100%;
+}
+
+/* Cada pantalla tiene su propio scroll vertical. pan-y: el gesto de costado es nuestro */
+.pager__screen {
+  flex: 0 0 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+  padding: var(--space-3);
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
+}
+
+/* Deslizar los filtros hasta el final no debe cambiar de pantalla */
+.filters {
+  overscroll-behavior-x: contain;
+}
+
+/* ---------- Botón "+" en abanico ---------- */
+
+.add-menu {
+  position: relative;
+  align-self: start;
+  justify-self: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  margin-top: calc(var(--icon-button) / -2);
+}
+
+.add-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+}
+
+.add-menu__toggle {
+  position: relative;
+  z-index: 1;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+/* El "+" gira hasta quedar como una "×" */
+.add-menu__toggle svg {
+  transition: transform 120ms;
+}
+
+.add-menu--open .add-menu__toggle svg {
+  transform: rotate(45deg);
+}
+
+/* Las opciones salen desde atrás del botón, una detrás de otra */
+.add-menu__item {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 5rem;
+  padding: 0;
+  background: none;
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0) scale(0.4);
+  transition:
+    transform 130ms ease-out,
+    opacity 100ms,
+    visibility 130ms;
+}
+
+.add-menu__item span {
+  display: grid;
+  place-items: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--accent-gold-light);
+}
+
+.add-menu--open .add-menu__item {
+  opacity: 1;
+  visibility: visible;
+}
+
+.add-menu--open .add-menu__item:nth-of-type(2) {
+  transform: translate(calc(-50% - 5.5rem), -3.25rem);
+}
+
+.add-menu--open .add-menu__item:nth-of-type(3) {
+  transform: translate(-50%, -6.5rem);
+  transition-delay: 20ms;
+}
+
+.add-menu--open .add-menu__item:nth-of-type(4) {
+  transform: translate(calc(-50% + 5.5rem), -3.25rem);
+  transition-delay: 40ms;
+}
+
+.add-menu--open .add-menu__item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Oscurece la pantalla y cierra el menú al tocar afuera */
+.add-menu__backdrop {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  background: var(--bg-primary);
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-menu__item,
+  .add-menu__toggle svg {
+    transition: none;
+  }
+}
+
+/* ---------- Silueta de la barra alrededor del "+" ---------- */
+
+.bottom-nav {
+  /* Radio del hueco: medio botón más un poco de aire */
+  --notch: calc(var(--icon-button) / 2 + var(--space-2));
+
+  isolation: isolate;
+}
+
+/* Fondo y línea superior, con un semicírculo recortado en el medio */
+.bottom-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  mask: radial-gradient(
+    circle at 50% 0,
+    transparent var(--notch),
+    black calc(var(--notch) + 0.5px)
+  );
+}
+
+/* La línea sigue el contorno del hueco */
+.bottom-nav::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--notch));
+  z-index: -1;
+  width: calc(var(--notch) * 2);
+  height: var(--notch);
+  border: 1px solid var(--border-soft);
+  border-top: 0;
+  border-radius: 0 0 var(--notch) var(--notch);
 }

@@ -4,7 +4,6 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
-import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
@@ -100,7 +99,7 @@ export function EditPerfumePage() {
   return (
     <main className="screen">
       <Link to={`/perfume/${item.id}`}>← {t.back}</Link>
-      <ScreenTitle title={t.editTitle} />
+      <h1>{t.editTitle}</h1>
       <PerfumeForm
         item={item}
         canEditPerfume={canEditPerfume}

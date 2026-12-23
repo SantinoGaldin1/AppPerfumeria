@@ -1,12 +1,28 @@
-import { CalendarDays, LibraryBig, NotebookPen, Plus, User } from 'lucide-react'
-import { NavLink, Outlet } from 'react-router'
+import { CalendarDays, LibraryBig, NotebookPen, User } from 'lucide-react'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { es } from '../i18n/es.ts'
+import { CollectionPage } from '../pages/CollectionPage.tsx'
+import { DiaryPage, ProfilePage } from '../pages/SimplePages.tsx'
+import { TodayPage } from '../pages/TodayPage.tsx'
+import { AddMenu } from './AddMenu.tsx'
+import { Pager } from './Pager.tsx'
+
+// Las pantallas entre las que se desliza, en el mismo orden que la barra
+const SCREENS = [
+  { path: '/', element: <CollectionPage /> },
+  { path: '/hoy', element: <TodayPage /> },
+  { path: '/diario', element: <DiaryPage /> },
+  { path: '/perfil', element: <ProfilePage /> },
+]
 
 /** Marco de las pantallas con sesión: contenido y barra de navegación inferior. */
 export function AppLayout() {
+  const { pathname } = useLocation()
+  const isMain = SCREENS.some((screen) => screen.path === pathname)
+
   return (
     <>
-      <Outlet />
+      {isMain ? <Pager screens={SCREENS} /> : <Outlet />}
       <nav className="bottom-nav" aria-label={es.nav.label}>
         <NavLink to="/" end>
           <LibraryBig aria-hidden="true" />
@@ -16,9 +32,7 @@ export function AppLayout() {
           <CalendarDays aria-hidden="true" />
           {es.nav.today}
         </NavLink>
-        <NavLink to="/agregar" className="bottom-nav__add" aria-label={es.nav.add}>
-          <Plus aria-hidden="true" />
-        </NavLink>
+        <AddMenu />
         <NavLink to="/diario">
           <NotebookPen aria-hidden="true" />
           {es.nav.diary}

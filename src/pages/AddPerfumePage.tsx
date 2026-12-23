@@ -7,7 +7,6 @@ import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
 import { ResultPhoto } from '../components/ResultPhoto.tsx'
 import { SearchCard } from '../components/SearchCard.tsx'
-import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { cropPhoto } from '../services/image.ts'
@@ -109,7 +108,7 @@ export function AddPerfumePage() {
 
   return (
     <main className="screen">
-      <ScreenTitle title={es.perfume.addTitle} />
+      <h1>{es.perfume.addTitle}</h1>
 
       {step.name === 'photo' && (
         <>
