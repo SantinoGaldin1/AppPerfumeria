@@ -160,7 +160,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
-- [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). Queda pendiente "Eliminar cuenta" (ver Autenticación).
+- [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). "Eliminar cuenta" en `supabase/functions/delete-account`.
 - [x] 3. Carga manual de perfumes a la colección.
 - [x] 4. Foto → lectura de etiqueta con IA.
 - [x] 5. Búsqueda en la base y confirmación del usuario.
@@ -194,3 +194,4 @@ Requiere Node 24.
 - `npm run preview`: ver el build.
 - `npx supabase db push --remote`: aplicar migraciones nuevas al proyecto de Supabase.
 - `npx supabase functions deploy read-label --use-api`: publicar la función de IA.
+- `npx supabase functions deploy delete-account --use-api`: publicar la de eliminar cuenta.

@@ -47,3 +47,17 @@ export async function signInWithGoogle() {
 export async function signOut() {
   await supabase.auth.signOut()
 }
+
+/** Borra la cuenta y sus datos (función delete-account). No se puede deshacer. */
+export async function deleteAccount(confirm: string) {
+  const { error } = await supabase.functions.invoke('delete-account', {
+    body: { confirm },
+  })
+  if (error) throw error
+  // El clima guardado tiene las coordenadas de la ciudad
+  Object.keys(localStorage)
+    .filter((key) => key.startsWith('clima:'))
+    .forEach((key) => localStorage.removeItem(key))
+  // Solo local: en el servidor la cuenta ya no existe
+  await supabase.auth.signOut({ scope: 'local' })
+}
