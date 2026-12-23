@@ -26,6 +26,9 @@ const LegalPage = lazy(() =>
 const AddPerfumePage = lazy(() =>
   import('./pages/AddPerfumePage.tsx').then((m) => ({ default: m.AddPerfumePage })),
 )
+const WherePage = lazy(() =>
+  import('./pages/WherePage.tsx').then((m) => ({ default: m.WherePage })),
+)
 const WishlistPage = lazy(() =>
   import('./pages/WishlistPage.tsx').then((m) => ({ default: m.WishlistPage })),
 )
@@ -56,6 +59,7 @@ function App() {
               <Route path="/hoy" element={null} />
               <Route path="/diario" element={null} />
               <Route path="/wishlist" element={<WishlistPage />} />
+              <Route path="/atomizar" element={<WherePage />} />
               <Route path="/perfil" element={null} />
             </Route>
             <Route path="/cambiar-clave" element={<ChangePasswordPage />} />

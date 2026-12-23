@@ -1669,3 +1669,94 @@ a.card:active,
   width: var(--space-3);
   height: var(--space-3);
 }
+
+/* ---------- Presencia y silueta ---------- */
+
+.today__presence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.today__presence button {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.today__presence button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.screen > a.button-secondary {
+  display: flex;
+}
+
+.mannequin {
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  height: min(62dvh, 34rem);
+  aspect-ratio: 360 / 640;
+  cursor: grab;
+  touch-action: pan-y; /* de costado gira; hacia abajo se sigue pudiendo bajar */
+}
+
+.mannequin__views {
+  justify-content: center;
+}
+
+.where h2 {
+  font-size: var(--fs-lg);
+}
+
+.where ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+  padding-left: var(--space-3);
+}
+
+/* ---------- Volver y acciones de Hoy ---------- */
+
+.back-link {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--space-1);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+/* Lado a lado; si hay uno solo, ocupa todo el ancho */
+.today__actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.today__actions > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* En las pantallas de cuenta y legales el botón no se estira a todo el ancho */
+.back-link {
+  width: fit-content;
+}
