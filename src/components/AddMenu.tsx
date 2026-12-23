@@ -1,5 +1,5 @@
 import { Camera, Ellipsis, Heart, Plus } from 'lucide-react'
-import { useRef, useState, type ChangeEvent } from 'react'
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { es } from '../i18n/es.ts'
 
@@ -9,25 +9,10 @@ const t = es.addMenu
 export function AddMenu() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const camera = useRef<HTMLInputElement>(null)
   // Abierto solo en la pantalla donde se abrió: al cambiar de pantalla se cierra
   const [openAt, setOpenAt] = useState<string>()
   const open = openAt === pathname
   const close = () => setOpenAt(undefined)
-
-  function takePhoto() {
-    close()
-    // La cámara solo se puede abrir justo en el toque del usuario. Si la cancela,
-    // queda en Agregar, con la galería y la carga manual a mano
-    camera.current?.click()
-    void navigate('/agregar')
-  }
-
-  function handlePhoto(event: ChangeEvent<HTMLInputElement>) {
-    const photo = event.target.files?.[0]
-    event.target.value = ''
-    if (photo) void navigate('/agregar', { replace: true, state: { photo } })
-  }
 
   return (
     <>
@@ -52,7 +37,15 @@ export function AddMenu() {
         >
           <Plus aria-hidden="true" />
         </button>
-        <button className="add-menu__item" type="button" onClick={takePhoto}>
+        <button
+          className="add-menu__item"
+          type="button"
+          onClick={() => {
+            close()
+            // A Agregar y no directo a la cámara: ahí se elige foto, galería o IA
+            void navigate('/agregar')
+          }}
+        >
           {t.photo}
           <span>
             <Camera aria-hidden="true" />
@@ -78,14 +71,6 @@ export function AddMenu() {
             <Ellipsis aria-hidden="true" />
           </span>
         </button>
-        <input
-          ref={camera}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={handlePhoto}
-          hidden
-        />
       </div>
     </>
   )

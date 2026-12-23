@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
@@ -92,9 +92,7 @@ export function AddPerfumePage() {
     }
     setPhoto(result.photo)
     // Avisar ya, antes de mostrar el formulario
-    // Si vino del botón "+", la colección puede no haber llegado todavía
-    const mine = owned ?? (await listCollection().catch(() => []))
-    const match = mine.find((item) => isSamePerfume(result.data, item.perfumes))
+    const match = owned?.find((item) => isSamePerfume(result.data, item.perfumes))
     if (match) {
       setStep({ name: 'owned', reading: result.data, itemId: match.id })
       return
@@ -107,20 +105,6 @@ export function AddPerfumePage() {
         : { name: 'form', reading: result.data },
     )
   }
-
-  // Foto sacada desde el botón "+": se analiza sola, una única vez
-  const location = useLocation()
-  const fromMenu = (location.state as { photo?: File } | null)?.photo
-  const handled = useRef<File>(undefined)
-  useEffect(() => {
-    if (!fromMenu || handled.current === fromMenu) return
-    handled.current = fromMenu
-    // Se borra del historial para que recargar no vuelva a gastar una lectura
-    void navigate('.', { replace: true, state: null })
-    void analyze(fromMenu)
-    // "analyze" se crea en cada render; solo importa que llegue otra foto
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fromMenu])
 
   return (
     <main className="screen">
