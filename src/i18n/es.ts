@@ -204,7 +204,13 @@ export const es = {
   },
   photoEditor: {
     title: 'Encuadrá la foto',
-    hint: 'Arrastrá para moverla. Podés usar una imagen sin fondo (PNG).',
+    hint: 'Arrastrá las esquinas para recortar y la foto para moverla. Dos toques la reinician.',
+    corners: {
+      nw: 'Esquina de arriba a la izquierda',
+      ne: 'Esquina de arriba a la derecha',
+      sw: 'Esquina de abajo a la izquierda',
+      se: 'Esquina de abajo a la derecha',
+    },
     zoom: 'Acercar',
     straighten: 'Enderezar',
     rotate: 'Girar',

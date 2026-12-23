@@ -1,10 +1,22 @@
 import { RotateCw } from 'lucide-react'
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { es } from '../i18n/es.ts'
+import { resizeCrop, type Corner, type Crop } from '../lib/image.ts'
 import { thumbnail } from '../services/image.ts'
 
 const t = es.photoEditor
 const SIDE = 640 // px del lienzo; al guardar se achica a miniatura
+const MIN_CROP = 120
+const DOUBLE_TAP = 300 // ms
+const CORNERS: Corner[] = ['nw', 'ne', 'sw', 'se']
+// El estado inicial: imagen entera, derecha y sin recortar
+const START = {
+  turns: 0,
+  angle: 0,
+  zoom: 1,
+  offset: { x: 0, y: 0 },
+  crop: { x: 0, y: 0, width: SIDE, height: SIDE } as Crop,
+}
 
 type Props = {
   source: Blob
@@ -13,20 +25,20 @@ type Props = {
 }
 
 /**
- * Encuadrar la foto: arrastrar para mover, acercar, enderezar y girar. El lienzo que se ve
- * es el que se guarda. Lo que queda vacío es transparente (respeta los PNG sin fondo).
+ * Encuadrar la foto: mover, acercar, enderezar, girar y recortar con un marco. Se guarda
+ * lo que queda dentro del marco. Lo vacío es transparente (respeta los PNG sin fondo).
  */
 export function PhotoEditor({ source, onSave, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const last = useRef<{ x: number; y: number }>(undefined)
+  // Qué se está arrastrando: una esquina del marco o la imagen
+  const drag = useRef<{ x: number; y: number; corner?: Corner }>(undefined)
+  const lastTap = useRef(0)
   const [image, setImage] = useState<ImageBitmap>()
-  const [turns, setTurns] = useState(0)
-  const [angle, setAngle] = useState(0)
-  const [zoom, setZoom] = useState(1)
-  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const [view, setView] = useState(START)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const { turns, angle, zoom, offset, crop } = view
 
   useEffect(() => {
     dialog.current?.showModal()
@@ -48,21 +60,69 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
     context.drawImage(image, -image.width / 2, -image.height / 2)
   }, [image, turns, angle, zoom, offset])
 
-  function drag(event: PointerEvent<HTMLCanvasElement>) {
-    if (!last.current) return
+  /** Mueve el marco o la imagen "dx, dy" píxeles del lienzo. */
+  function move(dx: number, dy: number, corner?: Corner) {
+    setView((current) =>
+      corner
+        ? { ...current, crop: resizeCrop(current.crop, corner, dx, dy, SIDE, MIN_CROP) }
+        : {
+            ...current,
+            offset: { x: current.offset.x + dx, y: current.offset.y + dy },
+          },
+    )
+  }
+
+  function start(event: PointerEvent<HTMLDivElement>) {
+    const corner = (event.target as HTMLElement).dataset.corner as Corner | undefined
+    // Dos toques seguidos en la foto: volver al encuadre inicial
+    if (!corner && event.timeStamp - lastTap.current < DOUBLE_TAP) {
+      setView(START)
+      return
+    }
+    if (!corner) lastTap.current = event.timeStamp
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = { x: event.clientX, y: event.clientY, corner }
+  }
+
+  function follow(event: PointerEvent<HTMLDivElement>) {
+    const current = drag.current
+    if (!current) return
     // De píxeles de la pantalla a píxeles del lienzo
     const ratio = SIDE / event.currentTarget.clientWidth
-    const dx = (event.clientX - last.current.x) * ratio
-    const dy = (event.clientY - last.current.y) * ratio
-    last.current = { x: event.clientX, y: event.clientY }
-    setOffset(({ x, y }) => ({ x: x + dx, y: y + dy }))
+    move(
+      (event.clientX - current.x) * ratio,
+      (event.clientY - current.y) * ratio,
+      current.corner,
+    )
+    drag.current = { ...current, x: event.clientX, y: event.clientY }
+  }
+
+  // Las esquinas también se manejan con las flechas del teclado
+  function handleKey(event: KeyboardEvent, corner: Corner) {
+    const step = 20
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    }
+    const delta = moves[event.key]
+    if (!delta) return
+    event.preventDefault()
+    move(...delta, corner)
   }
 
   async function save() {
     setBusy(true)
     setError('')
     try {
-      await onSave(await thumbnail(canvas.current!.toDataURL('image/png')))
+      const cut = document.createElement('canvas')
+      cut.width = Math.round(crop.width)
+      cut.height = Math.round(crop.height)
+      cut
+        .getContext('2d')!
+        .drawImage(canvas.current!, -Math.round(crop.x), -Math.round(crop.y))
+      await onSave(await thumbnail(cut.toDataURL('image/png')))
       onClose()
     } catch {
       setError(es.auth.errors.generic)
@@ -70,22 +130,43 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
     }
   }
 
+  const percent = (value: number) => `${(value / SIDE) * 100}%`
+  const frame = {
+    left: percent(crop.x),
+    top: percent(crop.y),
+    width: percent(crop.width),
+    height: percent(crop.height),
+  }
+
   return (
     <dialog className="sheet editor" ref={dialog} aria-label={t.title} onClose={onClose}>
       <div className="sheet__body">
         <h2>{t.title}</h2>
-        <canvas
-          ref={canvas}
-          width={SIDE}
-          height={SIDE}
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId)
-            last.current = { x: event.clientX, y: event.clientY }
-          }}
-          onPointerMove={drag}
-          onPointerUp={() => (last.current = undefined)}
-          onPointerCancel={() => (last.current = undefined)}
-        />
+        <div
+          className="editor__stage"
+          onPointerDown={start}
+          onPointerMove={follow}
+          onPointerUp={() => (drag.current = undefined)}
+          onPointerCancel={() => (drag.current = undefined)}
+        >
+          <canvas ref={canvas} width={SIDE} height={SIDE} />
+          {/* Sombra de lo que se recorta, contenida dentro de la foto */}
+          <div className="editor__shade">
+            <div style={frame} />
+          </div>
+          <div className="editor__crop" style={frame}>
+            {CORNERS.map((corner) => (
+              <button
+                type="button"
+                key={corner}
+                className={`editor__handle editor__handle--${corner}`}
+                data-corner={corner}
+                aria-label={t.corners[corner]}
+                onKeyDown={(event) => handleKey(event, corner)}
+              />
+            ))}
+          </div>
+        </div>
         <p>{t.hint}</p>
         <label>
           {t.zoom}
@@ -95,7 +176,7 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
             max="4"
             step="0.05"
             value={zoom}
-            onChange={(event) => setZoom(Number(event.target.value))}
+            onChange={(event) => setView({ ...view, zoom: Number(event.target.value) })}
           />
         </label>
         <label>
@@ -105,13 +186,13 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
             min="-45"
             max="45"
             value={angle}
-            onChange={(event) => setAngle(Number(event.target.value))}
+            onChange={(event) => setView({ ...view, angle: Number(event.target.value) })}
           />
         </label>
         <button
           className="button-secondary"
           type="button"
-          onClick={() => setTurns((turns + 1) % 4)}
+          onClick={() => setView({ ...view, turns: (turns + 1) % 4 })}
         >
           <RotateCw aria-hidden="true" /> {t.rotate}
         </button>
@@ -120,17 +201,19 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
             {error}
           </p>
         )}
-        <button
-          className="button-primary"
-          type="button"
-          disabled={!image || busy}
-          onClick={save}
-        >
-          {busy ? es.auth.loading : es.perfume.save}
-        </button>
-        <button className="link-button" type="button" onClick={onClose}>
-          {t.cancel}
-        </button>
+        <div className="editor__actions">
+          <button className="button-secondary" type="button" onClick={onClose}>
+            {t.cancel}
+          </button>
+          <button
+            className="button-primary"
+            type="button"
+            disabled={!image || busy}
+            onClick={save}
+          >
+            {busy ? es.auth.loading : es.perfume.save}
+          </button>
+        </div>
       </div>
     </dialog>
   )

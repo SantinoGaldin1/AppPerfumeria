@@ -1,3 +1,4 @@
+import { Camera, Crop } from 'lucide-react'
 import { useState, type ChangeEvent } from 'react'
 import { es } from '../i18n/es.ts'
 import { savePhoto } from '../services/collection.ts'
@@ -18,16 +19,18 @@ export function PhotoButton({ itemId, photo }: Props) {
 
   return (
     <div className="photo-actions">
-      <label className="link-button photo__button">
+      <label className="button-secondary photo__button">
+        <Camera aria-hidden="true" />
         {photo ? es.perfume.changePhoto : es.perfume.addPhoto}
         <input type="file" accept="image/*" onChange={handleChange} />
       </label>
       {photo && (
         <button
-          className="link-button"
+          className="button-secondary"
           type="button"
           onClick={async () => setSource(await (await fetch(photo)).blob())}
         >
+          <Crop aria-hidden="true" />
           {es.perfume.editPhoto}
         </button>
       )}
