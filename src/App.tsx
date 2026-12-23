@@ -10,7 +10,7 @@ import {
 import { LegalPage } from './pages/LegalPage.tsx'
 import { AddPerfumePage } from './pages/AddPerfumePage.tsx'
 import { EditPerfumePage, PerfumeDetailPage } from './pages/PerfumePages.tsx'
-import { WishlistPage } from './pages/SimplePages.tsx'
+import { WishlistPage } from './pages/WishlistPage.tsx'
 
 /** Componente raíz: la tabla de rutas de la app. */
 function App() {

@@ -15,16 +15,6 @@ export function DiaryPage() {
   )
 }
 
-/** Perfumes que me gustaron y quiero comprar. Todavía sin contenido. */
-export function WishlistPage() {
-  return (
-    <main className="screen">
-      <ScreenTitle title={es.addMenu.wishlist} />
-      <p>{es.comingSoon}</p>
-    </main>
-  )
-}
-
 /** Cuenta del usuario. Acá se carga la ciudad para el clima. */
 export function ProfilePage() {
   return (

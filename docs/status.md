@@ -10,9 +10,12 @@
 ## Sigue
 
 - Pasos 4 a 8 en `main`, con menú "+" y deslizado entre pantallas.
-- En `dev`: paso 9, "Combinación sugerida" en Hoy. Falta que el autor lo pruebe.
-- Después, a definir orden: Wishlist, Diario con "Lo uso", fotos en la colección, filtro
-  por estación y paso 10 (pulido, capturas y demo).
+- En `dev`: paso 9 (combinación en Hoy, probado) y Wishlist. **La Wishlist necesita
+  aplicar la migración `20261223000000_wishlist.sql` (`npx supabase db push --remote`)
+  antes de usarla y antes de pasar a `main`.**
+- Combinación: faltan reglas para las atomizaciones (hoy siempre 2 de base y 1 arriba).
+- Después, a definir orden: Diario con "Lo uso", fotos en la colección, filtro por
+  estación y paso 10 (pulido, capturas y demo).
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados

@@ -57,7 +57,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, y tus notas.',
         },
         {
           heading: 'Para qué los usamos',
@@ -163,6 +163,13 @@ export const es = {
     },
     noClimate: 'Según la hora',
   },
+  wishlist: {
+    add: 'Agregar a la Wishlist',
+    empty: 'Todavía no anotaste ningún perfume que quieras comprar.',
+    bought: 'Ya lo compré',
+    remove: 'Quitar',
+    confirmRemove: '¿Querés quitarlo de tu Wishlist?',
+  },
   addMenu: {
     open: 'Abrir acciones rápidas',
     close: 'Cerrar acciones rápidas',
@@ -262,6 +269,7 @@ export const es = {
       missingFamily: 'Elegí al menos una familia.',
       missingIntensity: 'Elegí la intensidad.',
       tooLong: 'El texto es demasiado largo.',
+      duplicateInWishlist: 'Ese perfume ya está en tu Wishlist.',
       duplicateInCollection: 'Ese perfume ya está en tu colección.',
       duplicateInCatalog: 'Ya existe un perfume con esa marca, nombre y concentración.',
       notFound: 'No encontramos ese perfume.',

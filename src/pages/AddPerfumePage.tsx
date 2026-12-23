@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
@@ -19,7 +19,7 @@ import {
 import { isSamePerfume } from '../lib/perfume.ts'
 import {
   addPerfume,
-  addToCollection,
+  addToList,
   findInCatalog,
   listCollection,
   type CatalogPerfume,
@@ -41,6 +41,10 @@ type Step =
 /** Agregar perfume: foto → la IA completa el formulario → el usuario revisa y guarda. */
 export function AddPerfumePage() {
   const navigate = useNavigate()
+  // Desde la Wishlist se llega con ?lista=wishlist: todo se guarda allá
+  const wish = useSearchParams()[0].get('lista') === 'wishlist'
+  const list = wish ? 'deseados' : 'coleccion'
+  const after = wish ? '/wishlist' : '/'
   const [step, setStep] = useState<Step>({ name: 'photo' })
 
   // Si no se puede cargar, no pasa nada: la base igual rechaza el repetido al guardar
@@ -108,7 +112,7 @@ export function AddPerfumePage() {
 
   return (
     <main className="screen">
-      <h1>{es.perfume.addTitle}</h1>
+      <h1>{wish ? es.wishlist.add : es.perfume.addTitle}</h1>
 
       {step.name === 'photo' && (
         <>
@@ -165,8 +169,8 @@ export function AddPerfumePage() {
           photo={photo}
           onRotate={rotate}
           onYes={async (index) => {
-            const error = await addToCollection(step.found[index].id)
-            if (!error) await navigate('/')
+            const error = await addToList(step.found[index].id, '', list)
+            if (!error) await navigate(after)
             return error
           }}
           onManual={() => setStep({ name: 'form', reading: step.reading })}
@@ -186,8 +190,8 @@ export function AddPerfumePage() {
           onRotate={rotate}
           onYes={async (index) => {
             const values = { ...step.list[index], nota_personal: '' }
-            const error = await addPerfume(values, 'estimado_ia')
-            if (!error) await navigate('/')
+            const error = await addPerfume(values, 'estimado_ia', list)
+            if (!error) await navigate(after)
             return error
           }}
           onManual={() => setStep({ name: 'form', reading: step.reading })}
@@ -208,8 +212,8 @@ export function AddPerfumePage() {
             defaults={step.reading}
             onSubmit={async (values) => {
               const source = step.reading ? 'estimado_ia' : 'editado_por_usuario'
-              const error = await addPerfume(values, source)
-              if (!error) await navigate('/')
+              const error = await addPerfume(values, source, list)
+              if (!error) await navigate(after)
               return error
             }}
           />
