@@ -84,7 +84,7 @@ export const es = {
         },
         {
           heading: 'Tus derechos',
-          body: 'Podés pedir ver, corregir o borrar tus datos escribiendo al email de contacto.',
+          body: 'Podés borrar tu cuenta y tus datos desde Perfil. Los perfumes que sumaste al catálogo compartido quedan, sin tu nombre. Para ver o corregir datos, escribí al email de contacto.',
         },
       ],
     },
@@ -270,6 +270,16 @@ export const es = {
       'En la ropa, probá primero: puede manchar telas claras o delicadas.',
       'En lugares cerrados, menos es más amable con los demás.',
     ],
+  },
+  deleteAccount: {
+    open: 'Eliminar mi cuenta',
+    title: 'Eliminar cuenta',
+    warning:
+      'Se borran tu cuenta, tu colección, tus fotos, tu Wishlist y tu Diario. No se puede deshacer.',
+    word: 'ELIMINAR',
+    type: 'Escribí ELIMINAR',
+    confirm: 'Eliminar para siempre',
+    cancel: 'Cancelar',
   },
   nav: {
     label: 'Navegación principal',

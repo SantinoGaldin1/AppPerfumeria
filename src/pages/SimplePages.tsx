@@ -1,5 +1,6 @@
 // Pantallas provisorias de la barra inferior.
 import { Link } from 'react-router'
+import { DeleteAccount } from '../components/DeleteAccount.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
 import { es } from '../i18n/es.ts'
 import { signOut } from '../services/auth.ts'
@@ -16,6 +17,7 @@ export function ProfilePage() {
       <button className="button-secondary" type="button" onClick={signOut}>
         {es.auth.signOut}
       </button>
+      <DeleteAccount />
     </main>
   )
 }
