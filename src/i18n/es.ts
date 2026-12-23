@@ -71,7 +71,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -267,6 +267,12 @@ export const es = {
     zoom: 'Acercar',
     straighten: 'Enderezar',
     rotate: 'Girar',
+    cutout: 'Quitar fondo',
+    removing: 'Quitando el fondo… La primera vez descarga 30 MB y tarda más.',
+    retryCutout: 'Recortó mal: marcar el frasco',
+    pickHint: 'Tocá el frasco en la foto.',
+    restore: 'Volver a la original',
+    cutoutError: 'No se pudo quitar el fondo. Revisá la conexión y probá de nuevo.',
     cancel: 'Cancelar',
   },
   where: {

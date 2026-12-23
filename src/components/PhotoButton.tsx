@@ -41,6 +41,7 @@ export function PhotoButton({ itemId, photo }: Props) {
       )}
       {source && (
         <PhotoEditor
+          cutout
           source={source}
           onSave={(edited) => savePhoto(itemId, edited)}
           onClose={() => setSource(undefined)}

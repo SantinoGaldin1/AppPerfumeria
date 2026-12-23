@@ -89,3 +89,39 @@ export function isTooDark(pixels: ArrayLike<number>, min = 60) {
   }
   return total / (pixels.length / 4) < min
 }
+
+/** Caja que encierra lo que no quedó transparente (píxeles RGBA), o null si no quedó nada. */
+export function alphaBounds(pixels: ArrayLike<number>, width: number, height: number) {
+  let left = width
+  let top = height
+  let right = -1
+  let bottom = -1
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (pixels[(y * width + x) * 4 + 3] < 128) continue
+      left = Math.min(left, x)
+      right = Math.max(right, x)
+      top = Math.min(top, y)
+      bottom = y
+    }
+  }
+  if (right < 0) return null
+  return { x: left, y: top, width: right - left + 1, height: bottom - top + 1 }
+}
+
+/**
+ * Pasa un toque en el lienzo cuadrado de lado "side" (con la foto entera y centrada) a
+ * coordenadas de la foto, de 0 a 1.
+ */
+export function toImagePoint(
+  x: number,
+  y: number,
+  side: number,
+  width: number,
+  height: number,
+) {
+  const scale = side / Math.max(width, height)
+  const unit = (value: number, size: number) =>
+    Math.min(1, Math.max(0, (value - (side - size * scale) / 2) / (size * scale)))
+  return { x: unit(x, width), y: unit(y, height) }
+}

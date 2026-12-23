@@ -69,8 +69,9 @@ function Camera({ onPhoto, onFile, onClose }: CameraProps) {
       .getUserMedia({
         video: {
           facingMode: 'environment',
-          width: { ideal: 1920 },
-          height: { ideal: 1920 },
+          width: { ideal: 1280 },
+          height: { ideal: 960 },
+          frameRate: { ideal: 30 },
         },
       })
       .then((opened) => {
