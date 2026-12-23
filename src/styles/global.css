@@ -1201,3 +1201,34 @@ textarea {
   border-top: 0;
   border-radius: 0 0 var(--notch) var(--notch);
 }
+
+/* ---------- Combinación sugerida ---------- */
+
+.today__layering {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.today__layering h2 {
+  font-size: var(--fs-lg);
+}
+
+.today__layering p {
+  color: var(--text-secondary);
+}
+
+.today__pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--accent-gold);
+  font-size: var(--fs-xl);
+}
+
+.today__pair .bottle {
+  width: var(--space-5);
+}

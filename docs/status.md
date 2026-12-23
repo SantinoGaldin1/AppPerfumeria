@@ -9,11 +9,10 @@
 
 ## Sigue
 
-- Pasos 4 a 8 en `main`.
-- En `dev`: menú "+" en abanico, deslizar entre pantallas y clima fuera de Agregar y
-  Editar. Falta que el autor lo pruebe en el celular (sobre todo la cámara desde el "+").
-- Después, a definir orden: Wishlist, Diario con "Lo uso", fotos en la colección y filtro
-  por estación. Luego, paso 9 (layering).
+- Pasos 4 a 8 en `main`, con menú "+" y deslizado entre pantallas.
+- En `dev`: paso 9, "Combinación sugerida" en Hoy. Falta que el autor lo pruebe.
+- Después, a definir orden: Wishlist, Diario con "Lo uso", fotos en la colección, filtro
+  por estación y paso 10 (pulido, capturas y demo).
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados

@@ -121,6 +121,12 @@ export const es = {
   today: {
     title: 'Recomendación de hoy',
     another: 'Otra sugerencia',
+    layering: {
+      title: 'Combinación sugerida',
+      text: (base: string, top: string) =>
+        `Aplicá 2 atomizaciones de ${base} como base y 1 de ${top} arriba.`,
+      shared: 'Comparten:',
+    },
     occasionLabel: 'Ocasión',
     occasions: {
       diario: 'Diario',
@@ -155,7 +161,7 @@ export const es = {
       cita: 'una cita',
       deporte: 'hacer deporte',
     },
-    noClimate: 'Para este momento',
+    noClimate: 'Según la hora',
   },
   addMenu: {
     open: 'Abrir acciones rápidas',

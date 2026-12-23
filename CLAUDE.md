@@ -139,7 +139,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Decisiones sobre los wireframes:**
 - No hay imágenes de catálogo de los perfumes. Mostrar la foto del usuario (recortada) o una ilustración genérica de frasco, con color según la familia olfativa.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
-- La tarjeta "Combinación sugerida" de Hoy queda oculta en el MVP hasta el paso 9.
+- La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.
 - Textos en español con voseo ("Sacá una foto", "¿No lo encontrás?"), nunca de usted.
 - El diseño de "¿Es este tu perfume?" se reutiliza en el modo normal cuando hay un único candidato en la base.
@@ -160,7 +160,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [x] 7. Clima con Open-Meteo.
 - [x] 8. Recomendación diaria por reglas.
-- [ ] 9. Layering.
+- [ ] 9. Layering (reglas en `src/lib/layering.ts`, en prueba).
 - [ ] 10. Pulido, README con capturas y demo en video corto.
 
 ## Cómo trabajar en este repositorio
