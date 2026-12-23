@@ -9,17 +9,11 @@
 
 ## Sigue
 
-- En `main`: pasos 1 a 9, Wishlist, buscar por nombre y catálogo ampliado. Confirmar que
-  la función esté publicada (`npx supabase functions deploy read-label --use-api`).
-- En `dev`: Diario con "Lo uso hoy". **Aplicar la migración `20261223200000_diary.sql`
-  (`npx supabase db push --remote`) antes de usarlo y antes de pasar a `main`.**
-- En `dev`: fotos en la colección (migración `20261223220000_photo_limit.sql`), respuesta
-  al toque, siluetas de carga y pantallas que se descargan al abrirlas.
-- El archivo principal sigue en ~610 kB (180 kB comprimido): casi todo son librerías.
-  Falta decidir si alojar las tipografías en la app (requiere sumar una dependencia).
-- En `dev`: editor de foto (recortar, girar, PNG sin fondo; migración
-  `20261223230000_photo_types.sql`) y PWA. La instalación se prueba recién publicada.
-- Después: reglas de atomizaciones, filtro por estación, paso 10 y APK.
+- En `main`: pasos 1 a 9, Wishlist, Diario, catálogo, fotos propias y PWA. Falta que el autor
+  confirme que se puede instalar desde la web pública.
+- Después: reglas de atomizaciones, lo necesario para compartir el link (eliminar cuenta,
+  SMTP propio, límites 20 y 3 publicados), paso 10 y APK.
+- El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados
