@@ -325,6 +325,19 @@ export const es = {
     ai: 'No está: buscar con IA',
     searching: 'Buscando…',
   },
+  camera: {
+    title: 'Sacar foto del perfume',
+    tips: [
+      'Fondo liso y de un solo color',
+      'Luz de frente, sin flash',
+      'Frasco parado, llenando la silueta',
+    ],
+    dark: 'Poca luz: acercate a una ventana o prendé una lámpara.',
+    shoot: 'Capturar',
+    phone: 'Usar la cámara del celu',
+    failed: 'No se pudo abrir la cámara. Revisá el permiso o usá la del celu.',
+    close: 'Cerrar',
+  },
   photo: {
     hint: 'Sacá una foto del frasco, con la etiqueta a la vista',
     take: 'Sacar foto',

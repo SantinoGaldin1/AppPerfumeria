@@ -67,3 +67,25 @@ export function resizeCrop(
   else bottom = clamp(bottom + dy, top + min, side)
   return { x: left, y: top, width: right - left, height: bottom - top }
 }
+
+/** Zona central de la foto con la proporción pedida: lo mismo que se ve en el visor. */
+export function centerCrop(width: number, height: number, ratio: number) {
+  const w = Math.round(Math.min(width, height * ratio))
+  const h = Math.round(Math.min(height, width / ratio))
+  return {
+    x: Math.round((width - w) / 2),
+    y: Math.round((height - h) / 2),
+    width: w,
+    height: h,
+  }
+}
+
+/** true si la imagen (píxeles RGBA) es tan oscura que conviene avisar. */
+export function isTooDark(pixels: ArrayLike<number>, min = 60) {
+  let total = 0
+  for (let i = 0; i < pixels.length; i += 4) {
+    // El ojo ve el verde más claro que el rojo y el azul
+    total += 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2]
+  }
+  return total / (pixels.length / 4) < min
+}
