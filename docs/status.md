@@ -16,6 +16,9 @@
 
 ## Pendientes anotados
 
+- **Diario** (con el paso 8): anotar el perfume usado cada día desde "Hoy", para no repetir
+  recomendaciones y ver estadísticas. La idea de un comparador de precios quedó descartada
+  por ahora.
 - **Foto en la colección** (hacer después del paso 6): mostrar en la grilla y en el detalle
   la foto recortada que sacó el usuario. Se guarda achicada en `coleccion.foto` (la columna
   ya existe). No usar fotos de Google: son de terceros y quedan fuera del MVP.

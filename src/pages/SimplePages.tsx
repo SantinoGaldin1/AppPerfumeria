@@ -13,11 +13,11 @@ export function TodayPage() {
   )
 }
 
-/** Más adelante: comparador de precios. */
-export function RadarPage() {
+/** Más adelante: qué perfume se usó cada día. */
+export function DiaryPage() {
   return (
     <main className="screen">
-      <h1>{es.nav.radar}</h1>
+      <h1>{es.nav.diary}</h1>
       <p>{es.comingSoon}</p>
     </main>
   )

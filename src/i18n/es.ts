@@ -108,7 +108,7 @@ export const es = {
     collection: 'Colección',
     add: 'Agregar perfume',
     today: 'Hoy',
-    radar: 'Radar',
+    diary: 'Diario',
     profile: 'Perfil',
   },
   collection: {
