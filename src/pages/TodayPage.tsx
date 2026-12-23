@@ -17,6 +17,7 @@ import {
   skyOf,
   type Occasion,
 } from '../lib/recommendation.ts'
+import { layeringSprays, spraysFor } from '../lib/sprays.ts'
 import { listCollection } from '../services/collection.ts'
 import { listUses } from '../services/diary.ts'
 import { getLocation } from '../services/profile.ts'
@@ -73,6 +74,14 @@ export function TodayPage() {
   const climate = climateOf(weather?.temperature)
   const layering = pick && suggestLayering(pick, ranked, (item) => item.perfumes)
   const family = pick?.perfumes.familias[0]
+  const sprays =
+    layering &&
+    layeringSprays(
+      layering.base.perfumes.intensidad,
+      layering.top.perfumes.intensidad,
+      climate,
+      occasion,
+    )
 
   return (
     <main className="screen">
@@ -150,6 +159,7 @@ export function TodayPage() {
                     pick.perfumes.intensidad,
                   )}
                 </p>
+                <p>{t.sprays(spraysFor(pick.perfumes.intensidad, climate, occasion))}</p>
               </Link>
               <UseButton perfumeId={pick.perfumes.id} />
               {ranked.length > 1 && (
@@ -161,7 +171,7 @@ export function TodayPage() {
                   {t.another}
                 </button>
               )}
-              {layering && (
+              {layering && sprays && (
                 <section className="card today__layering">
                   <h2>{t.layering.title}</h2>
                   <div className="today__pair" aria-hidden="true">
@@ -177,7 +187,9 @@ export function TodayPage() {
                   </div>
                   <p>
                     {t.layering.text(
+                      sprays.base,
                       layering.base.perfumes.nombre,
+                      sprays.top,
                       layering.top.perfumes.nombre,
                     )}
                   </p>

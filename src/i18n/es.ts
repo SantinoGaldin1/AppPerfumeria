@@ -2,6 +2,9 @@
  * Todos los textos de la interfaz, en español con voseo.
  * Los componentes no escriben texto propio: lo leen de acá.
  */
+const times = (count: number) =>
+  count === 1 ? '1 atomización' : `${count} atomizaciones`
+
 export const es = {
   appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
@@ -125,10 +128,11 @@ export const es = {
   today: {
     title: 'Recomendación de hoy',
     another: 'Otra sugerencia',
+    sprays: (count: number) => `Usá ${times(count)}.`,
     layering: {
       title: 'Combinación sugerida',
-      text: (base: string, top: string) =>
-        `Aplicá 2 atomizaciones de ${base} como base y 1 de ${top} arriba.`,
+      text: (baseSprays: number, base: string, topSprays: number, top: string) =>
+        `Aplicá ${times(baseSprays)} de ${base} como base y ${times(topSprays)} de ${top} arriba.`,
       shared: 'Comparten:',
     },
     occasionLabel: 'Ocasión',
