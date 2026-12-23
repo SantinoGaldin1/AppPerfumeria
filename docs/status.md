@@ -9,11 +9,8 @@
 
 ## Sigue
 
-- Pasos 4 y 5 en `main`. Paso 6 ("Buscar con IA") en `dev`, probado por el autor.
-- Paso 7 (clima): código en `dev` (ciudad en Perfil, temperatura junto a los títulos).
-  Falta que el autor lo pruebe.
-- Filtros por familia hechos. Con el paso 8, evaluar sumar un filtro por estación
-  calculado con las reglas de recomendación.
+- Pasos 4 a 7 en `main`. Falta que el autor pruebe el clima (paso 7).
+- Después: paso 8, recomendación diaria por reglas (definir la lista de ocasiones).
 - En Supabase → Authentication → URL Configuration, autorizar las direcciones de
   localhost, la de la red local y la pública.
 
