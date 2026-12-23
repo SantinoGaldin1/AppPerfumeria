@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
 import { listCollection } from '../services/collection.ts'
 import { addUse } from '../services/diary.ts'
-import { BottleIllustration } from './BottleIllustration.tsx'
+import { PerfumeArt } from './PerfumeArt.tsx'
 import { useLoad } from './useLoad.ts'
 
 const t = es.diary
@@ -61,7 +61,7 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
             </>
           )}
           <ul>
-            {items?.map(({ id, perfumes }) => (
+            {items?.map(({ id, foto, perfumes }) => (
               <li key={id}>
                 <button
                   className="diary__pick"
@@ -69,9 +69,7 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
                   disabled={busy || usedToday.has(perfumes.id)}
                   onClick={() => record(perfumes.id)}
                 >
-                  <span data-family={perfumes.familias[0]}>
-                    <BottleIllustration />
-                  </span>
+                  <PerfumeArt photo={foto} family={perfumes.familias[0]} />
                   <span className="diary__name">
                     <small>{perfumes.marca}</small>
                     {perfumes.nombre}

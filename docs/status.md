@@ -13,14 +13,15 @@
   la función esté publicada (`npx supabase functions deploy read-label --use-api`).
 - En `dev`: Diario con "Lo uso hoy". **Aplicar la migración `20261223200000_diary.sql`
   (`npx supabase db push --remote`) antes de usarlo y antes de pasar a `main`.**
-- Después: fotos en la colección, reglas de atomizaciones, filtro por estación y paso 10.
+- En `dev`: fotos en la colección (migración `20261223220000_photo_limit.sql`), respuesta
+  al toque, siluetas de carga y pantallas que se descargan al abrirlas.
+- El archivo principal sigue en ~610 kB (180 kB comprimido): casi todo son librerías.
+  Falta decidir si alojar las tipografías en la app (requiere sumar una dependencia).
+- Después: reglas de atomizaciones, filtro por estación, PWA y paso 10.
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados
 
-- **Foto en la colección** (hacer después del paso 6): mostrar en la grilla y en el detalle
-  la foto recortada que sacó el usuario. Se guarda achicada en `coleccion.foto` (la columna
-  ya existe). No usar fotos de Google: son de terceros y quedan fuera del MVP.
 - **Antes del próximo PR a `main`:** en `read-label`, volver los límites de prueba
   (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
 

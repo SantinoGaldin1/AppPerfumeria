@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { PerfumeArt } from '../components/PerfumeArt.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
 import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
@@ -82,7 +84,7 @@ export function TodayPage() {
           month: 'long',
         })}
       </p>
-      {!state && <p role="status">{es.auth.loading}</p>}
+      {!state && <Skeleton />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
       {state?.data && (
@@ -136,9 +138,7 @@ export function TodayPage() {
                 to={`/perfume/${pick.id}`}
                 aria-live="polite"
               >
-                <span data-family={pick.perfumes.familias[0]}>
-                  <BottleIllustration />
-                </span>
+                <PerfumeArt photo={pick.foto} family={pick.perfumes.familias[0]} />
                 <strong>
                   {pick.perfumes.marca} – {pick.perfumes.nombre}
                 </strong>
@@ -165,13 +165,15 @@ export function TodayPage() {
                 <section className="card today__layering">
                   <h2>{t.layering.title}</h2>
                   <div className="today__pair" aria-hidden="true">
-                    <span data-family={layering.base.perfumes.familias[0]}>
-                      <BottleIllustration />
-                    </span>
+                    <PerfumeArt
+                      photo={layering.base.foto}
+                      family={layering.base.perfumes.familias[0]}
+                    />
                     +
-                    <span data-family={layering.top.perfumes.familias[0]}>
-                      <BottleIllustration />
-                    </span>
+                    <PerfumeArt
+                      photo={layering.top.foto}
+                      family={layering.top.perfumes.familias[0]}
+                    />
                   </div>
                   <p>
                     {t.layering.text(

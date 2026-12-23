@@ -1,4 +1,5 @@
 import { CalendarDays, LibraryBig, NotebookPen, User } from 'lucide-react'
+import { Suspense } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { es } from '../i18n/es.ts'
 import { CollectionPage } from '../pages/CollectionPage.tsx'
@@ -6,6 +7,7 @@ import { DiaryPage } from '../pages/DiaryPage.tsx'
 import { ProfilePage } from '../pages/SimplePages.tsx'
 import { TodayPage } from '../pages/TodayPage.tsx'
 import { AddMenu } from './AddMenu.tsx'
+import { Skeleton } from './Skeleton.tsx'
 import { Pager } from './Pager.tsx'
 
 // Las pantallas entre las que se desliza, en el mismo orden que la barra
@@ -29,7 +31,10 @@ export function AppLayout() {
         // El scroll queda adentro, igual que en las pantallas deslizables. Si se mueve
         // la página entera, el celular esconde sus barras y la nuestra se estira.
         <div className="frame" key={pathname}>
-          <Outlet />
+          {/* Este Suspense deja la barra puesta mientras baja la pantalla */}
+          <Suspense fallback={<Skeleton />}>
+            <Outlet />
+          </Suspense>
         </div>
       )}
       <nav className="bottom-nav" aria-label={es.nav.label}>

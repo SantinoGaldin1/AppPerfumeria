@@ -46,3 +46,22 @@ export async function cropPhoto(
   context.drawImage(element, x, y, width, height, -width / 2, -height / 2, width, height)
   return canvas.toDataURL('image/jpeg', QUALITY)
 }
+
+const THUMB_SIDE = 320 // px: alcanza para la tarjeta y pesa unos 15 KB
+
+/** Achica una foto (como data URL) a la miniatura que se guarda en la colección. */
+export async function thumbnail(source: string): Promise<string> {
+  const element = new Image()
+  element.src = source
+  await element.decode()
+  const { width, height } = fitSize(
+    element.naturalWidth,
+    element.naturalHeight,
+    THUMB_SIDE,
+  )
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  canvas.getContext('2d')!.drawImage(element, 0, 0, width, height)
+  return canvas.toDataURL('image/jpeg', 0.7)
+}

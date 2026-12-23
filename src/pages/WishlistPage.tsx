@@ -4,6 +4,7 @@ import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import {
@@ -45,7 +46,7 @@ export function WishlistPage() {
   return (
     <main className="screen">
       <ScreenTitle title={es.addMenu.wishlist} />
-      {!state && <p role="status">{es.auth.loading}</p>}
+      {!state && <Skeleton kind="grid" />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
       {items && (
         <Link className="button-primary" to="/agregar?lista=wishlist">

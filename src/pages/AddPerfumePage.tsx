@@ -195,7 +195,7 @@ export function AddPerfumePage() {
           photo={photo}
           onRotate={rotate}
           onYes={async (index) => {
-            const error = await addToList(step.found[index].id, '', list)
+            const error = await addToList(step.found[index].id, '', list, photo)
             if (!error) await navigate(after)
             return error
           }}
@@ -216,7 +216,7 @@ export function AddPerfumePage() {
           onRotate={rotate}
           onYes={async (index) => {
             const values = { ...step.list[index], nota_personal: '' }
-            const error = await addPerfume(values, 'estimado_ia', list)
+            const error = await addPerfume(values, 'estimado_ia', list, photo)
             if (!error) await navigate(after)
             return error
           }}
@@ -240,7 +240,7 @@ export function AddPerfumePage() {
             defaults={step.reading ?? (step.typed ? { nombre: step.typed } : undefined)}
             onSubmit={async (values) => {
               const source = step.reading ? 'estimado_ia' : 'editado_por_usuario'
-              const error = await addPerfume(values, source, list)
+              const error = await addPerfume(values, source, list, photo)
               if (!error) await navigate(after)
               return error
             }}

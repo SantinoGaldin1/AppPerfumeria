@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { RecordSheet } from '../components/RecordSheet.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { localDate, mostUsed } from '../lib/diary.ts'
@@ -54,7 +55,7 @@ export function DiaryPage() {
   return (
     <main className="screen diary">
       <ScreenTitle title={es.nav.diary} />
-      {!state && <p role="status">{es.auth.loading}</p>}
+      {!state && <Skeleton />}
       {(state?.failed || failed) && <p role="alert">{es.auth.errors.generic}</p>}
 
       {uses && <RecordSheet usedToday={usedToday} />}

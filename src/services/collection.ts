@@ -12,6 +12,7 @@ import {
   searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
+import { compressImage, thumbnail } from './image.ts'
 import { supabase } from './supabase.ts'
 
 const { errors } = es.perfume
@@ -21,6 +22,8 @@ const DUPLICATE = '23505' // código de PostgreSQL para "ya existe"
 const itemSchema = z.object({
   id: z.string(),
   nota_personal: z.string().nullable(),
+  // Miniatura propia; la Wishlist no tiene
+  foto: z.string().nullable().default(null),
   perfumes: z.object({
     id: z.string(),
     marca: z.string(),
@@ -40,10 +43,13 @@ export type CatalogPerfume = CollectionItem['perfumes']
 const COLUMNS =
   'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado)'
 
+// ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
+const OWNED = `foto, ${COLUMNS}`
+
 export async function listCollection(): Promise<CollectionItem[]> {
   const { data, error } = await supabase
     .from('coleccion')
-    .select(COLUMNS)
+    .select(OWNED)
     .order('agregado_en', { ascending: false })
   if (error) throw error
   return z.array(itemSchema).parse(data)
@@ -52,7 +58,7 @@ export async function listCollection(): Promise<CollectionItem[]> {
 export async function getItem(id: string): Promise<CollectionItem | null> {
   const { data, error } = await supabase
     .from('coleccion')
-    .select(COLUMNS)
+    .select(OWNED)
     .eq('id', id)
     .maybeSingle()
   if (error) throw error
@@ -165,9 +171,10 @@ export async function addPerfume(
   values: PerfumeValues,
   source: Source,
   list: List = 'coleccion',
+  photo = '',
 ): Promise<string | null> {
   const perfumeId = await findOrCreatePerfume(values, source)
-  return addToList(perfumeId, values.nota_personal, list)
+  return addToList(perfumeId, values.nota_personal, list, photo)
 }
 
 /** Suma a una lista un perfume que ya está en el catálogo. */
@@ -175,10 +182,16 @@ export async function addToList(
   perfumeId: string,
   note = '',
   list: List = 'coleccion',
+  photo = '',
 ): Promise<string | null> {
-  const { error } = await supabase
-    .from(list)
-    .insert({ perfume_id: perfumeId, nota_personal: note || null })
+  // Si no se puede achicar, se guarda sin foto: no vale perder el perfume por eso
+  const foto =
+    photo && list === 'coleccion' ? await thumbnail(photo).catch(() => null) : null
+  const { error } = await supabase.from(list).insert({
+    perfume_id: perfumeId,
+    nota_personal: note || null,
+    ...(foto && { foto }),
+  })
   if (!error) return null
   if (error.code === DUPLICATE) {
     return list === 'coleccion'
@@ -186,6 +199,16 @@ export async function addToList(
       : errors.duplicateInWishlist
   }
   throw error
+}
+
+export async function savePhoto(itemId: string, file: File) {
+  const image = `data:image/jpeg;base64,${await compressImage(file)}`
+  const { error } = await supabase
+    .from('coleccion')
+    .update({ foto: await thumbnail(image) })
+    .eq('id', itemId)
+  if (error) throw error
+  cache.refresh()
 }
 
 export async function listWishlist(): Promise<CollectionItem[]> {

@@ -69,7 +69,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -275,6 +275,8 @@ export const es = {
     accordsHint: 'Separados por comas. Ej: vainilla, cuero',
     intensity: 'Intensidad',
     note: 'Nota personal',
+    addPhoto: 'Agregar foto',
+    changePhoto: 'Cambiar foto',
     save: 'Guardar',
     edit: 'Editar',
     remove: 'Quitar de mi colección',

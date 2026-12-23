@@ -1410,3 +1410,87 @@ button.perfume-card {
   display: block;
   padding: 0;
 }
+
+/* ---------- Foto del perfume ---------- */
+
+.perfume-photo {
+  width: var(--photo-thumb);
+  height: var(--photo-thumb);
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.detail__header .perfume-photo {
+  width: calc(var(--photo-thumb) * 2);
+  height: calc(var(--photo-thumb) * 2);
+}
+
+.today__pair .perfume-photo,
+.diary__pick .perfume-photo {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ---------- Respuesta al toque ---------- */
+
+/* "scale" y no "transform": no pisa las posiciones del menú "+" */
+button:not(.add-menu__backdrop),
+a.button-primary,
+a.button-secondary,
+a.card,
+.bottom-nav a,
+.photo__button,
+.chip {
+  transition: scale 80ms;
+}
+
+button:not(:disabled, .add-menu__backdrop):active,
+a.button-primary:active,
+a.button-secondary:active,
+a.card:active,
+.bottom-nav a:active,
+.photo__button:active,
+.chip:active {
+  scale: 0.95;
+}
+
+/* ---------- Siluetas de carga ---------- */
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skeleton--grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.skeleton span {
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+.skeleton--grid span {
+  height: 13rem;
+}
+
+@keyframes pulse {
+  to {
+    background: var(--bg-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  a:active,
+  .photo__button:active,
+  .chip:active {
+    scale: none;
+  }
+
+  .skeleton span {
+    animation: none;
+  }
+}

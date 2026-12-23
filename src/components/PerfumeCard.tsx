@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import type { CollectionItem } from '../services/collection.ts'
-import { BottleIllustration } from './BottleIllustration.tsx'
 import { IntensityBar } from './IntensityBar.tsx'
+import { PerfumeArt } from './PerfumeArt.tsx'
 
 /** Tarjeta de la grilla. El frasco toma el color de la primera familia. */
 export function PerfumeCard({ item }: { item: CollectionItem }) {
@@ -9,9 +9,7 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
 
   return (
     <Link className="card perfume-card" to={`/perfume/${item.id}`}>
-      <span data-family={perfume.familias[0]}>
-        <BottleIllustration />
-      </span>
+      <PerfumeArt photo={item.foto} family={perfume.familias[0]} />
       <span className="perfume-card__brand">{perfume.marca}</span>
       <span className="perfume-card__name">{perfume.nombre}</span>
       <IntensityBar intensity={perfume.intensidad} />
