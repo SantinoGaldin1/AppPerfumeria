@@ -157,6 +157,13 @@ export const es = {
     },
     noClimate: 'Para este momento',
   },
+  addMenu: {
+    open: 'Abrir acciones rápidas',
+    close: 'Cerrar acciones rápidas',
+    photo: 'Sacar foto',
+    wishlist: 'Wishlist',
+    soon: 'Pronto',
+  },
   nav: {
     label: 'Navegación principal',
     collection: 'Colección',

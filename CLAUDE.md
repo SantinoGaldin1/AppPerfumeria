@@ -133,7 +133,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Tipografías (Google Fonts, sin cursivas): **Plus Jakarta Sans** para títulos e **Inter** para textos y botones.
 - Títulos de pantalla centrados. Favicon (`public/favicon.png`) y logo (`src/assets/logo.webp`) salen de las referencias del autor.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
-- Un único margen lateral y una única barra de navegación inferior en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
+- Un único margen lateral y una única barra de navegación inferior en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Sacar foto, Wishlist y un tercer lugar reservado. Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
@@ -149,7 +149,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 ## Alcance del MVP
 **Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas.
 
-**Queda para después:** Diario (qué perfume se usó cada día; hoy es una pantalla vacía), layering, foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
+**Queda para después:** Wishlist (perfumes que quiero comprar; hoy es una pantalla vacía), Diario (qué perfume se usó cada día; hoy es una pantalla vacía), layering, foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
@@ -159,7 +159,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 5. Búsqueda en la base y confirmación del usuario.
 - [x] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [x] 7. Clima con Open-Meteo.
-- [ ] 8. Recomendación diaria por reglas.
+- [x] 8. Recomendación diaria por reglas.
 - [ ] 9. Layering.
 - [ ] 10. Pulido, README con capturas y demo en video corto.
 
