@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
-import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import {
@@ -61,7 +60,7 @@ export function TodayPage() {
 
   return (
     <main className="screen">
-      <ScreenTitle title={es.nav.today} />
+      <h1>{es.nav.today}</h1>
       <p className="today__date">
         {now.toLocaleDateString('es-AR', {
           weekday: 'long',

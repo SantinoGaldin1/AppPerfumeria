@@ -115,7 +115,7 @@ export const es = {
     noResults: 'No encontramos esa ciudad. Probá con otro nombre.',
     error: 'No pudimos conectarnos. Probá de nuevo.',
     attribution: 'Datos del clima: Open-Meteo.com',
-    addLocation: 'Cargá tu ubicación para ver el clima',
+    seeToday: 'Ver la recomendación de hoy',
     label: (degrees: number, city: string) => `${degrees} grados en ${city}`,
   },
   today: {

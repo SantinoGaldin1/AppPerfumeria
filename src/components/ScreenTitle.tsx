@@ -12,7 +12,7 @@ async function loadWeather() {
   return { city: city.name, degrees: Math.round(temperature) }
 }
 
-/** Título centrado, con el clima en un círculo al costado. Tocarlo lleva a Perfil. */
+/** Título centrado, con el clima en un círculo al costado. Tocarlo lleva a Hoy. */
 export function ScreenTitle({ title }: { title: string }) {
   const state = useLoad(loadWeather)
   const weather = state?.data
@@ -24,11 +24,11 @@ export function ScreenTitle({ title }: { title: string }) {
       {state && !state.failed && (
         <Link
           className="weather"
-          to="/perfil"
+          to="/hoy"
           aria-label={
             weather
               ? es.weather.label(weather.degrees, weather.city)
-              : es.weather.addLocation
+              : es.weather.seeToday
           }
         >
           {weather ? `${weather.degrees}°C` : <MapPin aria-hidden="true" />}
