@@ -22,7 +22,15 @@ export function AppLayout() {
 
   return (
     <>
-      {isMain ? <Pager screens={SCREENS} /> : <Outlet />}
+      {isMain ? (
+        <Pager screens={SCREENS} />
+      ) : (
+        // El scroll queda adentro, igual que en las pantallas deslizables. Si se mueve
+        // la página entera, el celular esconde sus barras y la nuestra se estira.
+        <div className="frame" key={pathname}>
+          <Outlet />
+        </div>
+      )}
       <nav className="bottom-nav" aria-label={es.nav.label}>
         <NavLink to="/" end>
           <LibraryBig aria-hidden="true" />

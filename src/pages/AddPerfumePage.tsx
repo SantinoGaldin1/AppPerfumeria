@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
@@ -57,8 +57,9 @@ export function AddPerfumePage() {
   // Se guarda la última foto para buscar con IA sin tener que sacarla de nuevo
   const [file, setFile] = useState<File>()
   // Cada paso empieza desde arriba: en el celular la pantalla podía quedar scrolleada
+  const screen = useRef<HTMLElement>(null)
   useEffect(() => {
-    window.scrollTo(0, 0)
+    screen.current?.scrollIntoView()
   }, [step.name])
 
   // Gira a mano en el dispositivo: no gasta cuota de la IA
@@ -133,7 +134,7 @@ export function AddPerfumePage() {
   }
 
   return (
-    <main className="screen">
+    <main className="screen" ref={screen}>
       <h1>{wish ? es.wishlist.add : es.perfume.addTitle}</h1>
 
       {step.name === 'photo' && (

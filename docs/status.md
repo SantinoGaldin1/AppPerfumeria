@@ -15,6 +15,9 @@
   antes de usarla y antes de pasar a `main`.**
 - "Buscar por nombre" en `dev`: necesita publicar la función
   (`npx supabase functions deploy read-label --use-api`).
+- Catálogo inicial (118 perfumes, datos estimados): aplicar la migración
+  `20261223120000_catalog_seed.sql` (`npx supabase db push --remote`). Falta que el autor
+  revise que no falten perfumes nacionales.
 - Combinación: faltan reglas para las atomizaciones (hoy siempre 2 de base y 1 arriba).
 - Después, a definir orden: Diario con "Lo uso", fotos en la colección, filtro por
   estación y paso 10 (pulido, capturas y demo).

@@ -1021,7 +1021,7 @@ textarea {
 /* ---------- Deslizar entre pantallas ---------- */
 
 /* El margen lo pone cada pantalla, así al deslizar ocupan todo el ancho */
-#root:has(.pager) {
+#root:has(.pager, .frame) {
   padding: 0;
 }
 
@@ -1306,4 +1306,14 @@ button.perfume-card {
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+
+/* ---------- Pantallas fuera del deslizamiento ---------- */
+
+.frame {
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  padding: var(--space-3);
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }
