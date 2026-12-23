@@ -1415,6 +1415,18 @@ button.perfume-card {
   padding: 0;
 }
 
+/* Alto fijo: la hoja no salta al filtrar y el buscador queda arriba del teclado */
+.diary .sheet {
+  height: 80dvh;
+}
+
+/* El buscador se queda a la vista al bajar por una colección larga */
+.diary__search {
+  position: sticky;
+  top: calc(-1 * var(--space-4));
+  flex-shrink: 0;
+}
+
 /* ---------- Foto del perfume ---------- */
 
 .perfume-photo {

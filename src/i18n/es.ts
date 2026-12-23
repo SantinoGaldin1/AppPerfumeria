@@ -236,7 +236,7 @@ export const es = {
     times: (count: number) => (count === 1 ? '1 vez' : `${count} veces`),
     history: 'Historial',
     add: 'Anotar lo que uso hoy',
-    pick: '¿Cuál te pusiste hoy?',
+    pick: '¿Cuál te pusiste?',
     empty: 'Acá queda qué perfume usaste cada día, para ver cuáles usás más.',
     how: 'Anotalo con el botón de arriba, o con "Lo uso hoy" en la recomendación de Hoy y en el detalle de cada perfume.',
     noPerfumes: 'Primero agregá perfumes a tu colección.',

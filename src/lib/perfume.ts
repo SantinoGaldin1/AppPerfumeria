@@ -92,3 +92,12 @@ export function searchWords(query: string): string[] {
     .filter(Boolean)
     .slice(0, 6)
 }
+
+/** true si la marca y el nombre tienen todas las palabras buscadas, en cualquier orden. */
+export function matchesSearch(
+  perfume: { marca: string; nombre: string },
+  query: string,
+): boolean {
+  const text = normalize(`${perfume.marca} ${perfume.nombre}`)
+  return searchWords(query).every((word) => text.includes(word))
+}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
+import { matchesSearch } from '../lib/perfume.ts'
 import { listCollection } from '../services/collection.ts'
 import { addUse } from '../services/diary.ts'
 import { PerfumeArt } from './PerfumeArt.tsx'
@@ -23,6 +24,8 @@ export function RecordSheet({ date, label, used }: Props) {
   const sheet = useRef<HTMLDialogElement>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [query, setQuery] = useState('')
+  const visible = items?.filter(({ perfumes }) => matchesSearch(perfumes, query))
   const close = () => sheet.current?.close()
 
   async function record(perfumeId: string) {
@@ -51,6 +54,7 @@ export function RecordSheet({ date, label, used }: Props) {
         className="sheet"
         ref={sheet}
         aria-labelledby="record-title"
+        onClose={() => setQuery('')}
         // Tocar fuera del contenido (el fondo) también cierra
         onClick={(event) => event.target === sheet.current && close()}
       >
@@ -69,8 +73,19 @@ export function RecordSheet({ date, label, used }: Props) {
               </Link>
             </>
           )}
+          {!!items?.length && (
+            <input
+              className="input diary__search"
+              type="search"
+              aria-label={es.collection.search}
+              placeholder={es.collection.search}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          )}
+          {!!items?.length && visible?.length === 0 && <p>{es.collection.noResults}</p>}
           <ul>
-            {items?.map(({ id, foto, perfumes }) => (
+            {visible?.map(({ id, foto, perfumes }) => (
               <li key={id}>
                 <button
                   className="diary__pick"

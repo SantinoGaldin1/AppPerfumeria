@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatAccords,
+  matchesSearch,
   searchWords,
   isSamePerfume,
   normalize,
@@ -72,5 +73,15 @@ describe('searchWords', () => {
   it('separa en palabras y descarta tildes y signos', () => {
     expect(searchWords("  Jéan-Paul, L'eau (%) ")).toEqual(['jean', 'paul', 'l', 'eau'])
     expect(searchWords(',.()')).toEqual([])
+  })
+})
+
+describe('matchesSearch', () => {
+  const perfume = { marca: 'Antonio Banderas', nombre: 'King of Seduction' }
+
+  it('busca cada palabra en marca y nombre, en cualquier orden', () => {
+    expect(matchesSearch(perfume, 'seduction BANDERAS')).toBe(true)
+    expect(matchesSearch(perfume, 'banderas blue')).toBe(false)
+    expect(matchesSearch(perfume, '  ')).toBe(true)
   })
 })
