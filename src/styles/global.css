@@ -283,7 +283,7 @@ a.button-primary {
   bottom: 0;
   left: 50%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   width: 100%;
   max-width: var(--app-max-width);
@@ -874,4 +874,10 @@ body {
   align-self: center;
   width: min(75%, 18rem);
   height: auto;
+}
+
+/* La nota se puede agrandar solo hacia abajo: de costado se salía de la pantalla */
+textarea {
+  max-width: 100%;
+  resize: vertical;
 }

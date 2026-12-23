@@ -1,3 +1,4 @@
+import { formatAccords } from '../lib/perfume.ts'
 // Ver y editar un perfume.
 import { Link, useNavigate, useParams } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
@@ -65,7 +66,7 @@ export function PerfumeDetailPage() {
         {perfume.acordes.length > 0 && (
           <>
             <dt>{t.accords}</dt>
-            <dd>{perfume.acordes.join(', ')}</dd>
+            <dd>{formatAccords(perfume.acordes)}</dd>
           </>
         )}
         {item.nota_personal && (

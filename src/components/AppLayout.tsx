@@ -1,4 +1,4 @@
-import { CalendarDays, LibraryBig, Plus, User } from 'lucide-react'
+import { CalendarDays, LibraryBig, Plus, Radar, User } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { es } from '../i18n/es.ts'
 
@@ -12,12 +12,16 @@ export function AppLayout() {
           <LibraryBig aria-hidden="true" />
           {es.nav.collection}
         </NavLink>
-        <NavLink to="/agregar" className="bottom-nav__add" aria-label={es.nav.add}>
-          <Plus aria-hidden="true" />
-        </NavLink>
         <NavLink to="/hoy">
           <CalendarDays aria-hidden="true" />
           {es.nav.today}
+        </NavLink>
+        <NavLink to="/agregar" className="bottom-nav__add" aria-label={es.nav.add}>
+          <Plus aria-hidden="true" />
+        </NavLink>
+        <NavLink to="/radar">
+          <Radar aria-hidden="true" />
+          {es.nav.radar}
         </NavLink>
         <NavLink to="/perfil">
           <User aria-hidden="true" />

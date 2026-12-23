@@ -13,6 +13,16 @@ export function TodayPage() {
   )
 }
 
+/** Más adelante: comparador de precios. */
+export function RadarPage() {
+  return (
+    <main className="screen">
+      <h1>{es.nav.radar}</h1>
+      <p>{es.comingSoon}</p>
+    </main>
+  )
+}
+
 /** Cuenta del usuario. La ciudad para el clima se suma en el paso 7. */
 export function ProfilePage() {
   return (
