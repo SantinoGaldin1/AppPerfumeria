@@ -84,3 +84,11 @@ export function formatAccords(accords: string[]): string {
   const list = accords.map((accord) => accord.charAt(0).toUpperCase() + accord.slice(1))
   return `${list.join(', ')}.`
 }
+
+/** Palabras de una búsqueda, sin tildes ni signos (que rompen el filtro de la base). */
+export function searchWords(query: string): string[] {
+  return normalize(query)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .slice(0, 6)
+}

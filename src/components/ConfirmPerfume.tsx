@@ -68,7 +68,8 @@ export function ConfirmPerfume(props: Props) {
   return (
     <div className="confirm">
       <h2>{t.title}</h2>
-      <ResultPhoto photo={photo} onRotate={onRotate} />
+      {/* Sin foto cuando se buscó por nombre */}
+      {photo && <ResultPhoto photo={photo} onRotate={onRotate} />}
       {several && <p className="confirm__count">{t.swipe(candidates.length)}</p>}
 
       <ul className="carousel" ref={list} onScroll={handleScroll}>

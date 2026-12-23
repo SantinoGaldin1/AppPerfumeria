@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
+import { NameSearch } from '../components/NameSearch.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
@@ -12,6 +13,7 @@ import { es } from '../i18n/es.ts'
 import { cropPhoto } from '../services/image.ts'
 import {
   readLabel,
+  searchByName,
   searchPerfume,
   type Candidate,
   type LabelReading,
@@ -30,13 +32,14 @@ const t = es.photo
 type Step =
   | { name: 'photo'; error?: string }
   | { name: 'analyzing'; message: string }
-  // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo
-  | { name: 'candidates'; list: Candidate[]; reading?: LabelReading }
+  // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo,
+  // y typed el nombre escrito cuando se buscó sin foto
+  | { name: 'candidates'; list: Candidate[]; reading?: LabelReading; typed?: string }
   | { name: 'owned'; reading: LabelReading; itemId: string }
   // Ya está en el catálogo: se pregunta antes de agregarlo
-  | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[] }
+  | { name: 'confirm'; reading?: LabelReading; found: CatalogPerfume[] }
   // reading vacío = carga manual
-  | { name: 'form'; reading?: LabelReading }
+  | { name: 'form'; reading?: LabelReading; typed?: string }
 
 /** Agregar perfume: foto → la IA completa el formulario → el usuario revisa y guarda. */
 export function AddPerfumePage() {
@@ -84,6 +87,25 @@ export function AddPerfumePage() {
     setStep({ name: 'candidates', list: result.data, reading })
   }
 
+  async function searchName(query: string) {
+    setFile(undefined)
+    setPhoto('')
+    setStep({ name: 'analyzing', message: t.searching })
+    const result = await searchByName(query).catch(() => ({ error: t.errors.generic }))
+    setStep(
+      'data' in result
+        ? { name: 'candidates', list: result.data, typed: query }
+        : { name: 'photo', error: result.error },
+    )
+  }
+
+  const nameSearch = (
+    <NameSearch
+      onPick={(perfume) => setStep({ name: 'confirm', found: [perfume] })}
+      onAi={searchName}
+    />
+  )
+
   async function analyze(picked: File) {
     setFile(picked)
     setPhoto('')
@@ -121,7 +143,10 @@ export function AddPerfumePage() {
               {step.error}
             </p>
           )}
+          {/* En la Wishlist no se suele tener el frasco: el nombre va primero */}
+          {wish && nameSearch}
           <PhotoPicker onPick={analyze} />
+          {!wish && nameSearch}
           <button
             className="link-button"
             type="button"
@@ -194,7 +219,9 @@ export function AddPerfumePage() {
             if (!error) await navigate(after)
             return error
           }}
-          onManual={() => setStep({ name: 'form', reading: step.reading })}
+          onManual={() =>
+            setStep({ name: 'form', reading: step.reading, typed: step.typed })
+          }
         />
       )}
 
@@ -209,7 +236,7 @@ export function AddPerfumePage() {
           <PerfumeForm
             canEditPerfume
             owned={owned}
-            defaults={step.reading}
+            defaults={step.reading ?? (step.typed ? { nombre: step.typed } : undefined)}
             onSubmit={async (values) => {
               const source = step.reading ? 'estimado_ia' : 'editado_por_usuario'
               const error = await addPerfume(values, source, list)

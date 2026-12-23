@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatAccords,
+  searchWords,
   isSamePerfume,
   normalize,
   stripBrand,
@@ -64,5 +65,12 @@ describe('perfumes', () => {
   it('muestra los acordes con mayúscula y punto final', () => {
     expect(formatAccords(['coco', 'ámbar gris'])).toBe('Coco, Ámbar gris.')
     expect(formatAccords([])).toBe('')
+  })
+})
+
+describe('searchWords', () => {
+  it('separa en palabras y descarta tildes y signos', () => {
+    expect(searchWords("  Jéan-Paul, L'eau (%) ")).toEqual(['jean', 'paul', 'l', 'eau'])
+    expect(searchWords(',.()')).toEqual([])
   })
 })

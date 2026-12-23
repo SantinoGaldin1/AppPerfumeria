@@ -69,7 +69,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -195,6 +195,12 @@ export const es = {
     addFirst: 'Agregar perfume',
     search: 'Buscar por marca o nombre',
     noResults: 'Ningún perfume coincide con la búsqueda.',
+  },
+  nameSearch: {
+    label: 'Buscar por nombre',
+    placeholder: 'Ej: le beau paradise',
+    ai: 'No está: buscar con IA',
+    searching: 'Buscando…',
   },
   photo: {
     hint: 'Sacá una foto del frasco, con la etiqueta a la vista',

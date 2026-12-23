@@ -13,6 +13,8 @@
 - En `dev`: paso 9 (combinación en Hoy, probado) y Wishlist. **La Wishlist necesita
   aplicar la migración `20261223000000_wishlist.sql` (`npx supabase db push --remote`)
   antes de usarla y antes de pasar a `main`.**
+- "Buscar por nombre" en `dev`: necesita publicar la función
+  (`npx supabase functions deploy read-label --use-api`).
 - Combinación: faltan reglas para las atomizaciones (hoy siempre 2 de base y 1 arriba).
 - Después, a definir orden: Diario con "Lo uso", fotos en la colección, filtro por
   estación y paso 10 (pulido, capturas y demo).

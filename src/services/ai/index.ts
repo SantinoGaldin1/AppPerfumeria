@@ -7,6 +7,7 @@ import {
   CONCENTRATIONS,
   FAMILIES,
   INTENSITIES,
+  normalize,
   perfumeSchema,
   stripBrand,
   type PerfumeValues,
@@ -47,6 +48,22 @@ type Result<T> = { data: T; photo: string } | { error: string }
 
 const { errors } = es.photo
 
+/** Llama a la función de backend y traduce sus errores a mensajes. */
+async function invoke(body: { mode: 'label' | 'search' | 'name' }) {
+  const { data, error } = await supabase.functions.invoke('read-label', { body })
+  if (!error) return { data: data as unknown }
+
+  const detail =
+    error instanceof FunctionsHttpError
+      ? await error.context.json().catch(() => null)
+      : null
+  if (detail?.code === 'daily_limit') {
+    return { error: body.mode === 'label' ? errors.dailyLimit : errors.searchLimit }
+  }
+  if (detail?.code === 'quota') return { error: errors.quota }
+  return { error: errors.generic }
+}
+
 /** Comprime la foto y se la manda al backend en el modo pedido. */
 async function ask(mode: 'label' | 'search', file: File) {
   let image: string
@@ -55,21 +72,41 @@ async function ask(mode: 'label' | 'search', file: File) {
   } catch {
     return { error: errors.badImage }
   }
+  return { ...(await invoke({ mode, image } as { mode: typeof mode })), image }
+}
 
-  const { data, error } = await supabase.functions.invoke('read-label', {
-    body: { mode, image },
+/** Descarta los candidatos que no se podrían guardar (sin nombre, sin familia...). */
+function toCandidates(list: z.infer<typeof searchSchema>['candidatos']): Candidate[] {
+  return list.flatMap((candidate) => {
+    const parsed = perfumeSchema.safeParse({
+      ...candidate,
+      nombre: stripBrand(candidate.marca, candidate.nombre),
+      acordes: candidate.acordes.join(', '),
+      nota_personal: '',
+    })
+    return parsed.success ? [parsed.data] : []
   })
-  if (!error) return { data: data as unknown, image }
+}
 
-  const body =
-    error instanceof FunctionsHttpError
-      ? await error.context.json().catch(() => null)
-      : null
-  if (body?.code === 'daily_limit') {
-    return { error: mode === 'label' ? errors.dailyLimit : errors.searchLimit }
-  }
-  if (body?.code === 'quota') return { error: errors.quota }
-  return { error: errors.generic }
+// ponytail: recuerda las respuestas solo mientras la app está abierta
+const byName = new Map<string, Candidate[]>()
+
+/** Candidatos a partir del nombre escrito. Solo texto: gasta muy pocos tokens. */
+export async function searchByName(
+  query: string,
+): Promise<{ data: Candidate[] } | { error: string }> {
+  const key = normalize(query)
+  const known = byName.get(key)
+  if (known) return { data: known }
+
+  const response = await invoke({ mode: 'name', query } as { mode: 'name' })
+  if ('error' in response) return { error: response.error! }
+  const result = searchSchema.pick({ candidatos: true }).safeParse(response.data)
+  if (!result.success) return { error: errors.generic }
+  const candidates = toCandidates(result.data.candidatos)
+  if (!candidates.length) return { error: errors.noCandidates }
+  byName.set(key, candidates)
+  return { data: candidates }
 }
 
 /** Recorta y endereza la foto; si algo falla, se muestra como llegó. */
@@ -103,16 +140,7 @@ export async function searchPerfume(file: File): Promise<Result<Candidate[]>> {
 
   const result = searchSchema.safeParse(response.data)
   if (!result.success) return { error: errors.generic }
-  // Se descartan los candidatos que no se podrían guardar (sin nombre, sin familia...)
-  const candidates = result.data.candidatos.flatMap((candidate) => {
-    const parsed = perfumeSchema.safeParse({
-      ...candidate,
-      nombre: stripBrand(candidate.marca, candidate.nombre),
-      acordes: candidate.acordes.join(', '),
-      nota_personal: '',
-    })
-    return parsed.success ? [parsed.data] : []
-  })
+  const candidates = toCandidates(result.data.candidatos)
   if (!candidates.length) return { error: errors.noCandidates }
   return { data: candidates, photo: await preparePhoto(response.image, result.data) }
 }

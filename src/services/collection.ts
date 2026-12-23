@@ -9,6 +9,7 @@ import {
   INTENSITIES,
   isSamePerfume,
   normalize,
+  searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
 import { supabase } from './supabase.ts'
@@ -56,6 +57,25 @@ export async function getItem(id: string): Promise<CollectionItem | null> {
     .maybeSingle()
   if (error) throw error
   return data ? itemSchema.parse(data) : null
+}
+
+/** Catálogo compartido por texto: cada palabra puede estar en la marca o en el nombre. */
+export async function searchCatalog(query: string): Promise<CatalogPerfume[]> {
+  const words = searchWords(query)
+  if (!words.length) return []
+  let request = supabase
+    .from('perfumes')
+    .select(
+      'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado',
+    )
+  for (const word of words) {
+    request = request.or(
+      `marca_normalizada.ilike.%${word}%,nombre_normalizado.ilike.%${word}%`,
+    )
+  }
+  const { data, error } = await request.limit(5)
+  if (error) throw error
+  return z.array(itemSchema.shape.perfumes).parse(data)
 }
 
 /** Perfumes del catálogo compartido que coinciden con lo que se leyó en la foto. */

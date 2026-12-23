@@ -90,6 +90,8 @@ AppPerfumeria/
 3. El usuario responde **"Sí, es este"** (se guarda) o **"No"** (se muestra el siguiente candidato).
 4. Si ninguno sirve, **carga manual** con los datos ya leídos de la foto prellenados.
 
+**Buscar por nombre** (sin foto): mientras se escribe se busca en el catálogo (gratis). Si no está, un botón pide candidatos a la IA solo con el texto; comparte el límite diario de búsquedas.
+
 No mostrar ni guardar imágenes de terceros dentro de la app en el MVP (queda para la versión 2).
 
 ## Base de datos
