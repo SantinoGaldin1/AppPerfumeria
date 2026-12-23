@@ -283,7 +283,7 @@ a.button-primary {
   bottom: 0;
   left: 50%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   width: 100%;
   max-width: var(--app-max-width);
@@ -539,25 +539,68 @@ fieldset {
   gap: var(--space-3);
 }
 
-/* Marco punteado dorado del wireframe */
-.photo__frame {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
+/* ---------- Escáner ---------- */
+
+.scanner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   /* Se adapta al alto del celular para que los botones queden a la vista */
-  min-height: 32dvh;
-  padding: var(--space-4);
-  border: 1px dashed var(--accent-gold);
+  height: 36dvh;
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  color: var(--accent-gold);
-  text-align: center;
 }
 
-.photo__frame p {
-  color: var(--text-primary);
+.scanner .bottle {
+  width: auto;
+  height: 70%;
+  color: var(--text-secondary);
+  opacity: 0.45;
+}
+
+/* Las cuatro esquinas doradas, dibujadas con degradados */
+.scanner__corners {
+  --corner: linear-gradient(var(--accent-gold), var(--accent-gold));
+  --long: 2rem;
+  --thick: 3px;
+  position: absolute;
+  inset: var(--space-3);
+  background:
+    var(--corner) top left / var(--long) var(--thick),
+    var(--corner) top left / var(--thick) var(--long),
+    var(--corner) top right / var(--long) var(--thick),
+    var(--corner) top right / var(--thick) var(--long),
+    var(--corner) bottom left / var(--long) var(--thick),
+    var(--corner) bottom left / var(--thick) var(--long),
+    var(--corner) bottom right / var(--long) var(--thick),
+    var(--corner) bottom right / var(--thick) var(--long);
+  background-repeat: no-repeat;
+}
+
+/* Línea violeta que sube y baja, con su resplandor */
+.scanner__line {
+  position: absolute;
+  inset-inline: var(--space-3);
+  top: 20%;
+  height: 3px;
+  background: var(--accent-purple-soft);
+  box-shadow: 0 0 1.5rem 0.4rem var(--accent-purple);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes scan {
+  to {
+    top: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner__line {
+    top: 50%;
+    animation: none;
+  }
 }
 
 .photo__button {
@@ -589,10 +632,67 @@ fieldset {
   cursor: pointer;
 }
 
+/* Centrado en el espacio que queda de la pantalla */
 .analyzing {
-  padding: var(--space-5) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 60dvh;
   color: var(--accent-gold-light);
   text-align: center;
+}
+
+.analyzing small {
+  color: var(--text-secondary);
+}
+
+.analyzing__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin-bottom: var(--space-3);
+}
+
+/* Aro que gira alrededor del frasco */
+.analyzing__ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--border-soft);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 1.1s linear infinite;
+}
+
+.analyzing__ring .bottle {
+  width: auto;
+  height: 88px;
+  color: var(--accent-purple-soft);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Quien pidió menos movimiento en su celular ve la pantalla quieta */
+@media (prefers-reduced-motion: reduce) {
+  .analyzing__ring::before,
+  .analyzing__ring .bottle {
+    animation: none;
+  }
 }
 
 /* ---------- ¿Es este tu perfume? ---------- */
@@ -650,7 +750,7 @@ fieldset {
 /* Frasco chico: la marca y el nombre tienen que verse sin bajar mucho */
 .confirm__card .bottle {
   width: auto;
-  height: 12dvh;
+  height: 8dvh;
 }
 
 .confirm__tags {
@@ -668,10 +768,207 @@ fieldset {
   background: var(--bg-elevated);
 }
 
-.confirm__button {
+.photos-link {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 44px;
+}
+
+/* ---------- Buscar con IA ---------- */
+
+/* Tarjeta violeta del wireframe 04 */
+.search-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--accent-purple);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  text-align: center;
+}
+
+.search-card .photo__button {
+  gap: var(--space-2);
+}
+
+/* Como en una app: deslizar hacia abajo no recarga la página ni pierde la foto */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* ---------- Tarjetas deslizables de candidatos ---------- */
+
+/* Deslizamiento nativo: cada tarjeta se acomoda sola en el centro */
+.carousel {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel > li {
+  /* Menos del ancho total, para que se asome la siguiente */
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+
+.carousel > li:only-child {
+  flex-basis: 100%;
+}
+
+.confirm__actions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.confirm__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.confirm__dots button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.confirm__dots button[aria-current='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+/* Más compacto, para que la tarjeta entera entre en pantallas chicas */
+.confirm .result-photo {
+  height: 22dvh;
+}
+
+.confirm__card.card {
+  padding: var(--space-3);
+}
+
+.confirm__actions .photos-link {
+  padding-inline: var(--space-2);
+}
+
+/* ---------- Títulos y logo ---------- */
+
+.screen h1 {
+  text-align: center;
+}
+
+.auth__logo {
+  align-self: center;
+  width: min(75%, 18rem);
+  height: auto;
+}
+
+/* La nota se puede agrandar solo hacia abajo: de costado se salía de la pantalla */
+textarea {
+  max-width: 100%;
+  resize: vertical;
+}
+
+/* ---------- Tarjetas de la colección ---------- */
+
+/* La intensidad siempre abajo, aunque un nombre ocupe dos líneas */
+.perfume-card .intensity {
+  margin-top: auto;
+}
+
+/* ---------- Título y clima ---------- */
+
+/* Mismo margen a los dos lados: el título queda centrado aunque esté el círculo */
+.screen-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 3.25rem;
+}
+
+.screen-title h1 {
+  font-size: min(var(--fs-xl), 6vw);
+}
+
+.weather {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--accent-gold-light);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+/* ---------- Ubicación ---------- */
+
+.location,
+.location form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.location__option {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.location small a {
+  color: var(--text-secondary);
+}
+
+/* ---------- Filtros de la colección ---------- */
+
+/* Una sola fila que se desliza si no entran todos */
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
 }

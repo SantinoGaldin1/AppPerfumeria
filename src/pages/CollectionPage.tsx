@@ -2,26 +2,35 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
+import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
-import { normalize } from '../lib/perfume.ts'
+import { FAMILIES, normalize, type Family } from '../lib/perfume.ts'
 import { listCollection } from '../services/collection.ts'
 
 const t = es.collection
 
-/** Mi colección: grilla con búsqueda por marca o nombre. */
+/** Mi colección: grilla con búsqueda por marca o nombre y filtro por familia. */
 export function CollectionPage() {
   const state = useLoad(listCollection)
   const [query, setQuery] = useState('')
 
+  const [family, setFamily] = useState<Family>()
+
   const items = state?.data
-  const visible = items?.filter(({ perfumes }) =>
-    normalize(`${perfumes.marca} ${perfumes.nombre}`).includes(normalize(query)),
+  // Solo se ofrecen las familias que hay en la colección: ningún filtro queda vacío
+  const families = FAMILIES.filter((name) =>
+    items?.some((item) => item.perfumes.familias.includes(name)),
+  )
+  const visible = items?.filter(
+    ({ perfumes }) =>
+      (!family || perfumes.familias.includes(family)) &&
+      normalize(`${perfumes.marca} ${perfumes.nombre}`).includes(normalize(query)),
   )
 
   return (
     <main className="screen">
-      <h1>{t.title}</h1>
+      <ScreenTitle title={t.title} />
       {!state && <p role="status">{es.auth.loading}</p>}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
@@ -46,6 +55,18 @@ export function CollectionPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
+          <div className="filters" role="group" aria-label={t.filters}>
+            {[undefined, ...families].map((name) => (
+              <button
+                type="button"
+                key={name ?? 'todos'}
+                aria-pressed={family === name}
+                onClick={() => setFamily(name)}
+              >
+                {name ? es.perfume.familyNames[name] : t.all}
+              </button>
+            ))}
+          </div>
           {visible?.length === 0 && <p>{t.noResults}</p>}
           <ul className="grid">
             {visible?.map((item) => (

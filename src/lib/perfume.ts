@@ -77,3 +77,10 @@ export function isSamePerfume(a: Identity, b: Identity): boolean {
   if (!a.marca.trim() || !a.nombre.trim() || key(a) !== key(b)) return false
   return !a.concentracion || !b.concentracion || a.concentracion === b.concentracion
 }
+
+/** Para mostrar: cada acorde con mayúscula inicial, separados por comas y con punto. */
+export function formatAccords(accords: string[]): string {
+  if (!accords.length) return ''
+  const list = accords.map((accord) => accord.charAt(0).toUpperCase() + accord.slice(1))
+  return `${list.join(', ')}.`
+}

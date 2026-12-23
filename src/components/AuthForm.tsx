@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import type { z } from 'zod'
+import logo from '../assets/logo.webp'
 import { es } from '../i18n/es.ts'
 
 type FieldName = 'email' | 'password'
@@ -46,6 +47,7 @@ export function AuthForm<T>(props: Props<T>) {
 
   return (
     <main className="auth">
+      <img className="auth__logo" src={logo} alt={es.appName} width={600} height={237} />
       <h1>{props.title}</h1>
       {/* noValidate: los mensajes los ponemos nosotros, en español */}
       <form onSubmit={handleSubmit} noValidate>

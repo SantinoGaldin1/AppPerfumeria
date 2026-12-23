@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatAccords,
   isSamePerfume,
   normalize,
   stripBrand,
@@ -58,5 +59,10 @@ describe('perfumes', () => {
     expect(stripBrand('Antonio Banderas', 'The Icon Antonio Banderas')).toBe('The Icon')
     const saved = { marca: 'Antonio Banderas', nombre: 'The Icon', concentracion: '' }
     expect(isSamePerfume({ ...saved, nombre: 'The Icon Banderas' }, saved)).toBe(true)
+  })
+
+  it('muestra los acordes con mayúscula y punto final', () => {
+    expect(formatAccords(['coco', 'ámbar gris'])).toBe('Coco, Ámbar gris.')
+    expect(formatAccords([])).toBe('')
   })
 })
