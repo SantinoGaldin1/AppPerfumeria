@@ -28,6 +28,11 @@ no gasta cuota.
 > Hoy funcionan la cuenta y la carga manual de perfumes. El resto está
 > en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
+## Instalar en el celular
+
+Abrí la web publicada y elegí **"Agregar a pantalla de inicio"** (en iPhone, desde
+"Compartir"). Queda como una app, a pantalla completa.
+
 ## Datos
 
 El catálogo inicial usa en parte la [Scento Perfume Database](https://www.scento.com/perfume-database),

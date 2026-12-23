@@ -63,5 +63,6 @@ export async function thumbnail(source: string): Promise<string> {
   canvas.width = width
   canvas.height = height
   canvas.getContext('2d')!.drawImage(element, 0, 0, width, height)
-  return canvas.toDataURL('image/jpeg', 0.7)
+  // WebP pesa poco y conserva la transparencia; donde no se puede, sale PNG
+  return canvas.toDataURL('image/webp', 0.8)
 }

@@ -7,6 +7,11 @@ import App from './App.tsx'
 // Tras publicar una versión nueva, los archivos viejos ya no existen: se recarga
 window.addEventListener('vite:preloadError', () => window.location.reload())
 
+// Solo en la versión publicada: en desarrollo guardaría archivos viejos
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/sw.js')
+}
+
 // StrictMode solo actúa en desarrollo: avisa sobre usos problemáticos de React.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

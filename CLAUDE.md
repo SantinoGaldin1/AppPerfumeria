@@ -100,7 +100,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `ciudad`, `latitud`, `longitud`.
-- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura JPEG de hasta 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
+- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura WebP o PNG de 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.

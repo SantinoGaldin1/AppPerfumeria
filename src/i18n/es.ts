@@ -202,6 +202,14 @@ export const es = {
     close: 'Cerrar',
     remove: (name: string) => `Borrar ${name} de este día`,
   },
+  photoEditor: {
+    title: 'Encuadrá la foto',
+    hint: 'Arrastrá para moverla. Podés usar una imagen sin fondo (PNG).',
+    zoom: 'Acercar',
+    straighten: 'Enderezar',
+    rotate: 'Girar',
+    cancel: 'Cancelar',
+  },
   nav: {
     label: 'Navegación principal',
     collection: 'Colección',
@@ -277,6 +285,7 @@ export const es = {
     note: 'Nota personal',
     addPhoto: 'Agregar foto',
     changePhoto: 'Cambiar foto',
+    editPhoto: 'Editar foto',
     save: 'Guardar',
     edit: 'Editar',
     remove: 'Quitar de mi colección',

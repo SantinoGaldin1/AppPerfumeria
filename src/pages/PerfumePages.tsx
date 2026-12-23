@@ -67,7 +67,7 @@ export function PerfumeDetailPage() {
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
       </header>
-      <PhotoButton itemId={item.id} has={!!item.foto} />
+      <PhotoButton itemId={item.id} photo={item.foto} />
       <dl className="card detail">
         <dt>{t.intensity}</dt>
         <dd>

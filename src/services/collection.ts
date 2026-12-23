@@ -12,7 +12,7 @@ import {
   searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
-import { compressImage, thumbnail } from './image.ts'
+import { thumbnail } from './image.ts'
 import { supabase } from './supabase.ts'
 
 const { errors } = es.perfume
@@ -201,11 +201,11 @@ export async function addToList(
   throw error
 }
 
-export async function savePhoto(itemId: string, file: File) {
-  const image = `data:image/jpeg;base64,${await compressImage(file)}`
+/** photo: la miniatura ya encuadrada, como data URL. */
+export async function savePhoto(itemId: string, photo: string) {
   const { error } = await supabase
     .from('coleccion')
-    .update({ foto: await thumbnail(image) })
+    .update({ foto: photo })
     .eq('id', itemId)
   if (error) throw error
   cache.refresh()

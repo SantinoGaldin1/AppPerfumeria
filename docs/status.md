@@ -17,7 +17,9 @@
   al toque, siluetas de carga y pantallas que se descargan al abrirlas.
 - El archivo principal sigue en ~610 kB (180 kB comprimido): casi todo son librerías.
   Falta decidir si alojar las tipografías en la app (requiere sumar una dependencia).
-- Después: reglas de atomizaciones, filtro por estación, PWA y paso 10.
+- En `dev`: editor de foto (recortar, girar, PNG sin fondo; migración
+  `20261223230000_photo_types.sql`) y PWA. La instalación se prueba recién publicada.
+- Después: reglas de atomizaciones, filtro por estación, paso 10 y APK.
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados

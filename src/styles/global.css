@@ -1494,3 +1494,70 @@ a.card:active,
     animation: none;
   }
 }
+
+/* ---------- Editor de foto ---------- */
+
+.photo-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* El cuadriculado muestra qué parte queda transparente */
+.editor canvas {
+  align-self: center;
+  width: min(100%, 45dvh);
+  aspect-ratio: 1;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  background: repeating-conic-gradient(var(--bg-elevated) 0 25%, var(--bg-primary) 0 50%)
+    0 0 / 2rem 2rem;
+  cursor: grab;
+  touch-action: none; /* el arrastre mueve la foto, no la pantalla */
+}
+
+.sheet.editor {
+  max-height: 95dvh;
+}
+
+.editor label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.editor input[type='range'] {
+  min-height: 44px;
+  accent-color: var(--accent-gold);
+}
+
+.editor .button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* ---------- En la grilla manda la foto ---------- */
+
+.grid .perfume-card {
+  padding: var(--space-2);
+}
+
+.grid .perfume-card .perfume-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.perfume-card__name {
+  font-size: var(--fs-md);
+}
+
+/* Sin foto, el frasco dibujado ocupa el mismo lugar: las tarjetas quedan parejas */
+.grid .perfume-card [data-family] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
