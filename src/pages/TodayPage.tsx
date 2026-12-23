@@ -17,7 +17,7 @@ import {
   skyOf,
   type Occasion,
 } from '../lib/recommendation.ts'
-import { layeringSprays, spraysFor } from '../lib/sprays.ts'
+import { layeringSprays, spraysFor, type Presence } from '../lib/sprays.ts'
 import { listCollection } from '../services/collection.ts'
 import { listUses } from '../services/diary.ts'
 import { getLocation } from '../services/profile.ts'
@@ -49,6 +49,7 @@ export function TodayPage() {
   const state = useLoad(loadToday)
   const [occasion, setOccasion] = useState<Occasion>('diario')
   const [skip, setSkip] = useState(0) // cuántas veces se pidió otra sugerencia
+  const [presence, setPresence] = useState<Presence>('normal')
 
   const now = new Date()
   // Número de día en la hora local: cambia a medianoche
@@ -77,10 +78,11 @@ export function TodayPage() {
   const sprays =
     layering &&
     layeringSprays(
-      layering.base.perfumes.intensidad,
-      layering.top.perfumes.intensidad,
+      layering.base.perfumes,
+      layering.top.perfumes,
       climate,
       occasion,
+      presence,
     )
 
   return (
@@ -153,14 +155,31 @@ export function TodayPage() {
                 </strong>
                 <p>
                   {t.reason(
-                    climate ? t.climate[climate] : t.noClimate,
-                    t.occasionPhrases[occasion],
-                    family ? es.perfume.familyNames[family].toLowerCase() : '',
-                    pick.perfumes.intensidad,
+                    climate ? t.climateWhy[climate] : t.noClimate,
+                    family ? t.familyWhy[family] : '',
+                    t.intensityWhy[pick.perfumes.intensidad],
+                    t.occasionWhy[occasion],
                   )}
                 </p>
-                <p>{t.sprays(spraysFor(pick.perfumes.intensidad, climate, occasion))}</p>
+                <p>
+                  <strong>
+                    {t.sprays(spraysFor(pick.perfumes, climate, occasion, presence))}
+                  </strong>
+                </p>
               </Link>
+              {/* Tocar el elegido de nuevo vuelve a la cantidad normal */}
+              <div className="today__presence" role="group" aria-label={t.presenceLabel}>
+                {(['tranquila', 'presencia'] as const).map((name) => (
+                  <button
+                    type="button"
+                    key={name}
+                    aria-pressed={presence === name}
+                    onClick={() => setPresence(presence === name ? 'normal' : name)}
+                  >
+                    {t.presence[name]}
+                  </button>
+                ))}
+              </div>
               <UseButton perfumeId={pick.perfumes.id} />
               {ranked.length > 1 && (
                 <button
@@ -202,6 +221,9 @@ export function TodayPage() {
               )}
             </>
           )}
+          <Link className="button-secondary" to="/atomizar">
+            {t.where}
+          </Link>
         </>
       )}
     </main>

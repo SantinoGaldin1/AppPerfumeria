@@ -132,7 +132,7 @@ export const es = {
     layering: {
       title: 'Combinación sugerida',
       text: (baseSprays: number, base: string, topSprays: number, top: string) =>
-        `Aplicá ${times(baseSprays)} de ${base} como base y ${times(topSprays)} de ${top} arriba.`,
+        `Primero ${times(baseSprays)} de ${base} en el pecho y la nuca. Esperá un minuto y sumá ${times(topSprays)} de ${top} en el cuello y las muñecas.`,
       shared: 'Comparten:',
     },
     occasionLabel: 'Ocasión',
@@ -160,16 +160,43 @@ export const es = {
       frio: 'Hace frío',
       templado: 'El día está templado',
     },
-    reason: (climate: string, occasion: string, family: string, intensity: string) =>
-      `${climate}: para ${occasion} va bien este perfume${family && ` de familia ${family} y`} de intensidad ${intensity === 'medio' ? 'media' : intensity.replace(/o$/, 'a')}.`,
-    occasionPhrases: {
-      diario: 'todos los días',
-      trabajo: 'el trabajo',
-      salida: 'salir',
-      cita: 'una cita',
-      deporte: 'hacer deporte',
+    // El motivo junta tres cosas: el momento, el perfume y la ocasión elegida
+    reason: (climate: string, family: string, intensity: string, occasion: string) =>
+      `${climate}. ${family} ${intensity} ${occasion}`,
+    climateWhy: {
+      calor: 'Hace calor, así que conviene algo que no sature',
+      frio: 'Hace frío y los aromas proyectan menos: viene bien algo con cuerpo',
+      templado: 'El día está templado y casi todo funciona bien',
     },
-    noClimate: 'Según la hora',
+    noClimate: 'Sin datos del clima, nos guiamos por la hora y la ocasión',
+    familyWhy: {
+      citrica:
+        'Sus notas cítricas dan sensación de limpieza y frescura, aunque se van rápido.',
+      acuatica: 'Sus notas acuáticas se sienten limpias y livianas, sin invadir.',
+      fresca: 'Su perfil fresco es fácil de llevar y no cansa.',
+      floral: 'Sus notas florales aportan un aire elegante y prolijo.',
+      frutal: 'Sus notas frutales lo hacen alegre y cercano.',
+      especiada: 'Las especias le dan carácter y se hacen notar.',
+      amaderada: 'Las maderas le dan una presencia sobria y duradera.',
+      ambar: 'El ámbar lo vuelve cálido, envolvente y de larga duración.',
+      gourmand: 'Sus notas dulces son cálidas y muy recordables.',
+    },
+    intensityWhy: {
+      liviano: 'Es liviano: queda cerca de la piel.',
+      medio: 'Tiene una intensidad media: se nota sin imponerse.',
+      pesado: 'Es intenso: deja rastro y dura muchas horas.',
+    },
+    occasionWhy: {
+      diario: 'Para todos los días es una opción cómoda, que acompaña sin cansarte.',
+      trabajo:
+        'En el trabajo se comparte el aire, por eso buscamos algo prolijo que no moleste.',
+      salida: 'Para salir necesitás que se sienta aunque haya gente y movimiento.',
+      cita: 'En una cita se está cerca: importa más que invite a acercarse que la potencia.',
+      deporte: 'Haciendo deporte el cuerpo proyecta más, así que conviene algo fresco.',
+    },
+    presenceLabel: 'Cuánta presencia querés',
+    presence: { tranquila: 'Actividad tranquila', presencia: 'Quiero presencia' },
+    where: '¿Dónde atomizar el perfume?',
   },
   wishlist: {
     add: 'Agregar a la Wishlist',
@@ -219,6 +246,28 @@ export const es = {
     straighten: 'Enderezar',
     rotate: 'Girar',
     cancel: 'Cancelar',
+  },
+  where: {
+    title: 'Dónde atomizar',
+    hint: 'Girá la silueta con el dedo. Los puntos dorados marcan dónde va.',
+    figure: 'Silueta de una persona con las zonas de aplicación marcadas',
+    front: 'De frente',
+    back: 'De espaldas',
+    zonesTitle: 'Las zonas',
+    zones: [
+      ['Costados del cuello', 'el calor de la piel lo proyecta.'],
+      ['Nuca', 'deja estela cuando pasás o te movés.'],
+      ['Muñecas', 'para sentirlo vos a lo largo del día.'],
+      ['Pecho, sobre la remera', 'la tela lo retiene más que la piel.'],
+      ['Parte superior de los brazos', 'suma presencia al moverte.'],
+    ],
+    tipsTitle: 'Consejos',
+    tips: [
+      'Atomizá a unos 15 cm, con la piel limpia e hidratada.',
+      'No frotes las muñecas: dejalo secar solo.',
+      'En la ropa, probá primero: puede manchar telas claras o delicadas.',
+      'En lugares cerrados, menos es más amable con los demás.',
+    ],
   },
   nav: {
     label: 'Navegación principal',

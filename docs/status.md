@@ -11,7 +11,8 @@
 
 - En `main`: pasos 1 a 9, Wishlist, Diario, catálogo, fotos propias y PWA. Falta que el autor
   confirme que se puede instalar desde la web pública.
-- En `dev`: reglas de atomizaciones.
+- En `dev`: atomizaciones nuevas con botones de presencia, motivo según ocasión y pantalla
+  "Dónde atomizar" con silueta 3D. Falta que el autor lo pruebe en el celular.
 - Después: lo necesario para compartir el link (eliminar cuenta,
   SMTP propio, límites 20 y 3 publicados), paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
