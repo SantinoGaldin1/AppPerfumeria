@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Solo para desarrollo: la app dentro de un iPhone 13 (390 × 844). No entra en el build.
+     Abrir con el servidor de desarrollo en /dev/phone.html -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>FragApp en iPhone 13</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #55505c;
+        font:
+          600 15px system-ui,
+          sans-serif;
+      }
+      .phone {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        border: 12px solid #111;
+        border-radius: 56px;
+        background: #0e0a14;
+        color: #fff;
+        box-shadow: 0 0 0 2px #888;
+      }
+      /* Muesca y barra de gestos: el espacio que el celular no le deja a la app */
+      .status {
+        position: relative;
+        display: flex;
+        flex: none;
+        justify-content: space-between;
+        align-items: center;
+        height: 47px;
+        padding: 0 28px;
+      }
+      .status i {
+        position: absolute;
+        top: 0;
+        left: 114px;
+        width: 162px;
+        height: 32px;
+        border-radius: 0 0 20px 20px;
+        background: #111;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+      }
+      .home {
+        flex: none;
+        height: 34px;
+      }
+      .home::after {
+        content: '';
+        display: block;
+        width: 134px;
+        height: 5px;
+        margin: 21px auto 0;
+        border-radius: 3px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="status"><span>9:41</span><i></i><span>5G ▮</span></div>
+      <iframe src="/" title="FragApp" allow="camera; geolocation"></iframe>
+      <div class="home"></div>
+    </div>
+    <script>
+      // Se achica entero para entrar en el panel; la app sigue midiendo 390 px de ancho
+      const fit = () => {
+        const scale = Math.min(1, (innerHeight - 16) / 868, (innerWidth - 16) / 414)
+        document.querySelector('.phone').style.scale = scale
+      }
+      addEventListener('resize', fit)
+      fit()
+    </script>
+  </body>
+</html>

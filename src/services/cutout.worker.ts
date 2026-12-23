@@ -11,9 +11,13 @@ const MODEL_URL =
 const CACHE = 'fragapp-model' // sw.js no lo borra al actualizar la app
 const FOREGROUND = 1 as BrushMode // "esto es lo que quiero"
 
-export type CutoutRequest = { image: ImageBitmap; points: { x: number; y: number }[] }
+type Points = { x: number; y: number }[]
+// Primero llega la foto (la parte lenta) y después la línea que marca el frasco
+export type CutoutRequest = { image: ImageBitmap } | { points: Points }
 export type CutoutResponse =
-  { mask: Float32Array; width: number; height: number } | { error: string }
+  | { ready: true }
+  | { mask: Float32Array; width: number; height: number }
+  | { error: string }
 
 async function loadModel() {
   const cache = await caches.open(CACHE)
@@ -36,9 +40,13 @@ self.onmessage = async ({ data }: MessageEvent<CutoutRequest>) => {
         model,
       ),
     )
-    const ready = await segmenter
-    ready.setImage(data.image)
-    const mask = ready.segment([
+    const model = await segmenter
+    if ('image' in data) {
+      model.setImage(data.image)
+      self.postMessage({ ready: true } satisfies CutoutResponse)
+      return
+    }
+    const mask = model.segment([
       { brushMode: FOREGROUND, point: data.points, isCompleted: true },
     ])
     const values = mask.getAsFloat32Array().slice()
