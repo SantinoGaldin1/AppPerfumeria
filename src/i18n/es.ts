@@ -24,7 +24,6 @@ export const es = {
     toRegister: '¿No tenés cuenta? Registrate',
     toLogin: 'Ya tengo cuenta',
     toRecover: '¿Olvidaste tu contraseña?',
-    toHome: 'Volver al inicio',
     signOut: 'Cerrar sesión',
     loading: 'Cargando…',
     google: 'Continuar con Google',
@@ -60,7 +59,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas y qué perfume anotaste cada día.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas y qué perfume anotaste cada día. Si los cargás, tu nombre y tu foto de perfil.',
         },
         {
           heading: 'Para qué los usamos',
@@ -216,6 +215,10 @@ export const es = {
     soon: 'Pronto',
   },
   profile: {
+    edit: 'Editar perfil',
+    choosePhoto: 'Elegir foto',
+    removePhoto: 'Quitar foto',
+    name: 'Tu nombre',
     terms: 'Términos y créditos',
     privacy: 'Privacidad',
     account: 'Tu cuenta',
@@ -242,6 +245,15 @@ export const es = {
     yesterday: 'Ayer',
     close: 'Cerrar',
     remove: (name: string) => `Borrar ${name} de este día`,
+    addDay: 'Agregar perfume a este día',
+    nothing: 'No anotaste nada este día.',
+    previous: 'Mes anterior',
+    next: 'Mes siguiente',
+    weekdays: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+    marked: (day: string) => `${day}, con perfumes anotados`,
+    filter: 'Familias',
+    allFamilies: 'Ver todas',
+    noneOfFamily: 'No usaste perfumes de esas familias.',
   },
   photoEditor: {
     title: 'Encuadrá la foto',

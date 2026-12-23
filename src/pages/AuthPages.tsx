@@ -93,7 +93,7 @@ export function ChangePasswordPage() {
         return { error, success: error ? undefined : t.passwordChanged }
       }}
     >
-      <BackLink to="/" label={t.toHome} />
+      <BackLink to="/perfil" />
     </AuthForm>
   )
 }

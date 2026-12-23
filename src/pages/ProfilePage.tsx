@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { DeleteAccount } from '../components/DeleteAccount.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
+import { ProfileEditor } from '../components/ProfileEditor.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
@@ -11,6 +12,7 @@ import { prefersDrawings, setPrefersDrawings } from '../lib/preferences.ts'
 import { signOut } from '../services/auth.ts'
 import { listCollection, listWishlist } from '../services/collection.ts'
 import { listUses } from '../services/diary.ts'
+import { getProfile } from '../services/profile.ts'
 
 const t = es.profile
 
@@ -21,9 +23,12 @@ export function ProfilePage() {
   const wishes = useLoad(listWishlist)?.data
   const uses = useLoad(listUses)?.data
   const [drawings, setDrawings] = useState(prefersDrawings)
+  const profile = useLoad(getProfile)?.data
 
   const email = session?.user.email ?? ''
-  const name = String(session?.user.user_metadata.name ?? email.split('@')[0])
+  const name = String(
+    profile?.nombre ?? session?.user.user_metadata.name ?? email.split('@')[0],
+  )
   const stats = [
     { label: t.perfumes, value: items?.length, to: '/' },
     { label: es.addMenu.wishlist, value: wishes?.length, to: '/wishlist' },
@@ -49,9 +54,16 @@ export function ProfilePage() {
       <h1>{es.nav.profile}</h1>
 
       <header className="profile__header">
-        <span className="profile__avatar" aria-hidden="true">
-          {name.charAt(0).toUpperCase()}
-        </span>
+        <div className="profile__photo">
+          <span className="profile__avatar" aria-hidden="true">
+            {profile?.foto ? (
+              <img src={profile.foto} alt="" />
+            ) : (
+              name.charAt(0).toUpperCase()
+            )}
+          </span>
+          <ProfileEditor name={name} photo={profile?.foto} />
+        </div>
         <h2>{name}</h2>
         <p>{email}</p>
         {favorite && (

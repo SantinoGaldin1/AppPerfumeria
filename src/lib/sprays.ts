@@ -8,41 +8,63 @@ export type Presence = 'tranquila' | 'normal' | 'presencia'
 
 type Perfume = { intensidad: Intensity; familias: Family[]; concentracion: string }
 
-// Cuanto más liviano, más hace falta
-const BY_INTENSITY: Record<Intensity, number> = { liviano: 9, medio: 8, pesado: 7 }
-const BY_OCCASION: Record<Occasion, number> = {
-  diario: 0,
-  trabajo: -2, // lugar cerrado y compartido
-  salida: 2, // afuera y con ruido: tiene que llegar
-  cita: 0, // de cerca no hace falta más
-  deporte: -2, // el calor del cuerpo lo proyecta solo
-}
-const BY_PRESENCE: Record<Presence, number> = { tranquila: -2, normal: 0, presencia: 2 }
+const MIN = 5
+const MAX = 9
+const MAX_NIGHT_OUT = 12 // solo en una salida en la que se pide presencia
+
 // Se evaporan rápido: hace falta un poco más
 const VOLATILE: Family[] = ['citrica', 'acuatica', 'fresca']
+const BY_INTENSITY: Record<Intensity, number> = { liviano: 1, medio: 0, pesado: -0.5 }
+const BY_OCCASION: Record<Occasion, number> = {
+  diario: 0,
+  trabajo: -1, // lugar cerrado y compartido
+  salida: 1, // afuera y con ruido: tiene que llegar
+  cita: 0, // de cerca no hace falta más
+  deporte: -1, // el calor del cuerpo lo proyecta solo
+}
 
+/** La cantidad sin pedir nada especial: deja lugar para subir y para bajar. */
+function usual(perfume: Perfume, climate: Climate | undefined, occasion: Occasion) {
+  let sprays = 7 + BY_INTENSITY[perfume.intensidad] + BY_OCCASION[occasion]
+  if (perfume.familias.some((family) => VOLATILE.includes(family))) sprays += 0.5
+  if (perfume.concentracion === 'Parfum') sprays -= 0.75
+  if (/Toilette|Cologne/.test(perfume.concentracion)) sprays += 0.5
+  // Con frío proyecta menos; con calor, un pesado satura y un liviano se va antes
+  if (climate === 'frio') sprays += 0.5
+  if (climate === 'calor') sprays += perfume.intensidad === 'pesado' ? -1 : 0.5
+  return Math.min(MAX - 1, Math.max(MIN + 1, Math.round(sprays)))
+}
+
+/**
+ * "presencia" recorre parte del camino hasta el máximo y "tranquila" hasta el mínimo.
+ * Cuánto depende del clima y del perfume, y siempre cambia al menos una.
+ */
 export function spraysFor(
   perfume: Perfume,
   climate: Climate | undefined,
   occasion: Occasion,
   presence: Presence = 'normal',
 ): number {
-  let sprays = BY_INTENSITY[perfume.intensidad] + BY_OCCASION[occasion]
-  sprays += BY_PRESENCE[presence]
-  if (perfume.familias.some((family) => VOLATILE.includes(family))) sprays += 1
-  // Más concentrado, menos; más diluido, más
-  if (perfume.concentracion === 'Parfum') sprays -= 2
-  if (/Toilette|Cologne/.test(perfume.concentracion)) sprays += 1
-  // Con frío proyecta menos; con calor, un pesado puede saturar
-  if (climate === 'frio') sprays += 1
-  if (climate === 'calor' && perfume.intensidad === 'pesado') sprays -= 1
-  // Solo una salida en la que se pide presencia puede pasar de 9
-  const max = occasion === 'salida' && presence === 'presencia' ? 12 : 9
-  return Math.min(max, Math.max(5, sprays))
+  const normal = usual(perfume, climate, occasion)
+  if (presence === 'normal') return normal
+
+  if (presence === 'presencia') {
+    const max = occasion === 'salida' ? MAX_NIGHT_OUT : MAX
+    const share =
+      climate === 'frio'
+        ? 0.9
+        : climate === 'calor' && perfume.intensidad === 'pesado'
+          ? 0.4
+          : 0.7
+    return normal + Math.max(1, Math.round((max - normal) * share))
+  }
+
+  const share = climate === 'calor' ? 1 : climate === 'frio' ? 0.5 : 0.7
+  return normal - Math.max(1, Math.round((normal - MIN) * share))
 }
 
 /**
- * Al combinar, el total es el del perfume de base y se reparte dos a uno: la base
+ * Al combinar, el total es el promedio de los dos y se reparte dos a uno: la base
  * manda y el de arriba acompaña.
  */
 export function layeringSprays(

@@ -99,7 +99,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
 - **`perfumes`** (catálogo compartido, crece con lo que cargan los usuarios): `id`, `marca`, `nombre`, `marca_normalizada`, `nombre_normalizado`, `concentracion`, `familias` (lista), `acordes` (lista), `intensidad` (liviano, medio, pesado), `notas` (lista, opcional), `fuente`, `estado`, `creado_por`, `creado_en`, `actualizado_en`. Único por (`marca_normalizada`, `nombre_normalizado`, `concentracion`).
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
-- **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `ciudad`, `latitud`, `longitud`.
+- **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `foto` (miniatura), `ciudad`, `latitud`, `longitud`.
 - **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura WebP o PNG de 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
