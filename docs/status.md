@@ -9,8 +9,7 @@
 
 ## Sigue
 
-- Pasos 4 a 7 en `main`.
-- Paso 8 (recomendación en "Hoy") en `dev`. Falta que el autor lo pruebe.
+- Pasos 4 a 8 en `main`. Falta que el autor pruebe "Hoy" (paso 8).
 - Después, a definir orden: botón "Lo uso" con el Diario, filtro por estación y fotos en
   la colección. Luego, paso 9 (layering).
 
