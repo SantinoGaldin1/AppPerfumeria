@@ -5,16 +5,6 @@ import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { es } from '../i18n/es.ts'
 import { signOut } from '../services/auth.ts'
 
-/** La recomendación diaria llega en el paso 8. */
-export function TodayPage() {
-  return (
-    <main className="screen">
-      <ScreenTitle title={es.nav.today} />
-      <p>{es.comingSoon}</p>
-    </main>
-  )
-}
-
 /** Más adelante: qué perfume se usó cada día. */
 export function DiaryPage() {
   return (

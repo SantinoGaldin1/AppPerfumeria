@@ -112,7 +112,7 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Los datos estimados por la IA se guardan con `fuente = estimado_ia` y `estado = sin_verificar`.
 
 **Recomendación diaria (valores iniciales, ajustables):**
-- Entradas: temperatura, lluvia, momento del día y ocasión (lista cerrada a definir).
+- Entradas: temperatura, lluvia, momento del día y ocasión (diario, trabajo, salida, cita, deporte). Reglas y pruebas en `src/lib/recommendation.ts`.
 - Calor: intensidad liviana, familias cítricas, acuáticas y frescas.
 - Frío: intensidad media o pesada, familias ámbar, amaderadas y gourmand.
 - Noche o cita: subir la intensidad.
@@ -158,7 +158,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 4. Foto → lectura de etiqueta con IA.
 - [x] 5. Búsqueda en la base y confirmación del usuario.
 - [x] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
-- [ ] 7. Clima con Open-Meteo.
+- [x] 7. Clima con Open-Meteo.
 - [ ] 8. Recomendación diaria por reglas.
 - [ ] 9. Layering.
 - [ ] 10. Pulido, README con capturas y demo en video corto.

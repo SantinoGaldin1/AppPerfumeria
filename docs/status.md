@@ -9,13 +9,10 @@
 
 ## Sigue
 
-- Pasos 4 y 5 en `main`. Paso 6 ("Buscar con IA") en `dev`, probado por el autor.
-- Paso 7 (clima): código en `dev` (ciudad en Perfil, temperatura junto a los títulos).
-  Falta que el autor lo pruebe.
-- Filtros por familia hechos. Con el paso 8, evaluar sumar un filtro por estación
-  calculado con las reglas de recomendación.
-- En Supabase → Authentication → URL Configuration, autorizar las direcciones de
-  localhost, la de la red local y la pública.
+- Pasos 4 a 7 en `main`.
+- Paso 8 (recomendación en "Hoy") en `dev`. Falta que el autor lo pruebe.
+- Después, a definir orden: botón "Lo uso" con el Diario, filtro por estación y fotos en
+  la colección. Luego, paso 9 (layering).
 
 ## Pendientes anotados
 
