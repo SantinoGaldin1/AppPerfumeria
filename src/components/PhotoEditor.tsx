@@ -1,7 +1,8 @@
-import { RotateCw } from 'lucide-react'
+import { RotateCw, Scissors, Undo2 } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { es } from '../i18n/es.ts'
-import { resizeCrop, type Corner, type Crop } from '../lib/image.ts'
+import { resizeCrop, toImagePoint, type Corner, type Crop } from '../lib/image.ts'
+import { CENTER_LINE, removeBackground } from '../services/cutout.ts'
 import { thumbnail } from '../services/image.ts'
 
 const t = es.photoEditor
@@ -22,13 +23,15 @@ type Props = {
   source: Blob
   onSave: (photo: string) => Promise<void>
   onClose: () => void
+  /** Ofrecer "Quitar fondo" (para frascos, no para la foto de perfil) */
+  cutout?: boolean
 }
 
 /**
  * Encuadrar la foto: mover, acercar, enderezar, girar y recortar con un marco. Se guarda
  * lo que queda dentro del marco. Lo vacío es transparente (respeta los PNG sin fondo).
  */
-export function PhotoEditor({ source, onSave, onClose }: Props) {
+export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   // Qué se está arrastrando: una esquina del marco o la imagen
@@ -38,6 +41,11 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
   const [view, setView] = useState(START)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // La foto antes de quitarle el fondo, para poder volver
+  const [original, setOriginal] = useState<ImageBitmap>()
+  const [removing, setRemoving] = useState(false)
+  // Esperando que se toque el frasco, cuando el recorte automático salió mal
+  const [picking, setPicking] = useState(false)
   const { turns, angle, zoom, offset, crop } = view
 
   useEffect(() => {
@@ -72,7 +80,44 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
     )
   }
 
+  async function remove(from: ImageBitmap, points: { x: number; y: number }[]) {
+    setRemoving(true)
+    setError('')
+    try {
+      const result = await removeBackground(from, points)
+      setOriginal(from)
+      setImage(result)
+      setView(START)
+    } catch (cause) {
+      console.error(cause)
+      setError(t.cutoutError)
+    } finally {
+      setRemoving(false)
+    }
+  }
+
+  function restore() {
+    setImage(original)
+    setOriginal(undefined)
+    setView(START)
+  }
+
   function start(event: PointerEvent<HTMLDivElement>) {
+    if (removing) return
+    if (picking && image) {
+      const box = event.currentTarget.getBoundingClientRect()
+      const ratio = SIDE / box.width
+      const point = toImagePoint(
+        (event.clientX - box.left) * ratio,
+        (event.clientY - box.top) * ratio,
+        SIDE,
+        image.width,
+        image.height,
+      )
+      setPicking(false)
+      void remove(image, [point])
+      return
+    }
     const corner = (event.target as HTMLElement).dataset.corner as Corner | undefined
     // Dos toques seguidos en la foto: volver al encuadre inicial
     if (!corner && event.timeStamp - lastTap.current < DOUBLE_TAP) {
@@ -167,7 +212,34 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
             ))}
           </div>
         </div>
-        <p>{t.hint}</p>
+        <p role="status">{removing ? t.removing : picking ? t.pickHint : t.hint}</p>
+        {cutout && !original && (
+          <button
+            className="button-secondary"
+            type="button"
+            disabled={!image || removing || picking}
+            onClick={() => image && remove(image, CENTER_LINE)}
+          >
+            <Scissors aria-hidden="true" /> {t.cutout}
+          </button>
+        )}
+        {original && (
+          <>
+            <button
+              className="button-secondary"
+              type="button"
+              onClick={() => {
+                restore()
+                setPicking(true)
+              }}
+            >
+              <Scissors aria-hidden="true" /> {t.retryCutout}
+            </button>
+            <button className="button-secondary" type="button" onClick={restore}>
+              <Undo2 aria-hidden="true" /> {t.restore}
+            </button>
+          </>
+        )}
         <label>
           {t.zoom}
           <input
@@ -208,7 +280,7 @@ export function PhotoEditor({ source, onSave, onClose }: Props) {
           <button
             className="button-primary"
             type="button"
-            disabled={!image || busy}
+            disabled={!image || busy || removing || picking}
             onClick={save}
           >
             {busy ? es.auth.loading : es.perfume.save}

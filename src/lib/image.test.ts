@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
+  alphaBounds,
   centerCrop,
   cropBox,
   degreesToUpright,
   fitSize,
   isTooDark,
   resizeCrop,
+  toImagePoint,
 } from './image.ts'
 
 describe('fitSize', () => {
@@ -96,5 +98,25 @@ describe('isTooDark', () => {
   it('avisa solo con poca luz', () => {
     expect(isTooDark([10, 10, 10, 255, 20, 20, 20, 255])).toBe(true)
     expect(isTooDark([200, 200, 200, 255])).toBe(false)
+  })
+})
+
+describe('alphaBounds', () => {
+  it('encierra los píxeles visibles', () => {
+    const pixels = new Uint8Array(4 * 4 * 4)
+    pixels[(1 * 4 + 2) * 4 + 3] = 255
+    pixels[(3 * 4 + 1) * 4 + 3] = 255
+    expect(alphaBounds(pixels, 4, 4)).toEqual({ x: 1, y: 1, width: 2, height: 3 })
+  })
+
+  it('devuelve null si todo es transparente', () => {
+    expect(alphaBounds(new Uint8Array(16), 2, 2)).toBeNull()
+  })
+})
+
+describe('toImagePoint', () => {
+  it('descuenta las franjas vacías de una foto vertical', () => {
+    expect(toImagePoint(320, 160, 640, 300, 600)).toEqual({ x: 0.5, y: 0.25 })
+    expect(toImagePoint(0, 700, 640, 300, 600)).toEqual({ x: 0, y: 1 })
   })
 })

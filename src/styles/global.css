@@ -1434,6 +1434,8 @@ button.perfume-card {
   height: var(--photo-thumb);
   border-radius: var(--radius-md);
   object-fit: contain;
+  /* Fondo de estudio: se ve detrás de las fotos sin fondo */
+  background: radial-gradient(circle at 50% 35%, var(--bg-elevated), var(--bg-primary));
 }
 
 .detail__header .perfume-photo {
