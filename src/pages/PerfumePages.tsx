@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
+import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
@@ -56,6 +57,7 @@ export function PerfumeDetailPage() {
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
       </header>
+      <UseButton perfumeId={perfume.id} />
       <dl className="card detail">
         <dt>{t.intensity}</dt>
         <dd>

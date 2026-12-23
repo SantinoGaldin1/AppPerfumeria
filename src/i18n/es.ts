@@ -57,7 +57,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, y tus notas.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas y qué perfume anotaste cada día.',
         },
         {
           heading: 'Para qué los usamos',
@@ -184,6 +184,16 @@ export const es = {
   },
   profile: {
     terms: 'Términos y créditos',
+  },
+  diary: {
+    use: 'Lo uso hoy',
+    used: 'Anotado para hoy ✓',
+    top: 'Los que más usás',
+    times: (count: number) => (count === 1 ? '1 vez' : `${count} veces`),
+    history: 'Historial',
+    empty: 'Todavía no anotaste nada. Tocá "Lo uso hoy" en la recomendación.',
+    goToday: 'Ver la recomendación',
+    remove: (name: string) => `Borrar ${name} de este día`,
   },
   nav: {
     label: 'Navegación principal',

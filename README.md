@@ -20,6 +20,7 @@ FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un cr
 4. Si no está, **Buscar con IA** propone hasta 3 candidatos, o lo cargás a mano.
 5. Cada día la app cruza clima, momento del día y ocasión, y te **recomienda cuál usar**.
 6. Sugiere **combinar dos perfumes** y guarda en tu **Wishlist** los que querés comprar.
+7. Con "Lo uso hoy" queda en tu **Diario**, y la app evita repetirte el mismo.
 
 La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
 no gasta cuota.

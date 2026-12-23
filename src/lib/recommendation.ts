@@ -48,7 +48,12 @@ export function climateOf(temperature?: number): Climate | undefined {
   return temperature <= COLD ? 'frio' : 'templado'
 }
 
-type Perfume = { familias: Family[]; intensidad: Intensity }
+type Perfume = {
+  familias: Family[]
+  intensidad: Intensity
+  /** Se usó hace poco (ver el Diario): conviene variar */
+  recentlyUsed?: boolean
+}
 
 function score(perfume: Perfume, context: Context): number {
   const climate = climateOf(context.temperature)
@@ -66,6 +71,7 @@ function score(perfume: Perfume, context: Context): number {
   if (climate === 'frio' && has(WARM)) points += 2
   if (context.rain && has(['amaderada', 'especiada'])) points += 1
   if (has(occasion.families)) points += 1
+  if (perfume.recentlyUsed) points -= 2
   return points
 }
 
