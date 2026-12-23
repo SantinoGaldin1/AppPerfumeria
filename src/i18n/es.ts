@@ -236,7 +236,7 @@ export const es = {
     times: (count: number) => (count === 1 ? '1 vez' : `${count} veces`),
     history: 'Historial',
     add: 'Anotar lo que uso hoy',
-    pick: '¿Cuál te pusiste hoy?',
+    pick: '¿Cuál te pusiste?',
     empty: 'Acá queda qué perfume usaste cada día, para ver cuáles usás más.',
     how: 'Anotalo con el botón de arriba, o con "Lo uso hoy" en la recomendación de Hoy y en el detalle de cada perfume.',
     noPerfumes: 'Primero agregá perfumes a tu colección.',
@@ -324,6 +324,19 @@ export const es = {
     placeholder: 'Ej: le beau paradise',
     ai: 'No está: buscar con IA',
     searching: 'Buscando…',
+  },
+  camera: {
+    title: 'Sacar foto del perfume',
+    tips: [
+      'Fondo liso y de un solo color',
+      'Luz de frente, sin flash',
+      'Frasco parado, llenando la silueta',
+    ],
+    dark: 'Poca luz: acercate a una ventana o prendé una lámpara.',
+    shoot: 'Capturar',
+    phone: 'Usar la cámara del celu',
+    failed: 'No se pudo abrir la cámara. Revisá el permiso o usá la del celu.',
+    close: 'Cerrar',
   },
   photo: {
     hint: 'Sacá una foto del frasco, con la etiqueta a la vista',

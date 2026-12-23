@@ -1,6 +1,7 @@
 import type { ChangeEvent } from 'react'
 import { es } from '../i18n/es.ts'
 import { BottleIllustration } from './BottleIllustration.tsx'
+import { CameraButton } from './CameraButton.tsx'
 
 const t = es.photo
 
@@ -20,16 +21,9 @@ export function PhotoPicker({ onPick }: { onPick: (file: File) => void }) {
         <BottleIllustration />
         <span className="scanner__line" />
       </div>
-      {/* capture abre la cámara directo en el celular */}
-      <label className="button-primary photo__button">
+      <CameraButton className="button-primary" onPhoto={onPick}>
         {t.take}
-        <input
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={handleChange}
-        />
-      </label>
+      </CameraButton>
       <label className="button-secondary photo__button">
         {t.gallery}
         <input type="file" accept="image/*" onChange={handleChange} />

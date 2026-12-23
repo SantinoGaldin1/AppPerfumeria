@@ -6,7 +6,7 @@ import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
-import { FAMILIES, normalize, type Family } from '../lib/perfume.ts'
+import { FAMILIES, matchesSearch, type Family } from '../lib/perfume.ts'
 import { listCollection } from '../services/collection.ts'
 
 const t = es.collection
@@ -25,8 +25,7 @@ export function CollectionPage() {
   )
   const visible = items?.filter(
     ({ perfumes }) =>
-      (!family || perfumes.familias.includes(family)) &&
-      normalize(`${perfumes.marca} ${perfumes.nombre}`).includes(normalize(query)),
+      (!family || perfumes.familias.includes(family)) && matchesSearch(perfumes, query),
   )
 
   return (

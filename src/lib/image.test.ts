@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { cropBox, degreesToUpright, fitSize, resizeCrop } from './image.ts'
+import {
+  centerCrop,
+  cropBox,
+  degreesToUpright,
+  fitSize,
+  isTooDark,
+  resizeCrop,
+} from './image.ts'
 
 describe('fitSize', () => {
   it('reduce manteniendo la proporción, vertical u horizontal', () => {
@@ -65,5 +72,29 @@ describe('resizeCrop', () => {
       width: 30,
       height: 30,
     })
+  })
+})
+
+describe('centerCrop', () => {
+  it('recorta los costados de una foto ancha y arriba y abajo de una angosta', () => {
+    expect(centerCrop(1920, 1080, 3 / 4)).toEqual({
+      x: 555,
+      y: 0,
+      width: 810,
+      height: 1080,
+    })
+    expect(centerCrop(900, 1600, 3 / 4)).toEqual({
+      x: 0,
+      y: 200,
+      width: 900,
+      height: 1200,
+    })
+  })
+})
+
+describe('isTooDark', () => {
+  it('avisa solo con poca luz', () => {
+    expect(isTooDark([10, 10, 10, 255, 20, 20, 20, 255])).toBe(true)
+    expect(isTooDark([200, 200, 200, 255])).toBe(false)
   })
 })
