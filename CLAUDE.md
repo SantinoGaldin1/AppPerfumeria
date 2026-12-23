@@ -157,7 +157,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 3. Carga manual de perfumes a la colección.
 - [x] 4. Foto → lectura de etiqueta con IA.
 - [x] 5. Búsqueda en la base y confirmación del usuario.
-- [ ] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
+- [x] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [ ] 7. Clima con Open-Meteo.
 - [ ] 8. Recomendación diaria por reglas.
 - [ ] 9. Layering.
