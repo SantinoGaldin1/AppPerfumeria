@@ -1,56 +1,97 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode, type TouchEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router'
+import { swipeIndex } from '../lib/swipe.ts'
 
 export type Screen = { path: string; element: ReactNode }
 
+// Lo que ya se usa arrastrando el dedo no debe cambiar de pantalla
+const OWN_GESTURE = 'input, textarea, .filters, .carousel'
+const SLIDE = 'transform 180ms ease-out'
+
+type Drag = { x: number; y: number; time: number; dx: number; horizontal?: boolean }
+
 /**
- * Las pantallas principales, todas cargadas una al lado de la otra. El deslizamiento
- * es el del navegador (scroll-snap): sigue al dedo y se ve la siguiente ya armada.
+ * Las pantallas principales, todas cargadas una al lado de la otra. Al arrastrar
+ * se ve la siguiente ya armada; al tocar la barra se cambia sin animación.
  */
 export function Pager({ screens }: { screens: Screen[] }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const pager = useRef<HTMLDivElement>(null)
-  const timer = useRef<number>(undefined)
-  const mounted = useRef(false)
+  const track = useRef<HTMLDivElement>(null)
+  const drag = useRef<Drag>(undefined)
+  const swiped = useRef(false)
   const index = screens.findIndex((screen) => screen.path === pathname)
 
-  // Al tocar la barra (o al entrar) se va a la pantalla de esa dirección
-  useLayoutEffect(() => {
-    const element = pager.current!
-    const left = index * element.clientWidth
-    if (Math.abs(element.scrollLeft - left) > 2) {
-      element.scrollTo({ left, behavior: mounted.current ? 'smooth' : 'instant' })
-    }
-    mounted.current = true
+  const show = (position: number, offset = 0) => {
+    track.current!.style.transform = `translateX(calc(${-position * 100}% + ${offset}px))`
+  }
 
-    const realign = () => element.scrollTo({ left: index * element.clientWidth })
-    window.addEventListener('resize', realign)
-    return () => window.removeEventListener('resize', realign)
+  useLayoutEffect(() => {
+    // Solo se anima si se llegó deslizando: desde la barra es un salto directo
+    if (!swiped.current) track.current!.style.transition = 'none'
+    swiped.current = false
+    show(index)
   }, [index])
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  function start({ touches, target }: TouchEvent) {
+    const ignore = touches.length > 1 || (target as Element).closest(OWN_GESTURE)
+    drag.current = ignore
+      ? undefined
+      : { x: touches[0].clientX, y: touches[0].clientY, time: Date.now(), dx: 0 }
+  }
 
-  // Cuando el deslizamiento se acomoda en una pantalla, se actualiza la dirección
-  function handleScroll() {
-    clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => {
-      const element = pager.current!
-      const position = element.scrollLeft / element.clientWidth
-      const settled = Math.round(position)
-      if (Math.abs(position - settled) > 0.01 || settled === index) return
-      void navigate(screens[settled].path, { replace: true })
-    }, 80)
+  function move({ touches }: TouchEvent) {
+    const current = drag.current
+    if (!current) return
+    const dx = touches[0].clientX - current.x
+    const dy = touches[0].clientY - current.y
+    // El primer movimiento claro decide: deslizar de costado o hacer scroll
+    if (current.horizontal === undefined) {
+      if (Math.hypot(dx, dy) < 10) return
+      current.horizontal = Math.abs(dx) > Math.abs(dy) * 1.5
+    }
+    if (!current.horizontal) return
+    current.dx = dx
+    // En la primera y la última ofrece resistencia: no hay nada más de ese lado
+    const edge = dx > 0 ? index === 0 : index === screens.length - 1
+    track.current!.style.transition = 'none'
+    show(index, edge ? dx / 4 : dx)
+  }
+
+  function end() {
+    const current = drag.current
+    drag.current = undefined
+    if (!current?.dx) return
+    const next = swipeIndex(
+      index,
+      current.dx,
+      Date.now() - current.time,
+      track.current!.clientWidth,
+      screens.length,
+    )
+    track.current!.style.transition = SLIDE
+    show(next)
+    if (next === index) return
+    swiped.current = true
+    void navigate(screens[next].path, { replace: true })
   }
 
   return (
-    <div className="pager" ref={pager} onScroll={handleScroll}>
-      {screens.map((screen, position) => (
-        // inert: lo que no se ve no recibe foco ni lo leen los lectores de pantalla
-        <div className="pager__screen" key={screen.path} inert={position !== index}>
-          {screen.element}
-        </div>
-      ))}
+    <div
+      className="pager"
+      onTouchStart={start}
+      onTouchMove={move}
+      onTouchEnd={end}
+      onTouchCancel={end}
+    >
+      <div className="pager__track" ref={track}>
+        {screens.map((screen, position) => (
+          // inert: lo que no se ve no recibe foco ni lo leen los lectores de pantalla
+          <div className="pager__screen" key={screen.path} inert={position !== index}>
+            {screen.element}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

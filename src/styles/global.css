@@ -258,7 +258,7 @@ button:disabled {
   flex-direction: column;
   gap: var(--space-3);
   /* Espacio para que la barra no tape el final */
-  padding-bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--nav-height) + var(--space-5) + env(safe-area-inset-bottom));
 }
 
 .screen h1,
@@ -291,8 +291,6 @@ a.button-primary {
   /* Deja libre la barra de gestos */
   padding-bottom: env(safe-area-inset-bottom);
   transform: translateX(-50%);
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-card);
 }
 
 .bottom-nav a {
@@ -1027,23 +1025,23 @@ textarea {
 }
 
 .pager {
-  display: flex;
   height: 100dvh;
-  overflow: auto hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  overflow: clip;
 }
 
-/* Cada pantalla tiene su propio scroll vertical y frena de a una */
+.pager__track {
+  display: flex;
+  height: 100%;
+}
+
+/* Cada pantalla tiene su propio scroll vertical. pan-y: el gesto de costado es nuestro */
 .pager__screen {
   flex: 0 0 100%;
   overflow: hidden auto;
   overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
   padding: var(--space-3);
   padding-top: calc(var(--space-3) + env(safe-area-inset-top));
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 /* Deslizar los filtros hasta el final no debe cambiar de pantalla */
@@ -1055,7 +1053,11 @@ textarea {
 
 .add-menu {
   position: relative;
+  align-self: start;
   justify-self: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  margin-top: calc(var(--icon-button) / -2);
 }
 
 .add-menu button {
@@ -1125,16 +1127,16 @@ textarea {
 }
 
 .add-menu--open .add-menu__item:nth-of-type(2) {
-  transform: translate(calc(-50% - 5.5rem), -5.25rem);
+  transform: translate(calc(-50% - 5.5rem), -3.25rem);
 }
 
 .add-menu--open .add-menu__item:nth-of-type(3) {
-  transform: translate(-50%, -8.5rem);
+  transform: translate(-50%, -6.5rem);
   transition-delay: 20ms;
 }
 
 .add-menu--open .add-menu__item:nth-of-type(4) {
-  transform: translate(calc(-50% + 5.5rem), -5.25rem);
+  transform: translate(calc(-50% + 5.5rem), -3.25rem);
   transition-delay: 40ms;
 }
 
@@ -1160,4 +1162,42 @@ textarea {
   .add-menu__toggle svg {
     transition: none;
   }
+}
+
+/* ---------- Silueta de la barra alrededor del "+" ---------- */
+
+.bottom-nav {
+  /* Radio del hueco: medio botón más un poco de aire */
+  --notch: calc(var(--icon-button) / 2 + var(--space-2));
+
+  isolation: isolate;
+}
+
+/* Fondo y línea superior, con un semicírculo recortado en el medio */
+.bottom-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  mask: radial-gradient(
+    circle at 50% 0,
+    transparent var(--notch),
+    black calc(var(--notch) + 0.5px)
+  );
+}
+
+/* La línea sigue el contorno del hueco */
+.bottom-nav::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--notch));
+  z-index: -1;
+  width: calc(var(--notch) * 2);
+  height: var(--notch);
+  border: 1px solid var(--border-soft);
+  border-top: 0;
+  border-radius: 0 0 var(--notch) var(--notch);
 }
