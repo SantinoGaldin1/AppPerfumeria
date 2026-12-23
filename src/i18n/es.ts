@@ -93,6 +93,10 @@ export const es = {
           body: 'FragApp es gratuita y está en desarrollo: puede cambiar, fallar, perder datos o dejar de estar disponible sin aviso.',
         },
         {
+          heading: 'Datos de perfumes',
+          body: 'Parte del catálogo viene de Scento Perfume Database (https://www.scento.com/perfume-database), con licencia CC BY 4.0, traducida y adaptada. Familias, acordes e intensidad son orientativos y pueden tener errores.',
+        },
+        {
           heading: 'Tu cuenta',
           body: 'Sos responsable de cuidar tu contraseña y de lo que se haga con tu cuenta.',
         },
@@ -200,6 +204,7 @@ export const es = {
     label: 'Buscar por nombre',
     placeholder: 'Ej: le beau paradise',
     ai: 'No está: buscar con IA',
+    attribution: 'Catálogo: en parte de Scento (CC BY 4.0)',
     searching: 'Buscando…',
   },
   photo: {

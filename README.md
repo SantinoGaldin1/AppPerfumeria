@@ -27,6 +27,12 @@ no gasta cuota.
 > Hoy funcionan la cuenta y la carga manual de perfumes. El resto está
 > en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
+## Datos
+
+El catálogo inicial usa en parte la [Scento Perfume Database](https://www.scento.com/perfume-database),
+con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), traducida y adaptada.
+El resto de los perfumes se cargó a mano y crece con lo que suman los usuarios.
+
 ## Así se va a ver
 
 | Colección | ¿Es este tu perfume? | Hoy | Agregar |

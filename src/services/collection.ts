@@ -73,7 +73,7 @@ export async function searchCatalog(query: string): Promise<CatalogPerfume[]> {
       `marca_normalizada.ilike.%${word}%,nombre_normalizado.ilike.%${word}%`,
     )
   }
-  const { data, error } = await request.limit(8)
+  const { data, error } = await request.order('nombre_normalizado').limit(8)
   if (error) throw error
   return z.array(itemSchema.shape.perfumes).parse(data)
 }
