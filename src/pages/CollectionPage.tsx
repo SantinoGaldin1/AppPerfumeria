@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
+import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { normalize } from '../lib/perfume.ts'
@@ -21,7 +22,7 @@ export function CollectionPage() {
 
   return (
     <main className="screen">
-      <h1>{t.title}</h1>
+      <ScreenTitle title={t.title} />
       {!state && <p role="status">{es.auth.loading}</p>}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 

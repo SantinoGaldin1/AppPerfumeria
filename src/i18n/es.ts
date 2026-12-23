@@ -72,6 +72,10 @@ export const es = {
           body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales.',
         },
         {
+          heading: 'Tu ubicación',
+          body: 'Si cargás tu ciudad, la guardamos en tu perfil y enviamos sus coordenadas a Open-Meteo para consultar el clima. No usamos el GPS de tu dispositivo.',
+        },
+        {
           heading: 'Tu sesión',
           body: 'Se guarda en tu navegador para que no tengas que entrar cada vez. Se borra al cerrar sesión.',
         },
@@ -102,6 +106,17 @@ export const es = {
         },
       ],
     },
+  },
+  weather: {
+    title: 'Tu ubicación',
+    none: 'Todavía no cargaste tu ciudad.',
+    search: 'Buscá tu ciudad',
+    searchButton: 'Buscar',
+    noResults: 'No encontramos esa ciudad. Probá con otro nombre.',
+    error: 'No pudimos conectarnos. Probá de nuevo.',
+    attribution: 'Datos del clima: Open-Meteo.com',
+    addLocation: 'Cargá tu ubicación para ver el clima',
+    label: (degrees: number, city: string) => `${degrees} grados en ${city}`,
   },
   nav: {
     label: 'Navegación principal',

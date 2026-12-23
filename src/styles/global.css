@@ -881,3 +881,65 @@ textarea {
   max-width: 100%;
   resize: vertical;
 }
+
+/* ---------- Tarjetas de la colección ---------- */
+
+/* La intensidad siempre abajo, aunque un nombre ocupe dos líneas */
+.perfume-card .intensity {
+  margin-top: auto;
+}
+
+/* ---------- Título y clima ---------- */
+
+/* Mismo margen a los dos lados: el título queda centrado aunque esté el círculo */
+.screen-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 3.25rem;
+}
+
+.screen-title h1 {
+  font-size: min(var(--fs-xl), 6vw);
+}
+
+.weather {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--accent-gold-light);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+/* ---------- Ubicación ---------- */
+
+.location,
+.location form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.location__option {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.location small a {
+  color: var(--text-secondary);
+}

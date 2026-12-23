@@ -9,10 +9,13 @@
 
 ## Sigue
 
-- Pasos 4 y 5 hechos (en `main`).
-- Paso 6 ("Buscar con IA"): código en `dev`. Falta aplicar la migración `ai_search`,
-  publicar `read-label` y probar con frascos reales.
-- Después: paso 7, clima con Open-Meteo.
+- Pasos 4 y 5 en `main`. Paso 6 ("Buscar con IA") en `dev`, probado por el autor.
+- Paso 7 (clima): código en `dev` (ciudad en Perfil, temperatura junto a los títulos).
+  Falta que el autor lo pruebe.
+- A decidir: filtros de la colección por familia (datos ya guardados) o por estación
+  (habría que definir reglas).
+- En Supabase → Authentication → URL Configuration, autorizar las direcciones de
+  localhost, la de la red local y la pública.
 
 ## Pendientes anotados
 
