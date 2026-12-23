@@ -8,11 +8,9 @@ import {
   RegisterPage,
 } from './pages/AuthPages.tsx'
 import { LegalPage } from './pages/LegalPage.tsx'
-import { CollectionPage } from './pages/CollectionPage.tsx'
 import { AddPerfumePage } from './pages/AddPerfumePage.tsx'
 import { EditPerfumePage, PerfumeDetailPage } from './pages/PerfumePages.tsx'
-import { ProfilePage, DiaryPage, WishlistPage } from './pages/SimplePages.tsx'
-import { TodayPage } from './pages/TodayPage.tsx'
+import { WishlistPage } from './pages/SimplePages.tsx'
 
 /** Componente raíz: la tabla de rutas de la app. */
 function App() {
@@ -31,14 +29,15 @@ function App() {
         {/* Protegidas */}
         <Route element={<SessionRoute requireSession />}>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<CollectionPage />} />
+            {/* Las cuatro principales las dibuja AppLayout para poder deslizarlas */}
+            <Route path="/" element={null} />
             <Route path="/agregar" element={<AddPerfumePage />} />
             <Route path="/perfume/:id" element={<PerfumeDetailPage />} />
             <Route path="/perfume/:id/editar" element={<EditPerfumePage />} />
-            <Route path="/hoy" element={<TodayPage />} />
-            <Route path="/diario" element={<DiaryPage />} />
+            <Route path="/hoy" element={null} />
+            <Route path="/diario" element={null} />
             <Route path="/wishlist" element={<WishlistPage />} />
-            <Route path="/perfil" element={<ProfilePage />} />
+            <Route path="/perfil" element={null} />
           </Route>
           <Route path="/cambiar-clave" element={<ChangePasswordPage />} />
         </Route>

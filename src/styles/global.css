@@ -1021,35 +1021,34 @@ textarea {
 
 /* ---------- Deslizar entre pantallas ---------- */
 
-/* clip: la pantalla puede irse de costado sin generar scroll horizontal */
-.swipe {
-  overflow-x: clip;
+/* El margen lo pone cada pantalla, así al deslizar ocupan todo el ancho */
+#root:has(.pager) {
+  padding: 0;
 }
 
-/* pan-y: el navegador maneja el scroll vertical; el gesto de costado es nuestro */
-.swipe__screen {
-  min-height: 100dvh;
-  touch-action: pan-y pinch-zoom;
+.pager {
+  display: flex;
+  height: 100dvh;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
-.swipe__screen--right {
-  animation: enter-right 220ms ease-out;
+/* Cada pantalla tiene su propio scroll vertical y frena de a una */
+.pager__screen {
+  flex: 0 0 100%;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  padding: var(--space-3);
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
-.swipe__screen--left {
-  animation: enter-left 220ms ease-out;
-}
-
-@keyframes enter-right {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes enter-left {
-  from {
-    transform: translateX(-100%);
-  }
+/* Deslizar los filtros hasta el final no debe cambiar de pantalla */
+.filters {
+  overscroll-behavior-x: contain;
 }
 
 /* ---------- Botón "+" en abanico ---------- */
@@ -1080,7 +1079,7 @@ textarea {
 
 /* El "+" gira hasta quedar como una "×" */
 .add-menu__toggle svg {
-  transition: transform 200ms;
+  transition: transform 120ms;
 }
 
 .add-menu--open .add-menu__toggle svg {
@@ -1104,9 +1103,9 @@ textarea {
   visibility: hidden;
   transform: translate(-50%, 0) scale(0.4);
   transition:
-    transform 220ms ease-out,
-    opacity 180ms,
-    visibility 220ms;
+    transform 130ms ease-out,
+    opacity 100ms,
+    visibility 130ms;
 }
 
 .add-menu__item span {
@@ -1126,17 +1125,17 @@ textarea {
 }
 
 .add-menu--open .add-menu__item:nth-of-type(2) {
-  transform: translate(calc(-50% - 5.5rem), -4rem);
+  transform: translate(calc(-50% - 5.5rem), -5.25rem);
 }
 
 .add-menu--open .add-menu__item:nth-of-type(3) {
-  transform: translate(-50%, -7rem);
-  transition-delay: 40ms;
+  transform: translate(-50%, -8.5rem);
+  transition-delay: 20ms;
 }
 
 .add-menu--open .add-menu__item:nth-of-type(4) {
-  transform: translate(calc(-50% + 5.5rem), -4rem);
-  transition-delay: 80ms;
+  transform: translate(calc(-50% + 5.5rem), -5.25rem);
+  transition-delay: 40ms;
 }
 
 .add-menu--open .add-menu__item:disabled {
@@ -1157,10 +1156,6 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swipe__screen {
-    animation: none;
-  }
-
   .add-menu__item,
   .add-menu__toggle svg {
     transition: none;

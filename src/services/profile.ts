@@ -1,5 +1,6 @@
 // Ubicación del usuario, guardada en su perfil. RLS: cada uno ve y edita solo el suyo.
 import { z } from 'zod'
+import { cache } from '../lib/cache.ts'
 import { supabase } from './supabase.ts'
 import type { City } from './weather/index.ts'
 
@@ -29,4 +30,5 @@ export async function saveLocation(city: City) {
     .update({ ciudad: city.name, latitud: city.latitude, longitud: city.longitude })
     .eq('id', data.session!.user.id)
   if (error) throw error
+  cache.refresh() // Colección y Hoy ya están abiertas: que tomen la ciudad nueva
 }
