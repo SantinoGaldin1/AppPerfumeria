@@ -32,3 +32,28 @@ export async function saveLocation(city: City) {
   if (error) throw error
   cache.refresh() // Colección y Hoy ya están abiertas: que tomen la ciudad nueva
 }
+
+const profileSchema = z.object({
+  nombre: z.string().nullable(),
+  foto: z.string().nullable(),
+})
+
+/** Nombre y foto elegidos por el usuario. */
+export async function getProfile() {
+  const { data, error } = await supabase
+    .from('perfiles')
+    .select('nombre, foto')
+    .maybeSingle()
+  if (error) throw error
+  return profileSchema.parse(data ?? { nombre: null, foto: null })
+}
+
+export async function saveProfile(changes: { nombre?: string; foto?: string | null }) {
+  const { data } = await supabase.auth.getSession()
+  const { error } = await supabase
+    .from('perfiles')
+    .update(changes)
+    .eq('id', data.session!.user.id)
+  if (error) throw error
+  cache.refresh()
+}

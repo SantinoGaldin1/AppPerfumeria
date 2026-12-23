@@ -1,0 +1,124 @@
+import { ChevronRight, FileText, KeyRound, LogOut, Shield } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { DeleteAccount } from '../components/DeleteAccount.tsx'
+import { LocationForm } from '../components/LocationForm.tsx'
+import { ProfileEditor } from '../components/ProfileEditor.tsx'
+import { useLoad } from '../components/useLoad.ts'
+import { useSession } from '../components/useSession.ts'
+import { es } from '../i18n/es.ts'
+import { cache } from '../lib/cache.ts'
+import { prefersDrawings, setPrefersDrawings } from '../lib/preferences.ts'
+import { signOut } from '../services/auth.ts'
+import { listCollection, listWishlist } from '../services/collection.ts'
+import { listUses } from '../services/diary.ts'
+import { getProfile } from '../services/profile.ts'
+
+const t = es.profile
+
+/** Cuenta del usuario: resumen, ciudad, cómo se ve la colección y opciones. */
+export function ProfilePage() {
+  const session = useSession()
+  const items = useLoad(listCollection)?.data
+  const wishes = useLoad(listWishlist)?.data
+  const uses = useLoad(listUses)?.data
+  const [drawings, setDrawings] = useState(prefersDrawings)
+  const profile = useLoad(getProfile)?.data
+
+  const email = session?.user.email ?? ''
+  const name = String(
+    profile?.nombre ?? session?.user.user_metadata.name ?? email.split('@')[0],
+  )
+  const stats = [
+    { label: t.perfumes, value: items?.length, to: '/' },
+    { label: es.addMenu.wishlist, value: wishes?.length, to: '/wishlist' },
+    {
+      label: t.days,
+      value: uses && new Set(uses.map((use) => use.fecha)).size,
+      to: '/diario',
+    },
+  ]
+  // La familia que más se repite en la colección
+  const families = items?.flatMap((item) => item.perfumes.familias) ?? []
+  const count = (family: string) => families.filter((other) => other === family).length
+  const favorite = [...families].sort((a, b) => count(b) - count(a))[0]
+
+  function choose(value: boolean) {
+    setPrefersDrawings(value)
+    setDrawings(value)
+    cache.refresh() // la colección ya está abierta: que se vuelva a dibujar
+  }
+
+  return (
+    <main className="screen profile">
+      <h1>{es.nav.profile}</h1>
+
+      <header className="profile__header">
+        <div className="profile__photo">
+          <span className="profile__avatar" aria-hidden="true">
+            {profile?.foto ? (
+              <img src={profile.foto} alt="" />
+            ) : (
+              name.charAt(0).toUpperCase()
+            )}
+          </span>
+          <ProfileEditor name={name} photo={profile?.foto} />
+        </div>
+        <h2>{name}</h2>
+        <p>{email}</p>
+        {favorite && (
+          <p className="profile__tag">{t.style(es.perfume.familyNames[favorite])}</p>
+        )}
+      </header>
+
+      <ul className="profile__stats">
+        {stats.map(({ label, value, to }) => (
+          <li key={label}>
+            <Link className="card" to={to}>
+              <strong>{value ?? '·'}</strong>
+              <span>{label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <LocationForm />
+
+      <section className="card">
+        <h2>{t.viewTitle}</h2>
+        <div className="today__presence" role="group" aria-label={t.viewTitle}>
+          {[false, true].map((value) => (
+            <button
+              type="button"
+              key={String(value)}
+              aria-pressed={drawings === value}
+              onClick={() => choose(value)}
+            >
+              {value ? t.drawings : t.photos}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <nav className="card profile__menu" aria-label={t.account}>
+        {[
+          { to: '/cambiar-clave', label: es.auth.changeTitle, Icon: KeyRound },
+          { to: '/terminos', label: t.terms, Icon: FileText },
+          { to: '/privacidad', label: t.privacy, Icon: Shield },
+        ].map(({ to, label, Icon }) => (
+          <Link key={to} to={to}>
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+            <ChevronRight aria-hidden="true" />
+          </Link>
+        ))}
+        <button type="button" onClick={signOut}>
+          <LogOut aria-hidden="true" />
+          <span>{es.auth.signOut}</span>
+        </button>
+      </nav>
+
+      <DeleteAccount />
+    </main>
+  )
+}

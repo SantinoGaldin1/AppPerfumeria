@@ -9,29 +9,22 @@
 
 ## Sigue
 
-- En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario, catálogo, fotos, PWA,
-  atomizaciones y silueta 3D).
-- En `dev`: "Eliminar cuenta". **Publicar la función:**
-  `npx supabase functions deploy delete-account --use-api`.
+- En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario con calendario, catálogo, fotos,
+  PWA, atomizaciones, silueta 3D, Perfil, eliminar cuenta).
+- Migraciones que el autor tiene que aplicar tras publicar:
+  `npx supabase db push --remote`.
+- Cuenta de prueba: registrar `santugaldin8+demo@gmail.com` y correr
+  `npx supabase db query --remote -f supabase/demo/demo-account.sql`.
 - Antes de compartir el link: SMTP propio con "Confirm email" y publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
 - El tercer botón del "+" está reservado.
 
-## Pendientes anotados
+## Cómo se publica (pedido del autor: PR solo si lo pide)
 
-- **Antes del próximo PR a `main`:** en `read-label`, volver los límites de prueba
-  (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
+1. En `dev`, límites de `read-label` a 20 y 3; commit y push.
+2. PR `dev` → `main` describiendo cada parte, esperar CI y mergear.
+3. Verificar https://fragapp.pages.dev y volver `dev` a 50 y 15.
 
-- Botón "+" sin centrar en la barra inferior (el autor lo dejó así por ahora).
-- Formulario manual con mucha información para un usuario común: la IA lo completa.
-- Antes de difundir la demo: SMTP propio y activar "Confirm email".
-- Pulido (paso 10): evaluar Google Identity Services para que Google no muestre el
-  dominio de Supabase.
-
-## Cuentas y servicios
-
-- Supabase: proyecto `hxaxsdiiwjiauzcrlaaj`. Migraciones con `npx supabase db push --remote`.
-- Cloudflare Pages: proyecto `fragapp` (`fragapp.pages.dev`), publica `main`.
-- Google OAuth: proyecto `FragApp`, publicado sin logotipo ni verificación.
-- Las claves secretas no están en el repositorio.
+Pruebas visuales: archivos temporales `tmp-preview.html/.tsx` con `fetch` simulado, a
+320 px, y borrarlos antes del commit.

@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { prefersDrawings } from '../lib/preferences.ts'
 import type { CollectionItem } from '../services/collection.ts'
 import { IntensityBar } from './IntensityBar.tsx'
 import { PerfumeArt } from './PerfumeArt.tsx'
@@ -9,7 +10,11 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
 
   return (
     <Link className="card perfume-card" to={`/perfume/${item.id}`}>
-      <PerfumeArt photo={item.foto} family={perfume.familias[0]} />
+      <PerfumeArt
+        photo={prefersDrawings() ? null : item.foto}
+        family={perfume.familias[0]}
+        seed={perfume.marca}
+      />
       <span className="perfume-card__brand">{perfume.marca}</span>
       <span className="perfume-card__name">{perfume.nombre}</span>
       <IntensityBar intensity={perfume.intensidad} />

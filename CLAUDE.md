@@ -99,7 +99,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
 - **`perfumes`** (catálogo compartido, crece con lo que cargan los usuarios): `id`, `marca`, `nombre`, `marca_normalizada`, `nombre_normalizado`, `concentracion`, `familias` (lista), `acordes` (lista), `intensidad` (liviano, medio, pesado), `notas` (lista, opcional), `fuente`, `estado`, `creado_por`, `creado_en`, `actualizado_en`. Único por (`marca_normalizada`, `nombre_normalizado`, `concentracion`).
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
-- **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `ciudad`, `latitud`, `longitud`.
+- **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `foto` (miniatura), `ciudad`, `latitud`, `longitud`.
 - **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura WebP o PNG de 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
@@ -144,7 +144,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
-- No hay imágenes de catálogo de los perfumes. Mostrar la foto del usuario (recortada) o una ilustración genérica de frasco, con color según la familia olfativa.
+- No hay imágenes de catálogo de los perfumes (son de terceros). Mostrar la foto del usuario o un frasco ilustrado propio (`BottleArt.tsx`), con color según la familia; en Perfil se puede elegir ver siempre el dibujo.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
 - La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.

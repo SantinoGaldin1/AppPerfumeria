@@ -8,8 +8,17 @@ import { useLoad } from './useLoad.ts'
 
 const t = es.diary
 
-/** Botón del Diario: elegir de la colección el perfume usado hoy. */
-export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
+type Props = {
+  /** El día que se está anotando */
+  date: string
+  /** El texto del botón */
+  label: string
+  /** Los que ya están anotados ese día */
+  used: Set<string>
+}
+
+/** Botón del Diario: elegir de la colección el perfume usado ese día. */
+export function RecordSheet({ date, label, used }: Props) {
   const items = useLoad(listCollection)?.data
   const sheet = useRef<HTMLDialogElement>(null)
   const [busy, setBusy] = useState(false)
@@ -20,7 +29,7 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
     setBusy(true)
     setFailed(false)
     try {
-      await addUse(perfumeId)
+      await addUse(perfumeId, date)
       close()
     } catch {
       setFailed(true)
@@ -36,7 +45,7 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
         type="button"
         onClick={() => sheet.current?.showModal()}
       >
-        {t.add}
+        {label}
       </button>
       <dialog
         className="sheet"
@@ -66,15 +75,19 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
                 <button
                   className="diary__pick"
                   type="button"
-                  disabled={busy || usedToday.has(perfumes.id)}
+                  disabled={busy || used.has(perfumes.id)}
                   onClick={() => record(perfumes.id)}
                 >
-                  <PerfumeArt photo={foto} family={perfumes.familias[0]} />
+                  <PerfumeArt
+                    photo={foto}
+                    family={perfumes.familias[0]}
+                    seed={perfumes.marca}
+                  />
                   <span className="diary__name">
                     <small>{perfumes.marca}</small>
                     {perfumes.nombre}
                   </span>
-                  {usedToday.has(perfumes.id) && <span aria-label={t.today}>✓</span>}
+                  {used.has(perfumes.id) && <span aria-label={t.today}>✓</span>}
                 </button>
               </li>
             ))}

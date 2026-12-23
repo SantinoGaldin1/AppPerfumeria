@@ -1,18 +1,19 @@
-import { BottleIllustration } from './BottleIllustration.tsx'
+import { BottleArt } from './BottleArt.tsx'
 
-/** La foto que sacó el usuario; si no hay, el frasco dibujado con el color de la familia. */
-export function PerfumeArt({
-  photo,
-  family,
-}: {
+type Props = {
   photo?: string | null
   family?: string
-}) {
+  /** La marca: define la forma del frasco dibujado y la letra de la etiqueta */
+  seed: string
+}
+
+/** La foto del usuario; si no hay, un frasco dibujado con el color de la familia. */
+export function PerfumeArt({ photo, family, seed }: Props) {
   // alt vacío: es decorativa, el nombre del perfume está al lado
   if (photo) return <img className="perfume-photo" src={photo} alt="" />
   return (
-    <span data-family={family}>
-      <BottleIllustration />
+    <span className="perfume-art" data-family={family}>
+      <BottleArt seed={seed} />
     </span>
   )
 }

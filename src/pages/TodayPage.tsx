@@ -156,7 +156,11 @@ export function TodayPage() {
                 to={`/perfume/${pick.id}`}
                 aria-live="polite"
               >
-                <PerfumeArt photo={pick.foto} family={pick.perfumes.familias[0]} />
+                <PerfumeArt
+                  photo={pick.foto}
+                  family={pick.perfumes.familias[0]}
+                  seed={pick.perfumes.marca}
+                />
                 <strong>
                   {pick.perfumes.marca} – {pick.perfumes.nombre}
                 </strong>
@@ -209,11 +213,13 @@ export function TodayPage() {
                     <PerfumeArt
                       photo={layering.base.foto}
                       family={layering.base.perfumes.familias[0]}
+                      seed={layering.base.perfumes.marca}
                     />
                     +
                     <PerfumeArt
                       photo={layering.top.foto}
                       family={layering.top.perfumes.familias[0]}
+                      seed={layering.top.perfumes.marca}
                     />
                   </div>
                   <p>

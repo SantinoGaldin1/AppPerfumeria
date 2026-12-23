@@ -22,3 +22,13 @@ export function mostUsed<T>(uses: T[], idOf: (use: T) => string, top = 3) {
   }
   return [...count.values()].sort((a, b) => b.times - a.times).slice(0, top)
 }
+
+/** Las casillas de un mes, empezando en lunes; null son los huecos antes del día 1. */
+export function monthGrid(year: number, month: number): (string | null)[] {
+  const first = (new Date(year, month, 1).getDay() + 6) % 7
+  const days = new Date(year, month + 1, 0).getDate()
+  return [
+    ...Array<null>(first).fill(null),
+    ...Array.from({ length: days }, (_, i) => localDate(new Date(year, month, i + 1))),
+  ]
+}

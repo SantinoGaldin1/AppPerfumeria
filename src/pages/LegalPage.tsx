@@ -9,7 +9,7 @@ export function LegalPage({ document }: { document: 'privacy' | 'terms' }) {
 
   return (
     <main className="legal">
-      <BackLink to="/" label={es.legal.back} />
+      <BackLink to="/" />
 
       <header className="legal__header">
         <BottleIllustration />

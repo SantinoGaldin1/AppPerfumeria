@@ -1,12 +1,17 @@
 import { X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { Calendar } from '../components/Calendar.tsx'
+import { FamilyFilter } from '../components/FamilyFilter.tsx'
+import { PerfumeArt } from '../components/PerfumeArt.tsx'
 import { RecordSheet } from '../components/RecordSheet.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { localDate, mostUsed } from '../lib/diary.ts'
+import { FAMILIES, type Family } from '../lib/perfume.ts'
+import { prefersDrawings } from '../lib/preferences.ts'
+import { listCollection } from '../services/collection.ts'
 import { listUses, removeUse, type Use } from '../services/diary.ts'
 
 const t = es.diary
@@ -25,31 +30,38 @@ function dayName(fecha: string) {
   })
 }
 
-function Entry({ use, children }: { use: Use; children: ReactNode }) {
-  return (
-    <li className="card">
-      <span data-family={use.perfumes.familias[0]}>
-        <BottleIllustration />
-      </span>
+/** Qué perfume se usó cada día, y cuáles se usan más. */
+export function DiaryPage() {
+  const state = useLoad(listUses)
+  const items = useLoad(listCollection)?.data
+  const [view, setView] = useState<'history' | 'top'>('history')
+  const [selected, setSelected] = useState(() => localDate(new Date()))
+  const [chosen, setChosen] = useState<Family[]>([])
+  const [failed, setFailed] = useState(false)
+
+  const uses = state?.data
+  const ofDay = uses?.filter((use) => use.fecha === selected) ?? []
+  const photos = new Map(items?.map((item) => [item.perfumes.id, item.foto]))
+  const families = FAMILIES.filter((family) =>
+    uses?.some((use) => use.perfumes.familias.includes(family)),
+  )
+  const filtered = (uses ?? []).filter(
+    (use) => !chosen.length || use.perfumes.familias.some((f) => chosen.includes(f)),
+  )
+
+  const entry = (use: Use, extra: ReactNode, key: string) => (
+    <li className="card" key={key}>
+      <PerfumeArt
+        photo={prefersDrawings() ? null : photos.get(use.perfumes.id)}
+        family={use.perfumes.familias[0]}
+        seed={use.perfumes.marca}
+      />
       <span className="diary__name">
         <small>{use.perfumes.marca}</small>
         {use.perfumes.nombre}
       </span>
-      {children}
+      {extra}
     </li>
-  )
-}
-
-/** Qué perfume se usó cada día, y cuáles se usan más. */
-export function DiaryPage() {
-  const state = useLoad(listUses)
-  const [view, setView] = useState<'history' | 'top'>('history')
-  const [failed, setFailed] = useState(false)
-  const uses = state?.data
-  const today = localDate(new Date())
-  const days = [...new Set(uses?.map((use) => use.fecha))]
-  const usedToday = new Set(
-    uses?.filter((use) => use.fecha === today).map((use) => use.perfumes.id),
   )
 
   return (
@@ -58,17 +70,7 @@ export function DiaryPage() {
       {!state && <Skeleton />}
       {(state?.failed || failed) && <p role="alert">{es.auth.errors.generic}</p>}
 
-      {uses && <RecordSheet usedToday={usedToday} />}
-
-      {uses?.length === 0 && (
-        <div className="empty">
-          <BottleIllustration />
-          <p>{t.empty}</p>
-          <p>{t.how}</p>
-        </div>
-      )}
-
-      {!!uses?.length && (
+      {uses && (
         <>
           <div className="filters" role="group" aria-label={t.views}>
             {(['history', 'top'] as const).map((name) => (
@@ -83,39 +85,52 @@ export function DiaryPage() {
             ))}
           </div>
 
-          {view === 'top' ? (
-            <ul>
-              {mostUsed(uses, (use) => use.perfumes.id, 10).map(({ use, times }) => (
-                <Entry use={use} key={use.perfumes.id}>
-                  <span>{t.times(times)}</span>
-                </Entry>
-              ))}
-            </ul>
+          {view === 'history' ? (
+            <>
+              <Calendar
+                selected={selected}
+                marked={new Set(uses.map((use) => use.fecha))}
+                onSelect={setSelected}
+              />
+              <h3>{dayName(selected)}</h3>
+              {!ofDay.length && <p>{uses.length ? t.nothing : t.empty}</p>}
+              <ul>
+                {ofDay.map((use) =>
+                  entry(
+                    use,
+                    <button
+                      className="diary__remove"
+                      type="button"
+                      aria-label={t.remove(use.perfumes.nombre)}
+                      onClick={() => {
+                        setFailed(false)
+                        removeUse(use.id).catch(() => setFailed(true))
+                      }}
+                    >
+                      <X aria-hidden="true" />
+                    </button>,
+                    use.id,
+                  ),
+                )}
+              </ul>
+              <RecordSheet
+                date={selected}
+                label={selected === localDate(new Date()) ? t.add : t.addDay}
+                used={new Set(ofDay.map((use) => use.perfumes.id))}
+              />
+            </>
           ) : (
-            days.map((day) => (
-              <section key={day}>
-                <h3>{dayName(day)}</h3>
-                <ul>
-                  {uses
-                    .filter((use) => use.fecha === day)
-                    .map((use) => (
-                      <Entry use={use} key={use.id}>
-                        <button
-                          className="diary__remove"
-                          type="button"
-                          aria-label={t.remove(use.perfumes.nombre)}
-                          onClick={() => {
-                            setFailed(false)
-                            removeUse(use.id).catch(() => setFailed(true))
-                          }}
-                        >
-                          <X aria-hidden="true" />
-                        </button>
-                      </Entry>
-                    ))}
-                </ul>
-              </section>
-            ))
+            <>
+              {families.length > 0 && (
+                <FamilyFilter options={families} chosen={chosen} onChange={setChosen} />
+              )}
+              {!filtered.length && <p>{uses.length ? t.noneOfFamily : t.empty}</p>}
+              <ul>
+                {mostUsed(filtered, (use) => use.perfumes.id, 10).map(({ use, times }) =>
+                  entry(use, <span>{t.times(times)}</span>, use.perfumes.id),
+                )}
+              </ul>
+            </>
           )}
         </>
       )}

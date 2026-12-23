@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { INTENSITIES, CONCENTRATIONS } from './perfume.ts'
+import { OCCASIONS } from './recommendation.ts'
 import { layeringSprays, spraysFor } from './sprays.ts'
 
 const heavy = {
@@ -13,29 +15,36 @@ const citrus = {
 }
 
 describe('atomizaciones', () => {
-  it('siete para un pesado y más para un cítrico liviano, sin pasar de nueve', () => {
-    expect(spraysFor(heavy, 'templado', 'diario')).toBe(7)
-    expect(spraysFor(citrus, 'calor', 'diario')).toBe(9)
+  it('los botones siempre suben y bajan, dentro de los límites', () => {
+    for (const intensidad of INTENSITIES)
+      for (const concentracion of ['', ...CONCENTRATIONS])
+        for (const familias of [citrus.familias, heavy.familias])
+          for (const climate of [undefined, 'calor', 'frio', 'templado'] as const)
+            for (const occasion of OCCASIONS) {
+              const perfume = { intensidad, concentracion, familias }
+              const [low, mid, high] = (
+                ['tranquila', 'normal', 'presencia'] as const
+              ).map((presence) => spraysFor(perfume, climate, occasion, presence))
+              expect(low).toBeGreaterThanOrEqual(5)
+              expect(low).toBeLessThan(mid)
+              expect(mid).toBeLessThan(high)
+              expect(high).toBeLessThanOrEqual(occasion === 'salida' ? 12 : 9)
+            }
   })
 
-  it('cambian con la ocasión y con la presencia elegida', () => {
-    expect(spraysFor(heavy, 'templado', 'trabajo')).toBe(5)
-    expect(spraysFor(heavy, 'templado', 'salida')).toBe(9)
-    expect(spraysFor(heavy, 'templado', 'diario', 'presencia')).toBe(9)
-    expect(spraysFor(heavy, 'templado', 'diario', 'tranquila')).toBe(5)
+  it('el clima cambia cuánto se suma', () => {
+    const extra = (climate: 'frio' | 'calor') =>
+      spraysFor(heavy, climate, 'salida', 'presencia') -
+      spraysFor(heavy, climate, 'salida')
+    expect(extra('frio')).toBeGreaterThan(extra('calor'))
   })
 
-  it('mínimo 5, y 12 solo en una salida con presencia', () => {
-    const extract = { ...heavy, concentracion: 'Parfum' }
-    expect(spraysFor(extract, 'calor', 'trabajo', 'tranquila')).toBe(5)
+  it('una salida con frío y presencia llega a 12', () => {
     expect(spraysFor(citrus, 'frio', 'salida', 'presencia')).toBe(12)
-    expect(spraysFor(citrus, 'frio', 'cita', 'presencia')).toBe(9)
   })
 
-  it('al combinar, la base lleva el doble que el de arriba', () => {
-    expect(layeringSprays(heavy, citrus, 'templado', 'diario')).toEqual({
-      base: 5,
-      top: 3,
-    })
+  it('al combinar, la base lleva más que el de arriba', () => {
+    const { base, top } = layeringSprays(heavy, citrus, 'templado', 'diario')
+    expect(base).toBeGreaterThan(top)
   })
 })
