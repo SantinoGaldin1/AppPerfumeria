@@ -186,7 +186,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 Requiere Node 24.
 
 - `npm install`: instalar dependencias.
-- `npm run dev`: servidor de desarrollo.
+- `npm run dev`: servidor de desarrollo. En `/dev/phone.html`, la app dentro de un iPhone 13.
 - `npm run build`: chequeo de tipos y build.
 - `npm test`: tests (Vitest).
 - `npm run lint`: ESLint.

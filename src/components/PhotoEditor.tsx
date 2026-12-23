@@ -2,13 +2,14 @@ import { RotateCw, Scissors, Undo2 } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { es } from '../i18n/es.ts'
 import { resizeCrop, toImagePoint, type Corner, type Crop } from '../lib/image.ts'
-import { CENTER_LINE, removeBackground } from '../services/cutout.ts'
+import { prepareCutout } from '../services/cutout.ts'
 import { thumbnail } from '../services/image.ts'
 
 const t = es.photoEditor
 const SIDE = 640 // px del lienzo; al guardar se achica a miniatura
 const MIN_CROP = 120
 const DOUBLE_TAP = 300 // ms
+const MIN_LINE = 80 // px del lienzo
 const CORNERS: Corner[] = ['nw', 'ne', 'sw', 'se']
 // El estado inicial: imagen entera, derecha y sin recortar
 const START = {
@@ -44,8 +45,14 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
   // La foto antes de quitarle el fondo, para poder volver
   const [original, setOriginal] = useState<ImageBitmap>()
   const [removing, setRemoving] = useState(false)
-  // Esperando que se toque el frasco, cuando el recorte automático salió mal
-  const [picking, setPicking] = useState(false)
+  // Modo de marcado: se traza una línea sobre el frasco
+  const [marking, setMarking] = useState(false)
+  const [line, setLine] = useState<{ x: number; y: number }[]>([])
+  const drawing = useRef(false)
+  // La foto ya analizada: marcar de nuevo no repite la parte lenta
+  const prepared = useRef<{ photo: ImageBitmap; cut: ReturnType<typeof prepareCutout> }>(
+    undefined,
+  )
   const { turns, angle, zoom, offset, crop } = view
 
   useEffect(() => {
@@ -80,12 +87,13 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
     )
   }
 
-  async function remove(from: ImageBitmap, points: { x: number; y: number }[]) {
+  async function remove(points: { x: number; y: number }[]) {
+    if (!image) return
     setRemoving(true)
     setError('')
     try {
-      const result = await removeBackground(from, points)
-      setOriginal(from)
+      const result = await prepared.current!.cut(points)
+      setOriginal(image)
       setImage(result)
       setView(START)
     } catch (cause) {
@@ -93,7 +101,22 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
       setError(t.cutoutError)
     } finally {
       setRemoving(false)
+      setLine([])
     }
+  }
+
+  /** Vuelve a la foto entera y sin girar, para que la línea coincida con ella. */
+  function startMarking() {
+    const photo = original ?? image
+    if (!photo) return
+    if (prepared.current?.photo !== photo)
+      prepared.current = { photo, cut: prepareCutout(photo) }
+    setImage(photo)
+    setOriginal(undefined)
+    setView(START)
+    setLine([])
+    setError('')
+    setMarking(true)
   }
 
   function restore() {
@@ -102,20 +125,38 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
     setView(START)
   }
 
+  /** Dónde está el dedo, en píxeles del lienzo. */
+  function at(event: PointerEvent<HTMLDivElement>) {
+    const box = event.currentTarget.getBoundingClientRect()
+    return {
+      x: ((event.clientX - box.left) * SIDE) / box.width,
+      y: ((event.clientY - box.top) * SIDE) / box.height,
+    }
+  }
+
+  function finishLine() {
+    if (!drawing.current || !image) return
+    drawing.current = false
+    const first = line[0]
+    const last = line[line.length - 1]
+    // Un toque suelto no alcanza: recorta solo un pedazo del frasco
+    if (Math.hypot(last.x - first.x, last.y - first.y) < MIN_LINE) return setLine([])
+    setMarking(false)
+    // Con 24 puntos repartidos sobra
+    const step = Math.ceil(line.length / 24)
+    void remove(
+      line
+        .filter((_, i) => i % step === 0 || i === line.length - 1)
+        .map(({ x, y }) => toImagePoint(x, y, SIDE, image.width, image.height)),
+    )
+  }
+
   function start(event: PointerEvent<HTMLDivElement>) {
     if (removing) return
-    if (picking && image) {
-      const box = event.currentTarget.getBoundingClientRect()
-      const ratio = SIDE / box.width
-      const point = toImagePoint(
-        (event.clientX - box.left) * ratio,
-        (event.clientY - box.top) * ratio,
-        SIDE,
-        image.width,
-        image.height,
-      )
-      setPicking(false)
-      void remove(image, [point])
+    if (marking) {
+      event.currentTarget.setPointerCapture(event.pointerId)
+      drawing.current = true
+      setLine([at(event)])
       return
     }
     const corner = (event.target as HTMLElement).dataset.corner as Corner | undefined
@@ -130,6 +171,11 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
   }
 
   function follow(event: PointerEvent<HTMLDivElement>) {
+    if (drawing.current) {
+      const point = at(event)
+      setLine((current) => [...current, point])
+      return
+    }
     const current = drag.current
     if (!current) return
     // De píxeles de la pantalla a píxeles del lienzo
@@ -191,54 +237,69 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
           className="editor__stage"
           onPointerDown={start}
           onPointerMove={follow}
-          onPointerUp={() => (drag.current = undefined)}
-          onPointerCancel={() => (drag.current = undefined)}
+          onPointerUp={() => {
+            drag.current = undefined
+            finishLine()
+          }}
+          onPointerCancel={() => {
+            drag.current = undefined
+            drawing.current = false
+            setLine([])
+          }}
         >
           <canvas ref={canvas} width={SIDE} height={SIDE} />
-          {/* Sombra de lo que se recorta, contenida dentro de la foto */}
-          <div className="editor__shade">
-            <div style={frame} />
-          </div>
-          <div className="editor__crop" style={frame}>
-            {CORNERS.map((corner) => (
-              <button
-                type="button"
-                key={corner}
-                className={`editor__handle editor__handle--${corner}`}
-                data-corner={corner}
-                aria-label={t.corners[corner]}
-                onKeyDown={(event) => handleKey(event, corner)}
-              />
-            ))}
-          </div>
+          {marking || removing ? (
+            <svg
+              className="editor__line"
+              viewBox={`0 0 ${SIDE} ${SIDE}`}
+              aria-hidden="true"
+            >
+              <polyline points={line.map(({ x, y }) => `${x},${y}`).join(' ')} />
+            </svg>
+          ) : (
+            <>
+              {/* Sombra de lo que se recorta, contenida dentro de la foto */}
+              <div className="editor__shade">
+                <div style={frame} />
+              </div>
+              <div className="editor__crop" style={frame}>
+                {CORNERS.map((corner) => (
+                  <button
+                    type="button"
+                    key={corner}
+                    className={`editor__handle editor__handle--${corner}`}
+                    data-corner={corner}
+                    aria-label={t.corners[corner]}
+                    onKeyDown={(event) => handleKey(event, corner)}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
-        <p role="status">{removing ? t.removing : picking ? t.pickHint : t.hint}</p>
-        {cutout && !original && (
+        {removing ? (
+          <div role="status">
+            <p>{t.removing}</p>
+            <div className="loader" />
+          </div>
+        ) : (
+          <p role="status">{marking ? t.markHint : t.hint}</p>
+        )}
+        {cutout && (
           <button
             className="button-secondary"
             type="button"
-            disabled={!image || removing || picking}
-            onClick={() => image && remove(image, CENTER_LINE)}
+            disabled={!image || removing}
+            onClick={marking ? () => setMarking(false) : startMarking}
           >
-            <Scissors aria-hidden="true" /> {t.cutout}
+            <Scissors aria-hidden="true" />{' '}
+            {marking ? t.cancelMark : original ? t.retryCutout : t.cutout}
           </button>
         )}
-        {original && (
-          <>
-            <button
-              className="button-secondary"
-              type="button"
-              onClick={() => {
-                restore()
-                setPicking(true)
-              }}
-            >
-              <Scissors aria-hidden="true" /> {t.retryCutout}
-            </button>
-            <button className="button-secondary" type="button" onClick={restore}>
-              <Undo2 aria-hidden="true" /> {t.restore}
-            </button>
-          </>
+        {original && !removing && (
+          <button className="button-secondary" type="button" onClick={restore}>
+            <Undo2 aria-hidden="true" /> {t.restore}
+          </button>
         )}
         <label>
           {t.zoom}
@@ -280,7 +341,7 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
           <button
             className="button-primary"
             type="button"
-            disabled={!image || busy || removing || picking}
+            disabled={!image || busy || removing || marking}
             onClick={save}
           >
             {busy ? es.auth.loading : es.perfume.save}
