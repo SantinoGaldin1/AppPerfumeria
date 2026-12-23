@@ -322,7 +322,8 @@ a.button-primary {
   display: flex;
 }
 
-a.perfume-card {
+a.perfume-card,
+button.perfume-card {
   padding: var(--space-4) var(--space-2);
   hyphens: auto;
   flex: 1;
@@ -1235,28 +1236,46 @@ textarea {
 
 /* ---------- Wishlist ---------- */
 
-.wishlist {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wishlist li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
 .screen a.button-primary {
   display: flex;
 }
 
-.wishlist .bottle {
-  width: var(--space-5);
-  align-self: center;
+/* La tarjeta es un botón: mismo aspecto que las de la colección */
+button.perfume-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Panel con las acciones, pegado abajo como en una app */
+.sheet {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin: auto auto 0;
+  padding: var(--space-4) var(--space-3)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sheet::backdrop {
+  background: var(--bg-primary);
+  opacity: 0.8;
+}
+
+.sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sheet h2 {
+  margin: 0;
 }

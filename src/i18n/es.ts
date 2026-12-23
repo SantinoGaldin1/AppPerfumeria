@@ -167,6 +167,7 @@ export const es = {
     add: 'Agregar a la Wishlist',
     empty: 'Todavía no anotaste ningún perfume que quieras comprar.',
     bought: 'Ya lo compré',
+    close: 'Cerrar',
     remove: 'Quitar',
     confirmRemove: '¿Querés quitarlo de tu Wishlist?',
   },
