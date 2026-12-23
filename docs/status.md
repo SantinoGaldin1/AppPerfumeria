@@ -12,8 +12,8 @@
 - Pasos 4 y 5 en `main`. Paso 6 ("Buscar con IA") en `dev`, probado por el autor.
 - Paso 7 (clima): código en `dev` (ciudad en Perfil, temperatura junto a los títulos).
   Falta que el autor lo pruebe.
-- A decidir: filtros de la colección por familia (datos ya guardados) o por estación
-  (habría que definir reglas).
+- Filtros por familia hechos. Con el paso 8, evaluar sumar un filtro por estación
+  calculado con las reglas de recomendación.
 - En Supabase → Authentication → URL Configuration, autorizar las direcciones de
   localhost, la de la red local y la pública.
 
@@ -29,7 +29,6 @@
   (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
 
 - Eliminar cuenta (Edge Function con la clave secreta).
-- Filtros por familia en la colección (wireframe 01).
 - Botón "+" sin centrar en la barra inferior (el autor lo dejó así por ahora).
 - Formulario manual con mucha información para un usuario común: la IA lo completa.
 - Antes de difundir la demo: SMTP propio y activar "Confirm email".

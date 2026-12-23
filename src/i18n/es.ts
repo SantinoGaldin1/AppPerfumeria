@@ -127,6 +127,8 @@ export const es = {
     profile: 'Perfil',
   },
   collection: {
+    filters: 'Filtrar por familia',
+    all: 'Todos',
     title: 'Mi colección',
     emptyTitle: 'Tu colección está vacía',
     emptyText: 'Cargá tu primer perfume para empezar.',

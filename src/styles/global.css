@@ -943,3 +943,32 @@ textarea {
 .location small a {
   color: var(--text-secondary);
 }
+
+/* ---------- Filtros de la colección ---------- */
+
+/* Una sola fila que se desliza si no entran todos */
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filters button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
