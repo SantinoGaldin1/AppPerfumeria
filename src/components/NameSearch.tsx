@@ -73,15 +73,6 @@ export function NameSearch({ onPick, onAi }: Props) {
           {t.ai}
         </button>
       )}
-      <small>
-        <a
-          href="https://www.scento.com/perfume-database"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t.attribution}
-        </a>
-      </small>
     </form>
   )
 }

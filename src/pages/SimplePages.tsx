@@ -22,6 +22,8 @@ export function ProfilePage() {
       <h1>{es.nav.profile}</h1>
       <LocationForm />
       <Link to="/cambiar-clave">{es.auth.changeTitle}</Link>
+      {/* Acá se llega a los créditos de los datos (licencia del catálogo) */}
+      <Link to="/terminos">{es.profile.terms}</Link>
       <button className="button-secondary" type="button" onClick={signOut}>
         {es.auth.signOut}
       </button>

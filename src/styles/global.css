@@ -1294,10 +1294,6 @@ button.perfume-card {
   gap: var(--space-2);
 }
 
-.name-search small a {
-  color: var(--text-secondary);
-}
-
 .name-search__result {
   display: flex;
   flex-direction: column;

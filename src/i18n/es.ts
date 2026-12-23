@@ -182,6 +182,9 @@ export const es = {
     wishlist: 'Wishlist',
     soon: 'Pronto',
   },
+  profile: {
+    terms: 'Términos y créditos',
+  },
   nav: {
     label: 'Navegación principal',
     collection: 'Colección',
@@ -204,7 +207,6 @@ export const es = {
     label: 'Buscar por nombre',
     placeholder: 'Ej: le beau paradise',
     ai: 'No está: buscar con IA',
-    attribution: 'Catálogo: en parte de Scento (CC BY 4.0)',
     searching: 'Buscando…',
   },
   photo: {
