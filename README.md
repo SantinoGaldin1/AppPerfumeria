@@ -48,7 +48,7 @@ Supabase
       ├─► PostgreSQL  (perfiles, catálogo y colecciones, con RLS)
       └─► Edge Function ─► Gemini API  (lectura de la foto)
 
-Clima (planeado): Open-Meteo
+Clima: Open-Meteo
 ```
 
 - **Seguridad:** el frontend solo conoce la clave publicable. Las políticas **Row Level
@@ -66,7 +66,7 @@ Clima (planeado): Open-Meteo
 | Base de datos y login | [PostgreSQL](https://www.postgresql.org/) y Auth en [Supabase](https://supabase.com/) |
 | Hosting | [Cloudflare Pages](https://pages.cloudflare.com/) |
 | IA | [Gemini API](https://ai.google.dev/), desde Supabase Edge Functions |
-| Clima (planeado) | [Open-Meteo](https://open-meteo.com/) |
+| Clima | [Open-Meteo](https://open-meteo.com/) |
 | Calidad | [Vitest](https://vitest.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
 | CI/CD | [GitHub Actions](https://github.com/features/actions), Dependabot y deploy automático |
 
