@@ -1469,14 +1469,14 @@ a.card:active,
   height: 4.5rem;
   border-radius: var(--radius-md);
   background: var(--bg-card);
-  animation: pulse 1.2s ease-in-out infinite alternate;
+  animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
 }
 
 .skeleton--grid span {
   height: 13rem;
 }
 
-@keyframes pulse {
+@keyframes skeleton-pulse {
   to {
     background: var(--bg-elevated);
   }
