@@ -9,11 +9,18 @@
 
 ## Sigue
 
-- Pasos 4 a 8 en `main`.
-- En `dev`: menú "+" en abanico, deslizar entre pantallas y clima fuera de Agregar y
-  Editar. Falta que el autor lo pruebe en el celular (sobre todo la cámara desde el "+").
-- Después, a definir orden: Wishlist, Diario con "Lo uso", fotos en la colección y filtro
-  por estación. Luego, paso 9 (layering).
+- Pasos 4 a 8 en `main`, con menú "+" y deslizado entre pantallas.
+- En `dev`: paso 9 (combinación en Hoy, probado) y Wishlist. **La Wishlist necesita
+  aplicar la migración `20261223000000_wishlist.sql` (`npx supabase db push --remote`)
+  antes de usarla y antes de pasar a `main`.**
+- "Buscar por nombre" en `dev`: necesita publicar la función
+  (`npx supabase functions deploy read-label --use-api`).
+- Catálogo (~1.600 perfumes): aplicar las migraciones `20261223120000_catalog_seed.sql`
+  y `20261223180000_catalog_extended.sql` (`npx supabase db push --remote`). Las marcas
+  locales cargadas a mano conviene revisarlas.
+- Combinación: faltan reglas para las atomizaciones (hoy siempre 2 de base y 1 arriba).
+- Después, a definir orden: Diario con "Lo uso", fotos en la colección, filtro por
+  estación y paso 10 (pulido, capturas y demo).
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados

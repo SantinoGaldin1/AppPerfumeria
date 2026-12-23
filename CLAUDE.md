@@ -90,6 +90,8 @@ AppPerfumeria/
 3. El usuario responde **"Sí, es este"** (se guarda) o **"No"** (se muestra el siguiente candidato).
 4. Si ninguno sirve, **carga manual** con los datos ya leídos de la foto prellenados.
 
+**Buscar por nombre** (sin foto): mientras se escribe se busca en el catálogo (gratis). Si no está, un botón pide candidatos a la IA solo con el texto; comparte el límite diario de búsquedas.
+
 No mostrar ni guardar imágenes de terceros dentro de la app en el MVP (queda para la versión 2).
 
 ## Base de datos
@@ -99,6 +101,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `ciudad`, `latitud`, `longitud`.
 - **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (opcional, comprimida), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
+- **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.
 
 Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de buscar o guardar. Más adelante se podrá agregar una tabla `recomendaciones`.
@@ -139,7 +142,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Decisiones sobre los wireframes:**
 - No hay imágenes de catálogo de los perfumes. Mostrar la foto del usuario (recortada) o una ilustración genérica de frasco, con color según la familia olfativa.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
-- La tarjeta "Combinación sugerida" de Hoy queda oculta en el MVP hasta el paso 9.
+- La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.
 - Textos en español con voseo ("Sacá una foto", "¿No lo encontrás?"), nunca de usted.
 - El diseño de "¿Es este tu perfume?" se reutiliza en el modo normal cuando hay un único candidato en la base.
@@ -147,9 +150,9 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Pantallas y estados sin wireframe** (mismo sistema de diseño): inicio de sesión y registro, carga manual, perfil (ciudad para el clima), detalle de un perfume (ver, editar, eliminar), analizando foto, error, sin candidatos, límite diario de IA alcanzado y colección vacía.
 
 ## Alcance del MVP
-**Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas.
+**Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones y Wishlist.
 
-**Queda para después:** Wishlist (perfumes que quiero comprar; hoy es una pantalla vacía), Diario (qué perfume se usó cada día; hoy es una pantalla vacía), layering, foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
+**Queda para después:** Diario (qué perfume se usó cada día; hoy es una pantalla vacía), foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.
@@ -160,7 +163,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 6. Modo "Buscar con IA" con candidatos y botón a Google Imágenes.
 - [x] 7. Clima con Open-Meteo.
 - [x] 8. Recomendación diaria por reglas.
-- [ ] 9. Layering.
+- [x] 9. Layering (reglas en `src/lib/layering.ts`).
 - [ ] 10. Pulido, README con capturas y demo en video corto.
 
 ## Cómo trabajar en este repositorio

@@ -15,16 +15,6 @@ export function DiaryPage() {
   )
 }
 
-/** Perfumes que me gustaron y quiero comprar. Todavía sin contenido. */
-export function WishlistPage() {
-  return (
-    <main className="screen">
-      <ScreenTitle title={es.addMenu.wishlist} />
-      <p>{es.comingSoon}</p>
-    </main>
-  )
-}
-
 /** Cuenta del usuario. Acá se carga la ciudad para el clima. */
 export function ProfilePage() {
   return (
@@ -32,6 +22,8 @@ export function ProfilePage() {
       <h1>{es.nav.profile}</h1>
       <LocationForm />
       <Link to="/cambiar-clave">{es.auth.changeTitle}</Link>
+      {/* Acá se llega a los créditos de los datos (licencia del catálogo) */}
+      <Link to="/terminos">{es.profile.terms}</Link>
       <button className="button-secondary" type="button" onClick={signOut}>
         {es.auth.signOut}
       </button>

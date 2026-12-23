@@ -2,12 +2,14 @@
 // usuario solo toque lo suyo; acá no se vuelve a comprobar.
 // Las funciones que escriben devuelven el mensaje de error, o null si salió bien.
 import { z } from 'zod'
+import { cache } from '../lib/cache.ts'
 import { es } from '../i18n/es.ts'
 import {
   FAMILIES,
   INTENSITIES,
   isSamePerfume,
   normalize,
+  searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
 import { supabase } from './supabase.ts'
@@ -55,6 +57,25 @@ export async function getItem(id: string): Promise<CollectionItem | null> {
     .maybeSingle()
   if (error) throw error
   return data ? itemSchema.parse(data) : null
+}
+
+/** Catálogo compartido por texto: cada palabra puede estar en la marca o en el nombre. */
+export async function searchCatalog(query: string): Promise<CatalogPerfume[]> {
+  const words = searchWords(query)
+  if (!words.length) return []
+  let request = supabase
+    .from('perfumes')
+    .select(
+      'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado',
+    )
+  for (const word of words) {
+    request = request.or(
+      `marca_normalizada.ilike.%${word}%,nombre_normalizado.ilike.%${word}%`,
+    )
+  }
+  const { data, error } = await request.order('nombre_normalizado').limit(8)
+  if (error) throw error
+  return z.array(itemSchema.shape.perfumes).parse(data)
 }
 
 /** Perfumes del catálogo compartido que coinciden con lo que se leyó en la foto. */
@@ -137,25 +158,56 @@ async function findOrCreatePerfume(
   throw created.error
 }
 
+/** Dónde se guarda un perfume: lo que tengo o lo que quiero comprar. */
+export type List = 'coleccion' | 'deseados'
+
 export async function addPerfume(
   values: PerfumeValues,
   source: Source,
+  list: List = 'coleccion',
 ): Promise<string | null> {
   const perfumeId = await findOrCreatePerfume(values, source)
-  return addToCollection(perfumeId, values.nota_personal)
+  return addToList(perfumeId, values.nota_personal, list)
 }
 
-/** Suma a la colección un perfume que ya está en el catálogo. */
-export async function addToCollection(
+/** Suma a una lista un perfume que ya está en el catálogo. */
+export async function addToList(
   perfumeId: string,
   note = '',
+  list: List = 'coleccion',
 ): Promise<string | null> {
   const { error } = await supabase
-    .from('coleccion')
+    .from(list)
     .insert({ perfume_id: perfumeId, nota_personal: note || null })
   if (!error) return null
-  if (error.code === DUPLICATE) return errors.duplicateInCollection
+  if (error.code === DUPLICATE) {
+    return list === 'coleccion'
+      ? errors.duplicateInCollection
+      : errors.duplicateInWishlist
+  }
   throw error
+}
+
+export async function listWishlist(): Promise<CollectionItem[]> {
+  const { data, error } = await supabase
+    .from('deseados')
+    .select(COLUMNS)
+    .order('agregado_en', { ascending: false })
+  if (error) throw error
+  return z.array(itemSchema).parse(data)
+}
+
+export async function removeWish(id: string) {
+  const { error } = await supabase.from('deseados').delete().eq('id', id)
+  if (error) throw error
+  cache.refresh()
+}
+
+/** "Ya lo compré": pasa a la colección y sale de la Wishlist. */
+export async function buyWish(item: CollectionItem) {
+  // Si ya estaba en la colección devuelve un aviso: igual se saca de la Wishlist
+  await addToList(item.perfumes.id, item.nota_personal ?? '')
+  await removeWish(item.id)
 }
 
 /** Los datos del perfume solo se cambian si lo creó este usuario (canEditPerfume). */

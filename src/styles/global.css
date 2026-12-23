@@ -322,7 +322,8 @@ a.button-primary {
   display: flex;
 }
 
-a.perfume-card {
+a.perfume-card,
+button.perfume-card {
   padding: var(--space-4) var(--space-2);
   hyphens: auto;
   flex: 1;
@@ -1020,7 +1021,7 @@ textarea {
 /* ---------- Deslizar entre pantallas ---------- */
 
 /* El margen lo pone cada pantalla, así al deslizar ocupan todo el ancho */
-#root:has(.pager) {
+#root:has(.pager, .frame) {
   padding: 0;
 }
 
@@ -1200,4 +1201,119 @@ textarea {
   border: 1px solid var(--border-soft);
   border-top: 0;
   border-radius: 0 0 var(--notch) var(--notch);
+}
+
+/* ---------- Combinación sugerida ---------- */
+
+.today__layering {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.today__layering h2 {
+  font-size: var(--fs-lg);
+}
+
+.today__layering p {
+  color: var(--text-secondary);
+}
+
+.today__pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--accent-gold);
+  font-size: var(--fs-xl);
+}
+
+.today__pair .bottle {
+  width: var(--space-5);
+}
+
+/* ---------- Wishlist ---------- */
+
+.screen a.button-primary {
+  display: flex;
+}
+
+/* La tarjeta es un botón: mismo aspecto que las de la colección */
+button.perfume-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Panel con las acciones, pegado abajo como en una app */
+.sheet {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin: auto auto 0;
+  padding: var(--space-4) var(--space-3)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sheet::backdrop {
+  background: var(--bg-primary);
+  opacity: 0.8;
+}
+
+.sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sheet h2 {
+  margin: 0;
+}
+
+/* ---------- Buscar por nombre ---------- */
+
+.name-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.name-search label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.name-search__result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* ---------- Pantallas fuera del deslizamiento ---------- */
+
+.frame {
+  height: 100dvh;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  padding: var(--space-3);
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }

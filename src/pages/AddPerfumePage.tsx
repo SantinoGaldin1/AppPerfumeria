@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
+import { NameSearch } from '../components/NameSearch.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
@@ -12,6 +13,7 @@ import { es } from '../i18n/es.ts'
 import { cropPhoto } from '../services/image.ts'
 import {
   readLabel,
+  searchByName,
   searchPerfume,
   type Candidate,
   type LabelReading,
@@ -19,7 +21,7 @@ import {
 import { isSamePerfume } from '../lib/perfume.ts'
 import {
   addPerfume,
-  addToCollection,
+  addToList,
   findInCatalog,
   listCollection,
   type CatalogPerfume,
@@ -30,17 +32,22 @@ const t = es.photo
 type Step =
   | { name: 'photo'; error?: string }
   | { name: 'analyzing'; message: string }
-  // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo
-  | { name: 'candidates'; list: Candidate[]; reading?: LabelReading }
+  // Candidatos de "Buscar con IA"; reading es lo que se había leído antes, si hubo,
+  // y typed el nombre escrito cuando se buscó sin foto
+  | { name: 'candidates'; list: Candidate[]; reading?: LabelReading; typed?: string }
   | { name: 'owned'; reading: LabelReading; itemId: string }
   // Ya está en el catálogo: se pregunta antes de agregarlo
-  | { name: 'confirm'; reading: LabelReading; found: CatalogPerfume[] }
+  | { name: 'confirm'; reading?: LabelReading; found: CatalogPerfume[] }
   // reading vacío = carga manual
-  | { name: 'form'; reading?: LabelReading }
+  | { name: 'form'; reading?: LabelReading; typed?: string }
 
 /** Agregar perfume: foto → la IA completa el formulario → el usuario revisa y guarda. */
 export function AddPerfumePage() {
   const navigate = useNavigate()
+  // Desde la Wishlist se llega con ?lista=wishlist: todo se guarda allá
+  const wish = useSearchParams()[0].get('lista') === 'wishlist'
+  const list = wish ? 'deseados' : 'coleccion'
+  const after = wish ? '/wishlist' : '/'
   const [step, setStep] = useState<Step>({ name: 'photo' })
 
   // Si no se puede cargar, no pasa nada: la base igual rechaza el repetido al guardar
@@ -50,8 +57,9 @@ export function AddPerfumePage() {
   // Se guarda la última foto para buscar con IA sin tener que sacarla de nuevo
   const [file, setFile] = useState<File>()
   // Cada paso empieza desde arriba: en el celular la pantalla podía quedar scrolleada
+  const screen = useRef<HTMLElement>(null)
   useEffect(() => {
-    window.scrollTo(0, 0)
+    screen.current?.scrollIntoView()
   }, [step.name])
 
   // Gira a mano en el dispositivo: no gasta cuota de la IA
@@ -80,6 +88,25 @@ export function AddPerfumePage() {
     setStep({ name: 'candidates', list: result.data, reading })
   }
 
+  async function searchName(query: string) {
+    setFile(undefined)
+    setPhoto('')
+    setStep({ name: 'analyzing', message: t.searching })
+    const result = await searchByName(query).catch(() => ({ error: t.errors.generic }))
+    setStep(
+      'data' in result
+        ? { name: 'candidates', list: result.data, typed: query }
+        : { name: 'photo', error: result.error },
+    )
+  }
+
+  const nameSearch = (
+    <NameSearch
+      onPick={(perfume) => setStep({ name: 'confirm', found: [perfume] })}
+      onAi={searchName}
+    />
+  )
+
   async function analyze(picked: File) {
     setFile(picked)
     setPhoto('')
@@ -107,8 +134,8 @@ export function AddPerfumePage() {
   }
 
   return (
-    <main className="screen">
-      <h1>{es.perfume.addTitle}</h1>
+    <main className="screen" ref={screen}>
+      <h1>{wish ? es.wishlist.add : es.perfume.addTitle}</h1>
 
       {step.name === 'photo' && (
         <>
@@ -117,7 +144,10 @@ export function AddPerfumePage() {
               {step.error}
             </p>
           )}
+          {/* En la Wishlist no se suele tener el frasco: el nombre va primero */}
+          {wish && nameSearch}
           <PhotoPicker onPick={analyze} />
+          {!wish && nameSearch}
           <button
             className="link-button"
             type="button"
@@ -165,8 +195,8 @@ export function AddPerfumePage() {
           photo={photo}
           onRotate={rotate}
           onYes={async (index) => {
-            const error = await addToCollection(step.found[index].id)
-            if (!error) await navigate('/')
+            const error = await addToList(step.found[index].id, '', list)
+            if (!error) await navigate(after)
             return error
           }}
           onManual={() => setStep({ name: 'form', reading: step.reading })}
@@ -186,11 +216,13 @@ export function AddPerfumePage() {
           onRotate={rotate}
           onYes={async (index) => {
             const values = { ...step.list[index], nota_personal: '' }
-            const error = await addPerfume(values, 'estimado_ia')
-            if (!error) await navigate('/')
+            const error = await addPerfume(values, 'estimado_ia', list)
+            if (!error) await navigate(after)
             return error
           }}
-          onManual={() => setStep({ name: 'form', reading: step.reading })}
+          onManual={() =>
+            setStep({ name: 'form', reading: step.reading, typed: step.typed })
+          }
         />
       )}
 
@@ -205,11 +237,11 @@ export function AddPerfumePage() {
           <PerfumeForm
             canEditPerfume
             owned={owned}
-            defaults={step.reading}
+            defaults={step.reading ?? (step.typed ? { nombre: step.typed } : undefined)}
             onSubmit={async (values) => {
               const source = step.reading ? 'estimado_ia' : 'editado_por_usuario'
-              const error = await addPerfume(values, source)
-              if (!error) await navigate('/')
+              const error = await addPerfume(values, source, list)
+              if (!error) await navigate(after)
               return error
             }}
           />

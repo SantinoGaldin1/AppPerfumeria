@@ -57,7 +57,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, y tus notas.',
         },
         {
           heading: 'Para qué los usamos',
@@ -69,7 +69,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -91,6 +91,10 @@ export const es = {
         {
           heading: 'El servicio',
           body: 'FragApp es gratuita y está en desarrollo: puede cambiar, fallar, perder datos o dejar de estar disponible sin aviso.',
+        },
+        {
+          heading: 'Datos de perfumes',
+          body: 'Parte del catálogo viene de Scento Perfume Database (https://www.scento.com/perfume-database), con licencia CC BY 4.0, traducida y adaptada. Familias, acordes e intensidad son orientativos y pueden tener errores.',
         },
         {
           heading: 'Tu cuenta',
@@ -121,6 +125,12 @@ export const es = {
   today: {
     title: 'Recomendación de hoy',
     another: 'Otra sugerencia',
+    layering: {
+      title: 'Combinación sugerida',
+      text: (base: string, top: string) =>
+        `Aplicá 2 atomizaciones de ${base} como base y 1 de ${top} arriba.`,
+      shared: 'Comparten:',
+    },
     occasionLabel: 'Ocasión',
     occasions: {
       diario: 'Diario',
@@ -155,7 +165,15 @@ export const es = {
       cita: 'una cita',
       deporte: 'hacer deporte',
     },
-    noClimate: 'Para este momento',
+    noClimate: 'Según la hora',
+  },
+  wishlist: {
+    add: 'Agregar a la Wishlist',
+    empty: 'Todavía no anotaste ningún perfume que quieras comprar.',
+    bought: 'Ya lo compré',
+    close: 'Cerrar',
+    remove: 'Quitar',
+    confirmRemove: '¿Querés quitarlo de tu Wishlist?',
   },
   addMenu: {
     open: 'Abrir acciones rápidas',
@@ -163,6 +181,9 @@ export const es = {
     photo: 'Sacar foto',
     wishlist: 'Wishlist',
     soon: 'Pronto',
+  },
+  profile: {
+    terms: 'Términos y créditos',
   },
   nav: {
     label: 'Navegación principal',
@@ -181,6 +202,12 @@ export const es = {
     addFirst: 'Agregar perfume',
     search: 'Buscar por marca o nombre',
     noResults: 'Ningún perfume coincide con la búsqueda.',
+  },
+  nameSearch: {
+    label: 'Buscar por nombre',
+    placeholder: 'Ej: le beau paradise',
+    ai: 'No está: buscar con IA',
+    searching: 'Buscando…',
   },
   photo: {
     hint: 'Sacá una foto del frasco, con la etiqueta a la vista',
@@ -256,6 +283,7 @@ export const es = {
       missingFamily: 'Elegí al menos una familia.',
       missingIntensity: 'Elegí la intensidad.',
       tooLong: 'El texto es demasiado largo.',
+      duplicateInWishlist: 'Ese perfume ya está en tu Wishlist.',
       duplicateInCollection: 'Ese perfume ya está en tu colección.',
       duplicateInCatalog: 'Ya existe un perfume con esa marca, nombre y concentración.',
       notFound: 'No encontramos ese perfume.',

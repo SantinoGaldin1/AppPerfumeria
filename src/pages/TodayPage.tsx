@@ -3,6 +3,8 @@ import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
+import { suggestLayering } from '../lib/layering.ts'
+import { formatAccords } from '../lib/perfume.ts'
 import {
   climateOf,
   isNight,
@@ -56,6 +58,7 @@ export function TodayPage() {
   )
   const pick = ranked[skip % (ranked.length || 1)]
   const climate = climateOf(weather?.temperature)
+  const layering = pick && suggestLayering(pick, ranked, (item) => item.perfumes)
   const family = pick?.perfumes.familias[0]
 
   return (
@@ -145,6 +148,31 @@ export function TodayPage() {
                 >
                   {t.another}
                 </button>
+              )}
+              {layering && (
+                <section className="card today__layering">
+                  <h2>{t.layering.title}</h2>
+                  <div className="today__pair" aria-hidden="true">
+                    <span data-family={layering.base.perfumes.familias[0]}>
+                      <BottleIllustration />
+                    </span>
+                    +
+                    <span data-family={layering.top.perfumes.familias[0]}>
+                      <BottleIllustration />
+                    </span>
+                  </div>
+                  <p>
+                    {t.layering.text(
+                      layering.base.perfumes.nombre,
+                      layering.top.perfumes.nombre,
+                    )}
+                  </p>
+                  {layering.shared.length > 0 && (
+                    <p>
+                      {t.layering.shared} {formatAccords(layering.shared)}
+                    </p>
+                  )}
+                </section>
               )}
             </>
           )}
