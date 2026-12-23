@@ -133,7 +133,7 @@ export function TodayPage() {
                   {t.reason(
                     climate ? t.climate[climate] : t.noClimate,
                     t.occasionPhrases[occasion],
-                    family ? ` ${es.perfume.familyNames[family].toLowerCase()}` : '',
+                    family ? es.perfume.familyNames[family].toLowerCase() : '',
                     pick.perfumes.intensidad,
                   )}
                 </p>

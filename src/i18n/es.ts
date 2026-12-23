@@ -147,7 +147,7 @@ export const es = {
       templado: 'El día está templado',
     },
     reason: (climate: string, occasion: string, family: string, intensity: string) =>
-      `${climate}: para ${occasion} va bien este perfume de familia${family} e intensidad ${intensity}.`,
+      `${climate}: para ${occasion} va bien este perfume${family && ` de familia ${family} y`} de intensidad ${intensity === 'medio' ? 'media' : intensity.replace(/o$/, 'a')}.`,
     occasionPhrases: {
       diario: 'todos los días',
       trabajo: 'el trabajo',
