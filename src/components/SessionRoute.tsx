@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router'
-import { es } from '../i18n/es.ts'
+import { Skeleton } from './Skeleton.tsx'
 import { useSession } from './useSession.ts'
 
 /**
@@ -10,7 +10,7 @@ import { useSession } from './useSession.ts'
 export function SessionRoute({ requireSession }: { requireSession: boolean }) {
   const session = useSession()
 
-  if (session === undefined) return <p role="status">{es.auth.loading}</p>
+  if (session === undefined) return <Skeleton />
   if (requireSession && !session) return <Navigate to="/login" replace />
   if (!requireSession && session) return <Navigate to="/" replace />
   return <Outlet />

@@ -9,28 +9,21 @@
 
 ## Sigue
 
-- Pasos 4 a 8 en `main`, con menú "+" y deslizado entre pantallas.
-- En `dev`: paso 9 (combinación en Hoy, probado) y Wishlist. **La Wishlist necesita
-  aplicar la migración `20261223000000_wishlist.sql` (`npx supabase db push --remote`)
-  antes de usarla y antes de pasar a `main`.**
-- "Buscar por nombre" en `dev`: necesita publicar la función
-  (`npx supabase functions deploy read-label --use-api`).
-- Catálogo (~1.600 perfumes): aplicar las migraciones `20261223120000_catalog_seed.sql`
-  y `20261223180000_catalog_extended.sql` (`npx supabase db push --remote`). Las marcas
-  locales cargadas a mano conviene revisarlas.
-- Combinación: faltan reglas para las atomizaciones (hoy siempre 2 de base y 1 arriba).
-- Después, a definir orden: Diario con "Lo uso", fotos en la colección, filtro por
-  estación y paso 10 (pulido, capturas y demo).
+- En `main`: pasos 1 a 9, Wishlist, buscar por nombre y catálogo ampliado. Confirmar que
+  la función esté publicada (`npx supabase functions deploy read-label --use-api`).
+- En `dev`: Diario con "Lo uso hoy". **Aplicar la migración `20261223200000_diary.sql`
+  (`npx supabase db push --remote`) antes de usarlo y antes de pasar a `main`.**
+- En `dev`: fotos en la colección (migración `20261223220000_photo_limit.sql`), respuesta
+  al toque, siluetas de carga y pantallas que se descargan al abrirlas.
+- El archivo principal sigue en ~610 kB (180 kB comprimido): casi todo son librerías.
+  Falta decidir si alojar las tipografías en la app (requiere sumar una dependencia).
+- En `dev`: editor de foto (recortar, girar, PNG sin fondo; migración
+  `20261223230000_photo_types.sql`) y PWA. La instalación se prueba recién publicada.
+- Después: reglas de atomizaciones, filtro por estación, paso 10 y APK.
 - El tercer botón del "+" está reservado.
 
 ## Pendientes anotados
 
-- **Diario** (con el paso 8): anotar el perfume usado cada día desde "Hoy", para no repetir
-  recomendaciones y ver estadísticas. La idea de un comparador de precios quedó descartada
-  por ahora.
-- **Foto en la colección** (hacer después del paso 6): mostrar en la grilla y en el detalle
-  la foto recortada que sacó el usuario. Se guarda achicada en `coleccion.foto` (la columna
-  ya existe). No usar fotos de Google: son de terceros y quedan fuera del MVP.
 - **Antes del próximo PR a `main`:** en `read-label`, volver los límites de prueba
   (50 lecturas y 15 búsquedas) a 20 y 3, y volver a publicar la función.
 

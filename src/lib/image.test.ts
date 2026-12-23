@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cropBox, degreesToUpright, fitSize } from './image.ts'
+import { cropBox, degreesToUpright, fitSize, resizeCrop } from './image.ts'
 
 describe('fitSize', () => {
   it('reduce manteniendo la proporción, vertical u horizontal', () => {
@@ -36,5 +36,34 @@ describe('degreesToUpright', () => {
     expect(degreesToUpright('abajo')).toBe(180)
     expect(degreesToUpright('izquierda')).toBe(90)
     expect(degreesToUpright('derecha')).toBe(270)
+  })
+})
+
+describe('resizeCrop', () => {
+  const all = { x: 0, y: 0, width: 100, height: 100 }
+
+  it('mueve solo la esquina arrastrada', () => {
+    expect(resizeCrop(all, 'nw', 10, 20, 100, 30)).toEqual({
+      x: 10,
+      y: 20,
+      width: 90,
+      height: 80,
+    })
+    expect(resizeCrop(all, 'se', -40, -10, 100, 30)).toEqual({
+      x: 0,
+      y: 0,
+      width: 60,
+      height: 90,
+    })
+  })
+
+  it('no se sale del cuadrado ni se hace más chico que el mínimo', () => {
+    expect(resizeCrop(all, 'ne', 50, -50, 100, 30)).toEqual(all)
+    expect(resizeCrop(all, 'sw', 500, -500, 100, 30)).toEqual({
+      x: 70,
+      y: 0,
+      width: 30,
+      height: 30,
+    })
   })
 })

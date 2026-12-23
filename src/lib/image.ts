@@ -38,3 +38,32 @@ export const DIRECTIONS = ['arriba', 'derecha', 'abajo', 'izquierda'] as const
 export function degreesToUpright(direction: (typeof DIRECTIONS)[number]) {
   return { arriba: 0, derecha: 270, abajo: 180, izquierda: 90 }[direction]
 }
+
+export type Crop = { x: number; y: number; width: number; height: number }
+/** Qué esquina se arrastra: arriba/abajo (n/s) e izquierda/derecha (w/e). */
+export type Corner = 'nw' | 'ne' | 'sw' | 'se'
+
+/**
+ * Mueve una esquina del marco de recorte dentro de un cuadrado de lado "side". La esquina
+ * opuesta queda quieta y el marco no se hace más chico que "min".
+ */
+export function resizeCrop(
+  crop: Crop,
+  corner: Corner,
+  dx: number,
+  dy: number,
+  side: number,
+  min: number,
+): Crop {
+  const clamp = (value: number, low: number, high: number) =>
+    Math.min(high, Math.max(low, value))
+  let left = crop.x
+  let top = crop.y
+  let right = crop.x + crop.width
+  let bottom = crop.y + crop.height
+  if (corner.includes('w')) left = clamp(left + dx, 0, right - min)
+  else right = clamp(right + dx, left + min, side)
+  if (corner.startsWith('n')) top = clamp(top + dy, 0, bottom - min)
+  else bottom = clamp(bottom + dy, top + min, side)
+  return { x: left, y: top, width: right - left, height: bottom - top }
+}

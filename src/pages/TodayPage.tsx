@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { PerfumeArt } from '../components/PerfumeArt.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
+import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
+import { isRecent, localDate } from '../lib/diary.ts'
 import { suggestLayering } from '../lib/layering.ts'
 import { formatAccords } from '../lib/perfume.ts'
 import {
@@ -14,6 +18,7 @@ import {
   type Occasion,
 } from '../lib/recommendation.ts'
 import { listCollection } from '../services/collection.ts'
+import { listUses } from '../services/diary.ts'
 import { getLocation } from '../services/profile.ts'
 import { getWeather } from '../services/weather/index.ts'
 
@@ -30,8 +35,12 @@ async function loadWeather() {
 }
 
 async function loadToday() {
-  const [items, weather] = await Promise.all([listCollection(), loadWeather()])
-  return { items, weather }
+  const [items, weather, uses] = await Promise.all([
+    listCollection(),
+    loadWeather(),
+    listUses().catch(() => []), // sin Diario igual se recomienda
+  ])
+  return { items, weather, uses }
 }
 
 /** Hoy: el perfume recomendado según el clima, la hora y la ocasión. */
@@ -43,11 +52,15 @@ export function TodayPage() {
   const now = new Date()
   // Número de día en la hora local: cambia a medianoche
   const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60_000) / 86_400_000)
-  const { items = [], weather } = state?.data ?? {}
+  const { items = [], weather, uses = [] } = state?.data ?? {}
+  const today = localDate(now)
+  const recent = new Set(
+    uses.filter((use) => isRecent(use.fecha, today)).map((use) => use.perfumes.id),
+  )
   const sky = weather ? skyOf(weather.code) : undefined
   const ranked = rankPerfumes(
     items,
-    (item) => item.perfumes,
+    (item) => ({ ...item.perfumes, recentlyUsed: recent.has(item.perfumes.id) }),
     {
       temperature: weather?.temperature,
       rain: sky === 'lluvia' || sky === 'tormenta',
@@ -71,7 +84,7 @@ export function TodayPage() {
           month: 'long',
         })}
       </p>
-      {!state && <p role="status">{es.auth.loading}</p>}
+      {!state && <Skeleton />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
       {state?.data && (
@@ -125,9 +138,7 @@ export function TodayPage() {
                 to={`/perfume/${pick.id}`}
                 aria-live="polite"
               >
-                <span data-family={pick.perfumes.familias[0]}>
-                  <BottleIllustration />
-                </span>
+                <PerfumeArt photo={pick.foto} family={pick.perfumes.familias[0]} />
                 <strong>
                   {pick.perfumes.marca} – {pick.perfumes.nombre}
                 </strong>
@@ -140,6 +151,7 @@ export function TodayPage() {
                   )}
                 </p>
               </Link>
+              <UseButton perfumeId={pick.perfumes.id} />
               {ranked.length > 1 && (
                 <button
                   className="button-secondary"
@@ -153,13 +165,15 @@ export function TodayPage() {
                 <section className="card today__layering">
                   <h2>{t.layering.title}</h2>
                   <div className="today__pair" aria-hidden="true">
-                    <span data-family={layering.base.perfumes.familias[0]}>
-                      <BottleIllustration />
-                    </span>
+                    <PerfumeArt
+                      photo={layering.base.foto}
+                      family={layering.base.perfumes.familias[0]}
+                    />
                     +
-                    <span data-family={layering.top.perfumes.familias[0]}>
-                      <BottleIllustration />
-                    </span>
+                    <PerfumeArt
+                      photo={layering.top.foto}
+                      family={layering.top.perfumes.familias[0]}
+                    />
                   </div>
                   <p>
                     {t.layering.text(

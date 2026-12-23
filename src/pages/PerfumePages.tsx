@@ -1,9 +1,12 @@
-import { formatAccords } from '../lib/perfume.ts'
 // Ver y editar un perfume.
+import { formatAccords } from '../lib/perfume.ts'
 import { Link, useNavigate, useParams } from 'react-router'
-import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
+import { PerfumeArt } from '../components/PerfumeArt.tsx'
+import { PhotoButton } from '../components/PhotoButton.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
+import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
@@ -16,9 +19,17 @@ function useItem() {
   const { id = '' } = useParams()
   const state = useLoad(() => getItem(id), id)
 
+  if (!state) {
+    const loading = (
+      <main className="screen">
+        <Skeleton />
+      </main>
+    )
+    return { item: undefined, fallback: loading }
+  }
+
   let message: string | undefined
-  if (!state) message = es.auth.loading
-  else if (state.failed) message = t.errors.load
+  if (state.failed) message = t.errors.load
   else if (!state.data) message = t.errors.notFound
 
   const fallback = message && (
@@ -50,12 +61,13 @@ export function PerfumeDetailPage() {
   return (
     <main className="screen">
       <Link to="/">← {t.back}</Link>
-      <header className="detail__header" data-family={perfume.familias[0]}>
-        <BottleIllustration />
+      <header className="detail__header">
+        <PerfumeArt photo={item.foto} family={perfume.familias[0]} />
         <p className="perfume-card__brand">{perfume.marca}</p>
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
       </header>
+      <PhotoButton itemId={item.id} photo={item.foto} />
       <dl className="card detail">
         <dt>{t.intensity}</dt>
         <dd>
@@ -76,9 +88,11 @@ export function PerfumeDetailPage() {
           </>
         )}
       </dl>
-      <Link className="button-primary" to="editar">
+      {/* Las acciones juntas; "Lo uso hoy" es la principal */}
+      <Link className="button-secondary" to="editar">
         {t.edit}
       </Link>
+      <UseButton perfumeId={perfume.id} />
       <button className="button-secondary" type="button" onClick={handleRemove}>
         {t.remove}
       </button>

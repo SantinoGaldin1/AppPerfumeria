@@ -57,7 +57,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, y tus notas.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas y qué perfume anotaste cada día.',
         },
         {
           heading: 'Para qué los usamos',
@@ -69,7 +69,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp no la guarda, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -185,6 +185,37 @@ export const es = {
   profile: {
     terms: 'Términos y créditos',
   },
+  diary: {
+    use: 'Lo uso hoy',
+    used: 'Anotado para hoy ✓',
+    top: 'Más usados',
+    times: (count: number) => (count === 1 ? '1 vez' : `${count} veces`),
+    history: 'Historial',
+    add: 'Anotar lo que uso hoy',
+    pick: '¿Cuál te pusiste hoy?',
+    empty: 'Acá queda qué perfume usaste cada día, para ver cuáles usás más.',
+    how: 'Anotalo con el botón de arriba, o con "Lo uso hoy" en la recomendación de Hoy y en el detalle de cada perfume.',
+    noPerfumes: 'Primero agregá perfumes a tu colección.',
+    views: 'Qué ver',
+    today: 'Hoy',
+    yesterday: 'Ayer',
+    close: 'Cerrar',
+    remove: (name: string) => `Borrar ${name} de este día`,
+  },
+  photoEditor: {
+    title: 'Encuadrá la foto',
+    hint: 'Arrastrá las esquinas para recortar y la foto para moverla. Dos toques la reinician.',
+    corners: {
+      nw: 'Esquina de arriba a la izquierda',
+      ne: 'Esquina de arriba a la derecha',
+      sw: 'Esquina de abajo a la izquierda',
+      se: 'Esquina de abajo a la derecha',
+    },
+    zoom: 'Acercar',
+    straighten: 'Enderezar',
+    rotate: 'Girar',
+    cancel: 'Cancelar',
+  },
   nav: {
     label: 'Navegación principal',
     collection: 'Colección',
@@ -258,6 +289,9 @@ export const es = {
     accordsHint: 'Separados por comas. Ej: vainilla, cuero',
     intensity: 'Intensidad',
     note: 'Nota personal',
+    addPhoto: 'Agregar foto',
+    changePhoto: 'Cambiar foto',
+    editPhoto: 'Editar foto',
     save: 'Guardar',
     edit: 'Editar',
     remove: 'Quitar de mi colección',

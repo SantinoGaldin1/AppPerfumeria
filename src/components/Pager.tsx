@@ -5,7 +5,7 @@ import { swipeIndex } from '../lib/swipe.ts'
 export type Screen = { path: string; element: ReactNode }
 
 // Lo que ya se usa arrastrando el dedo no debe cambiar de pantalla
-const OWN_GESTURE = 'input, textarea, .filters, .carousel'
+const OWN_GESTURE = 'input, textarea, dialog, .filters, .carousel'
 const SLIDE = 'transform 180ms ease-out'
 
 type Drag = { x: number; y: number; time: number; dx: number; horizontal?: boolean }

@@ -100,8 +100,9 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `ciudad`, `latitud`, `longitud`.
-- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (opcional, comprimida), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
+- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura WebP o PNG de 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
+- **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.
 
 Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de buscar o guardar. Más adelante se podrá agregar una tabla `recomendaciones`.
@@ -119,6 +120,7 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Calor: intensidad liviana, familias cítricas, acuáticas y frescas.
 - Frío: intensidad media o pesada, familias ámbar, amaderadas y gourmand.
 - Noche o cita: subir la intensidad.
+- Lo usado en los 3 días anteriores baja en el orden, para variar.
 
 **Layering:**
 - Trabajar con familias, acordes e intensidad, no con la pirámide completa de notas.
@@ -150,9 +152,9 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Pantallas y estados sin wireframe** (mismo sistema de diseño): inicio de sesión y registro, carga manual, perfil (ciudad para el clima), detalle de un perfume (ver, editar, eliminar), analizando foto, error, sin candidatos, límite diario de IA alcanzado y colección vacía.
 
 ## Alcance del MVP
-**Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones y Wishlist.
+**Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones, Wishlist y Diario.
 
-**Queda para después:** Diario (qué perfume se usó cada día; hoy es una pantalla vacía), foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
+**Queda para después:** foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
 
 ## Orden de desarrollo
 - [x] 1. Proyecto base desplegado, con README inicial.

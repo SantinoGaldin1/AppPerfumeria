@@ -1317,3 +1317,355 @@ button.perfume-card {
   padding: var(--space-3);
   padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }
+
+/* ---------- Diario ---------- */
+
+.diary h2,
+.diary h3 {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.diary h3 {
+  color: var(--text-secondary);
+}
+
+.diary h3::first-letter {
+  text-transform: uppercase;
+}
+
+.diary ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diary li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.diary li .bottle {
+  width: var(--space-4);
+}
+
+.diary__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.diary__name small {
+  display: block;
+  color: var(--accent-gold);
+}
+
+.diary__remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* Elegir un perfume para anotar */
+.sheet {
+  max-height: 80dvh;
+}
+
+.diary .diary__pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.diary__pick:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.diary .diary__pick .bottle {
+  width: var(--space-4);
+}
+
+.diary .sheet li {
+  display: block;
+  padding: 0;
+}
+
+/* ---------- Foto del perfume ---------- */
+
+.perfume-photo {
+  width: var(--photo-thumb);
+  height: var(--photo-thumb);
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.detail__header .perfume-photo {
+  width: calc(var(--photo-thumb) * 2);
+  height: calc(var(--photo-thumb) * 2);
+}
+
+.today__pair .perfume-photo,
+.diary__pick .perfume-photo {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ---------- Respuesta al toque ---------- */
+
+/* "scale" y no "transform": no pisa las posiciones del menú "+" */
+button:not(.add-menu__backdrop),
+a.button-primary,
+a.button-secondary,
+a.card,
+.bottom-nav a,
+.photo__button,
+.chip {
+  transition: scale 80ms;
+}
+
+button:not(:disabled, .add-menu__backdrop):active,
+a.button-primary:active,
+a.button-secondary:active,
+a.card:active,
+.bottom-nav a:active,
+.photo__button:active,
+.chip:active {
+  scale: 0.95;
+}
+
+/* ---------- Siluetas de carga ---------- */
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.skeleton--grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.skeleton span {
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+.skeleton--grid span {
+  height: 13rem;
+}
+
+@keyframes pulse {
+  to {
+    background: var(--bg-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  a:active,
+  .photo__button:active,
+  .chip:active {
+    scale: none;
+  }
+
+  .skeleton span {
+    animation: none;
+  }
+}
+
+/* ---------- Editor de foto ---------- */
+
+.photo-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* El cuadriculado muestra qué parte queda transparente */
+.editor__stage {
+  position: relative;
+  align-self: center;
+  width: min(100% - var(--space-4), 45dvh);
+  margin-block: var(--space-2);
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(var(--bg-elevated) 0 25%, var(--bg-primary) 0 50%)
+    0 0 / 2rem 2rem;
+  cursor: grab;
+  touch-action: none; /* el arrastre mueve la foto o el marco, no la pantalla */
+  user-select: none;
+}
+
+.editor__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lo que queda fuera del marco se oscurece (es lo que se va a recortar) */
+.editor__crop {
+  position: absolute;
+  border: 1px solid var(--accent-gold);
+  pointer-events: none;
+}
+
+.editor__shade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.editor__shade div {
+  position: absolute;
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg-primary) 65%, transparent);
+}
+
+/* Zona de toque de 44px con una escuadra visible adentro */
+.editor__handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.editor__handle::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 0 solid var(--accent-gold-light);
+}
+
+.editor__handle--nw {
+  top: -22px;
+  left: -22px;
+}
+
+.editor__handle--ne {
+  top: -22px;
+  right: -22px;
+}
+
+.editor__handle--sw {
+  bottom: -22px;
+  left: -22px;
+}
+
+.editor__handle--se {
+  right: -22px;
+  bottom: -22px;
+}
+
+.editor__handle--nw::after {
+  border-width: 4px 0 0 4px;
+}
+
+.editor__handle--ne::after {
+  border-width: 4px 4px 0 0;
+}
+
+.editor__handle--sw::after {
+  border-width: 0 0 4px 4px;
+}
+
+.editor__handle--se::after {
+  border-width: 0 4px 4px 0;
+}
+
+.editor__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.sheet.editor {
+  max-height: 95dvh;
+}
+
+.editor label {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.editor input[type='range'] {
+  min-height: 44px;
+  accent-color: var(--accent-gold);
+}
+
+.editor .button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* ---------- En la grilla manda la foto ---------- */
+
+.grid .perfume-card {
+  padding: var(--space-2);
+}
+
+.grid .perfume-card .perfume-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.perfume-card__name {
+  font-size: var(--fs-md);
+}
+
+/* Sin foto, el frasco dibujado ocupa el mismo lugar: las tarjetas quedan parejas */
+.grid .perfume-card [data-family] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* ---------- Botones de la foto en el detalle ---------- */
+
+.photo-actions {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.photo-actions .button-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.photo-actions svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}

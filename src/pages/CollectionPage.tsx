@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
+import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { FAMILIES, normalize, type Family } from '../lib/perfume.ts'
@@ -31,7 +32,7 @@ export function CollectionPage() {
   return (
     <main className="screen">
       <ScreenTitle title={t.title} />
-      {!state && <p role="status">{es.auth.loading}</p>}
+      {!state && <Skeleton kind="grid" />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
       {items?.length === 0 && (

@@ -51,6 +51,11 @@ describe('recomendación', () => {
     ])
   })
 
+  it('entre parecidos, prefiere el que no se usó hace poco', () => {
+    const twins = [{ ...floral, recentlyUsed: true }, floral]
+    expect(rankPerfumes(twins, (p) => p, base, 0)[0]).toBe(floral)
+  })
+
   it('clasifica el clima y la hora', () => {
     expect([climateOf(24), climateOf(15), climateOf(20), climateOf()]).toEqual([
       'calor',
