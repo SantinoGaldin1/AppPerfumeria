@@ -69,7 +69,11 @@ export function RecordSheet({ usedToday }: { usedToday: Set<string> }) {
                   disabled={busy || usedToday.has(perfumes.id)}
                   onClick={() => record(perfumes.id)}
                 >
-                  <PerfumeArt photo={foto} family={perfumes.familias[0]} />
+                  <PerfumeArt
+                    photo={foto}
+                    family={perfumes.familias[0]}
+                    seed={perfumes.marca}
+                  />
                   <span className="diary__name">
                     <small>{perfumes.marca}</small>
                     {perfumes.nombre}

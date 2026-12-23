@@ -217,6 +217,14 @@ export const es = {
   },
   profile: {
     terms: 'Términos y créditos',
+    privacy: 'Privacidad',
+    account: 'Tu cuenta',
+    perfumes: 'Perfumes',
+    days: 'Días anotados',
+    style: (family: string) => `Tu estilo: ${family}`,
+    viewTitle: 'En tu colección ver',
+    photos: 'Mis fotos',
+    drawings: 'Frascos dibujados',
   },
   diary: {
     use: 'Lo uso hoy',

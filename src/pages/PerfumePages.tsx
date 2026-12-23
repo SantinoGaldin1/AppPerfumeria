@@ -63,7 +63,7 @@ export function PerfumeDetailPage() {
     <main className="screen">
       <BackLink to="/" />
       <header className="detail__header">
-        <PerfumeArt photo={item.foto} family={perfume.familias[0]} />
+        <PerfumeArt photo={item.foto} family={perfume.familias[0]} seed={perfume.marca} />
         <p className="perfume-card__brand">{perfume.marca}</p>
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>

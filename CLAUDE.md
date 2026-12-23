@@ -144,7 +144,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
-- No hay imágenes de catálogo de los perfumes. Mostrar la foto del usuario (recortada) o una ilustración genérica de frasco, con color según la familia olfativa.
+- No hay imágenes de catálogo de los perfumes (son de terceros). Mostrar la foto del usuario o un frasco ilustrado propio (`BottleArt.tsx`), con color según la familia; en Perfil se puede elegir ver siempre el dibujo.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
 - La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.

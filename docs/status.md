@@ -9,10 +9,9 @@
 
 ## Sigue
 
-- En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario, catálogo, fotos, PWA,
-  atomizaciones y silueta 3D).
-- En `dev`: "Eliminar cuenta". **Publicar la función:**
-  `npx supabase functions deploy delete-account --use-api`.
+- En `main`: pasos 1 a 9, agregados y "Eliminar cuenta".
+- En `dev`: Perfil renovado, frascos ilustrados y datos de prueba
+  (`supabase/demo/demo-account.sql`).
 - Antes de compartir el link: SMTP propio con "Confirm email" y publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.

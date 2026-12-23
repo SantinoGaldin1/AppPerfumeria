@@ -1760,3 +1760,167 @@ a.card:active,
 .back-link {
   width: fit-content;
 }
+
+/* ---------- Frasco ilustrado ---------- */
+
+.perfume-art {
+  display: grid;
+  place-items: center;
+}
+
+.perfume-art .bottle-art {
+  width: auto;
+  height: 6rem;
+  color: var(--family-color, var(--accent-gold));
+}
+
+.grid .perfume-card [data-family] .bottle-art {
+  height: 100%;
+}
+
+.today__pair .bottle-art,
+.diary .bottle-art {
+  height: 3rem;
+}
+
+.detail__header .bottle-art {
+  height: 10rem;
+}
+
+.bottle-art__glass {
+  fill: var(--bg-elevated);
+}
+
+.bottle-art__shine {
+  fill: var(--text-primary);
+  opacity: 0.14;
+}
+
+.bottle-art__edge {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 1.5;
+}
+
+.bottle-art__neck {
+  fill: var(--accent-gold);
+}
+
+.bottle-art__cap {
+  fill: var(--accent-gold-light);
+}
+
+.bottle-art__label {
+  fill: var(--bg-primary);
+  stroke: var(--accent-gold);
+}
+
+.bottle-art__letter {
+  fill: var(--accent-gold-light);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  text-anchor: middle;
+}
+
+/* ---------- Perfil ---------- */
+
+.profile__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.profile__header p {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.profile__avatar {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  background: var(--accent-purple);
+  color: var(--text-primary);
+  font-family: var(--font-title);
+  font-size: var(--fs-xl);
+}
+
+.profile__header .profile__tag {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  color: var(--accent-gold-light);
+}
+
+.profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__stats a {
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3) var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  text-align: center;
+  text-decoration: none;
+}
+
+.profile__stats strong {
+  color: var(--accent-gold);
+  font-family: var(--font-title);
+  font-size: var(--fs-xl);
+}
+
+.profile__menu {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-2);
+}
+
+.profile__menu a,
+.profile__menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile__menu > :last-child {
+  border-bottom: 0;
+}
+
+.profile__menu span {
+  flex: 1;
+}
+
+.profile__menu svg {
+  color: var(--accent-gold);
+}
+
+.profile section.card h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-lg);
+}
