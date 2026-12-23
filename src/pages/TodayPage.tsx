@@ -1,0 +1,156 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { ScreenTitle } from '../components/ScreenTitle.tsx'
+import { useLoad } from '../components/useLoad.ts'
+import { es } from '../i18n/es.ts'
+import {
+  climateOf,
+  isNight,
+  OCCASIONS,
+  rankPerfumes,
+  skyOf,
+  type Occasion,
+} from '../lib/recommendation.ts'
+import { listCollection } from '../services/collection.ts'
+import { getLocation } from '../services/profile.ts'
+import { getWeather } from '../services/weather/index.ts'
+
+const t = es.today
+
+/** El clima es opcional: si falla, la recomendación sigue funcionando. */
+async function loadWeather() {
+  try {
+    const city = await getLocation()
+    return city && { city: city.name, ...(await getWeather(city)) }
+  } catch {
+    return null
+  }
+}
+
+async function loadToday() {
+  const [items, weather] = await Promise.all([listCollection(), loadWeather()])
+  return { items, weather }
+}
+
+/** Hoy: el perfume recomendado según el clima, la hora y la ocasión. */
+export function TodayPage() {
+  const state = useLoad(loadToday)
+  const [occasion, setOccasion] = useState<Occasion>('diario')
+  const [skip, setSkip] = useState(0) // cuántas veces se pidió otra sugerencia
+
+  const now = new Date()
+  // Número de día en la hora local: cambia a medianoche
+  const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60_000) / 86_400_000)
+  const { items = [], weather } = state?.data ?? {}
+  const sky = weather ? skyOf(weather.code) : undefined
+  const ranked = rankPerfumes(
+    items,
+    (item) => item.perfumes,
+    {
+      temperature: weather?.temperature,
+      rain: sky === 'lluvia' || sky === 'tormenta',
+      night: isNight(now.getHours()),
+      occasion,
+    },
+    day,
+  )
+  const pick = ranked[skip % (ranked.length || 1)]
+  const climate = climateOf(weather?.temperature)
+  const family = pick?.perfumes.familias[0]
+
+  return (
+    <main className="screen">
+      <ScreenTitle title={es.nav.today} />
+      <p className="today__date">
+        {now.toLocaleDateString('es-AR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        })}
+      </p>
+      {!state && <p role="status">{es.auth.loading}</p>}
+      {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
+
+      {state?.data && (
+        <>
+          {weather && sky ? (
+            <section className="card today__weather">
+              <div>
+                <span>{weather.city.split(',')[0]}</span>
+                <strong>{Math.round(weather.temperature)}°C</strong>
+              </div>
+              <div>
+                <p>{t.sky[sky]}</p>
+                <small>{t.range(Math.round(weather.min), Math.round(weather.max))}</small>
+              </div>
+            </section>
+          ) : (
+            <p className="today__date">
+              {t.noWeather} <Link to="/perfil">{t.addLocation}</Link>
+            </p>
+          )}
+
+          <div className="filters" role="group" aria-label={t.occasionLabel}>
+            {OCCASIONS.map((name) => (
+              <button
+                type="button"
+                key={name}
+                aria-pressed={occasion === name}
+                onClick={() => {
+                  setOccasion(name)
+                  setSkip(0)
+                }}
+              >
+                {t.occasions[name]}
+              </button>
+            ))}
+          </div>
+
+          {!pick ? (
+            <div className="empty">
+              <BottleIllustration />
+              <p>{t.empty}</p>
+              <Link className="button-primary" to="/agregar">
+                {es.collection.addFirst}
+              </Link>
+            </div>
+          ) : (
+            <>
+              <h2 className="today__label">{t.title}</h2>
+              <Link
+                className="card today__pick"
+                to={`/perfume/${pick.id}`}
+                aria-live="polite"
+              >
+                <span data-family={pick.perfumes.familias[0]}>
+                  <BottleIllustration />
+                </span>
+                <strong>
+                  {pick.perfumes.marca} – {pick.perfumes.nombre}
+                </strong>
+                <p>
+                  {t.reason(
+                    climate ? t.climate[climate] : t.noClimate,
+                    t.occasionPhrases[occasion],
+                    family ? ` ${es.perfume.familyNames[family].toLowerCase()}` : '',
+                    pick.perfumes.intensidad,
+                  )}
+                </p>
+              </Link>
+              {ranked.length > 1 && (
+                <button
+                  className="button-secondary"
+                  type="button"
+                  onClick={() => setSkip(skip + 1)}
+                >
+                  {t.another}
+                </button>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </main>
+  )
+}

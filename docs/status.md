@@ -9,10 +9,10 @@
 
 ## Sigue
 
-- Pasos 4 a 7 en `main`. Falta que el autor pruebe el clima (paso 7).
-- Después: paso 8, recomendación diaria por reglas (definir la lista de ocasiones).
-- En Supabase → Authentication → URL Configuration, autorizar las direcciones de
-  localhost, la de la red local y la pública.
+- Pasos 4 a 7 en `main`.
+- Paso 8 (recomendación en "Hoy") en `dev`. Falta que el autor lo pruebe.
+- Después, a definir orden: botón "Lo uso" con el Diario, filtro por estación y fotos en
+  la colección. Luego, paso 9 (layering).
 
 ## Pendientes anotados
 

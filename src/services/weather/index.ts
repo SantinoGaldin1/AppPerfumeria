@@ -17,7 +17,20 @@ const citiesSchema = z.object({
     )
     .default([]),
 })
-const currentSchema = z.object({ current: z.object({ temperature_2m: z.number() }) })
+const forecastSchema = z.object({
+  current: z.object({ temperature_2m: z.number(), weather_code: z.number() }),
+  daily: z.object({
+    temperature_2m_min: z.array(z.number()).min(1),
+    temperature_2m_max: z.array(z.number()).min(1),
+  }),
+})
+const weatherSchema = z.object({
+  temperature: z.number(),
+  code: z.number(), // código WMO del estado del cielo
+  min: z.number(),
+  max: z.number(),
+})
+export type Weather = z.infer<typeof weatherSchema>
 
 async function getJson(url: string): Promise<unknown> {
   const response = await fetch(url, { signal: AbortSignal.timeout(10_000) })
@@ -36,20 +49,32 @@ export async function searchCities(query: string): Promise<City[]> {
   }))
 }
 
-/** Temperatura actual en °C. Se guarda por ciudad y hora para no repetir pedidos. */
-export async function getTemperature(city: City): Promise<number> {
+/** Clima actual en °C. Se guarda por ciudad y hora para no repetir pedidos. */
+export async function getWeather(city: City): Promise<Weather> {
   const hour = new Date().toISOString().slice(0, 13)
   const key = `clima:${city.latitude},${city.longitude}`
   const [savedHour, saved] = (localStorage.getItem(key) ?? '').split('|')
-  if (savedHour === hour) return Number(saved)
+  if (savedHour === hour) {
+    const cached = weatherSchema.safeParse(JSON.parse(saved || 'null'))
+    if (cached.success) return cached.data
+  }
 
   const params = new URLSearchParams({
     latitude: String(city.latitude),
     longitude: String(city.longitude),
-    current: 'temperature_2m',
+    current: 'temperature_2m,weather_code',
+    daily: 'temperature_2m_min,temperature_2m_max',
+    timezone: 'auto',
+    forecast_days: '1',
   })
   const data = await getJson(`https://api.open-meteo.com/v1/forecast?${params}`)
-  const temperature = currentSchema.parse(data).current.temperature_2m
-  localStorage.setItem(key, `${hour}|${temperature}`)
-  return temperature
+  const { current, daily } = forecastSchema.parse(data)
+  const weather = {
+    temperature: current.temperature_2m,
+    code: current.weather_code,
+    min: daily.temperature_2m_min[0]!,
+    max: daily.temperature_2m_max[0]!,
+  }
+  localStorage.setItem(key, `${hour}|${JSON.stringify(weather)}`)
+  return weather
 }
