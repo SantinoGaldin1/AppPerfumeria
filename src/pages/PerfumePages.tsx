@@ -1,5 +1,5 @@
-import { formatAccords } from '../lib/perfume.ts'
 // Ver y editar un perfume.
+import { formatAccords } from '../lib/perfume.ts'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
@@ -57,7 +57,6 @@ export function PerfumeDetailPage() {
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
       </header>
-      <UseButton perfumeId={perfume.id} />
       <dl className="card detail">
         <dt>{t.intensity}</dt>
         <dd>
@@ -78,9 +77,11 @@ export function PerfumeDetailPage() {
           </>
         )}
       </dl>
-      <Link className="button-primary" to="editar">
+      {/* Las acciones juntas; "Lo uso hoy" es la principal */}
+      <Link className="button-secondary" to="editar">
         {t.edit}
       </Link>
+      <UseButton perfumeId={perfume.id} />
       <button className="button-secondary" type="button" onClick={handleRemove}>
         {t.remove}
       </button>

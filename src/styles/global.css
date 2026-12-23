@@ -1376,3 +1376,37 @@ button.perfume-card {
   color: var(--text-secondary);
   cursor: pointer;
 }
+
+/* Elegir un perfume para anotar */
+.sheet {
+  max-height: 80dvh;
+}
+
+.diary .diary__pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.diary__pick:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.diary .diary__pick .bottle {
+  width: var(--space-4);
+}
+
+.diary .sheet li {
+  display: block;
+  padding: 0;
+}
