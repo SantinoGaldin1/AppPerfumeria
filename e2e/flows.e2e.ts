@@ -70,6 +70,22 @@ test('en Combinar se busca, se eligen dos y Volver regresa a la lista', async ({
   await expect(page).toHaveURL(/\/combinar$/)
 })
 
+test('se comporta como app: sin selección de texto ni menú del navegador', async ({
+  page,
+}) => {
+  await enterDemo(page)
+  const link = tab(page, 'Hoy')
+  await expect(link).toHaveCSS('user-select', 'none')
+  const blocked = await link.evaluate(
+    (el) =>
+      !el.dispatchEvent(
+        new MouseEvent('contextmenu', { bubbles: true, cancelable: true }),
+      ),
+  )
+  expect(blocked).toBe(true)
+  await expect(page.getByRole('searchbox').first()).toHaveCSS('user-select', 'text')
+})
+
 test('las cuatro pantallas principales abren', async ({ page }) => {
   await enterDemo(page)
   for (const [name, title] of [
