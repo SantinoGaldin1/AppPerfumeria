@@ -792,6 +792,21 @@ fieldset {
    el navegador no lo toma del body */
 html {
   overscroll-behavior-y: none;
+  /* Como en una app: el texto no se selecciona y no hay recuadro azul al tocar */
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* En los campos sí se puede seleccionar y pegar */
+input,
+textarea {
+  user-select: text;
+}
+
+/* Que las imágenes no se puedan arrastrar ni guardar manteniendo apretado */
+img {
+  -webkit-user-drag: none;
 }
 
 /* ---------- Tarjetas deslizables de candidatos ---------- */
