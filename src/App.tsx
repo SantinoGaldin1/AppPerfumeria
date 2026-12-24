@@ -31,6 +31,9 @@ const AddPerfumePage = lazy(() =>
 const CombinePage = lazy(() =>
   import('./pages/CombinePage.tsx').then((m) => ({ default: m.CombinePage })),
 )
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage.tsx').then((m) => ({ default: m.FaqPage })),
+)
 const WherePage = lazy(() =>
   import('./pages/WherePage.tsx').then((m) => ({ default: m.WherePage })),
 )
@@ -79,6 +82,7 @@ function App() {
                 <Route path="/avisos" element={<NoticesPage />} />
                 <Route path="/agregar-varios" element={<AddManyPage />} />
                 <Route path="/combinar" element={<CombinePage />} />
+                <Route path="/preguntas" element={<FaqPage />} />
                 <Route path="/atomizar" element={<WherePage />} />
                 <Route path="/perfil" element={null} />
               </Route>

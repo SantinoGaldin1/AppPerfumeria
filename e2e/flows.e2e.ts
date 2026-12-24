@@ -86,6 +86,16 @@ test('se comporta como app: sin selección de texto ni menú del navegador', asy
   await expect(page.getByRole('searchbox').first()).toHaveCSS('user-select', 'text')
 })
 
+test('en Preguntas frecuentes se busca y se abre una respuesta', async ({ page }) => {
+  await enterDemo(page)
+  await tab(page, 'Perfil').click()
+  await page.getByRole('link', { name: 'Preguntas frecuentes' }).click()
+  await page.getByPlaceholder('Buscar una pregunta').fill('cuantos perfumes cargar')
+  await expect(page.locator('.faq details')).toHaveCount(1)
+  await page.locator('.faq summary').click()
+  await expect(page.getByText('No hay un tope en tu colección')).toBeVisible()
+})
+
 test('las cuatro pantallas principales abren', async ({ page }) => {
   await enterDemo(page)
   for (const [name, title] of [

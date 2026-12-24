@@ -3763,6 +3763,63 @@ body::before {
   font-size: var(--fs-xs);
 }
 
+/* ---------- Preguntas frecuentes ---------- */
+.faq__lead {
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.faq section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.faq h2 {
+  margin-top: var(--space-2);
+  color: var(--accent-gold-light);
+  font-size: var(--fs-md);
+}
+
+.faq details {
+  padding: var(--space-3);
+}
+
+.faq details[open] {
+  border-color: var(--accent-gold);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 24px;
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary svg {
+  flex: none;
+  color: var(--accent-gold);
+  transition: rotate 0.2s;
+}
+
+.faq details[open] summary svg {
+  rotate: 180deg;
+}
+
+.faq details p {
+  margin-top: var(--space-2);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
 /* ---------- Combinar ---------- */
 .combine h2 {
   margin-bottom: var(--space-3);
@@ -4005,6 +4062,17 @@ body::before {
 .combine__wait svg {
   width: 2.75rem;
   color: var(--accent-gold);
+}
+
+/* Con cientos de perfumes, el navegador solo dibuja los que están a la vista */
+.combine__list li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.75rem;
+}
+
+.grid > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 14rem;
 }
 
 .combine__search {

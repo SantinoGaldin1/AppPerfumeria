@@ -1,4 +1,12 @@
-import { ChevronRight, FileText, Gauge, KeyRound, LogOut, Shield } from 'lucide-react'
+import {
+  ChevronRight,
+  CircleHelp,
+  FileText,
+  Gauge,
+  KeyRound,
+  LogOut,
+  Shield,
+} from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
@@ -117,6 +125,7 @@ export function ProfilePage() {
           ...(demo
             ? []
             : [{ to: '/cambiar-clave', label: es.auth.changeTitle, Icon: KeyRound }]),
+          { to: '/preguntas', label: es.faq.title, Icon: CircleHelp },
           { to: '/terminos', label: t.terms, Icon: FileText },
           { to: '/privacidad', label: t.privacy, Icon: Shield },
         ].map(({ to, label, Icon }) => (

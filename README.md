@@ -48,6 +48,7 @@ puede explicar.
 | 🗓️ **Diario y Wishlist**    | Calendario de uso y lista de los que querés comprar.                                                                              |
 | ✂️ **Quitar fondo**         | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte.                                       |
 | 🔔 **Avisos**               | Campanita y notificación diaria al celular.                                                                                       |
+| ❓ **Preguntas frecuentes** | Con buscador, explica límites, privacidad y cómo usar cada parte.                                                                 |
 | 🛠️ **Administración**       | Catálogo por revisar, usuarios, suspensiones, apelaciones y errores.                                                              |
 
 ## Cómo decide

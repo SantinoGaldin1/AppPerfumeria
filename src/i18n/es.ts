@@ -261,7 +261,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Cada miniatura tiene una dirección imposible de adivinar; quien la tuviera podría verla. Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si la app falla, se anota el error y la pantalla donde pasó, sin tu nombre ni correo. Para frenar robots usamos Cloudflare Turnstile en el inicio de sesión. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Cada miniatura tiene una dirección imposible de adivinar; quien la tuviera podría verla. Además, con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si la app falla, se anota el error y la pantalla donde pasó, sin tu nombre ni correo. Para frenar robots usamos Cloudflare Turnstile en el inicio de sesión. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -302,6 +302,12 @@ export const es = {
         },
       ],
     },
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    lead: 'Todo lo que conviene saber para usar FragApp.',
+    search: 'Buscar una pregunta',
+    noResults: 'No encontramos esa pregunta. Probá con otra palabra.',
   },
   weather: {
     title: 'Tu ubicación',
