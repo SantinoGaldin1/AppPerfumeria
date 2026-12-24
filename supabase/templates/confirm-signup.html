@@ -1,0 +1,87 @@
+<!--
+  Plantilla de correo de Supabase. Asunto: Confirmá tu cuenta de FragApp
+  Pegar desde la línea siguiente en Authentication → Emails → Templates.
+-->
+<div
+  style="
+    margin: 0;
+    padding: 24px 12px;
+    background: #0e0a14;
+    font-family: Arial, Helvetica, sans-serif;
+  "
+>
+  <table
+    role="presentation"
+    align="center"
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    style="
+      max-width: 520px;
+      margin: 0 auto;
+      background: #1a1325;
+      border: 1px solid #2a1f3d;
+      border-radius: 20px;
+      overflow: hidden;
+    "
+  >
+    <tr>
+      <td align="center" style="padding: 32px 24px 8px">
+        <img
+          src="https://fragapp.pages.dev/favicon.png"
+          width="56"
+          height="56"
+          alt=""
+          style="display: block; border: 0; border-radius: 14px"
+        />
+        <p style="margin: 12px 0 0; font-size: 28px; font-weight: bold">
+          <span style="color: #8b5cf6">Frag</span><span style="color: #c9a24b">App</span>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" style="padding: 8px 32px 28px; color: #f5f0e8">
+        <h1 style="margin: 16px 0 12px; font-size: 22px; color: #f5f0e8">
+          Te damos la bienvenida
+        </h1>
+        <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: #f5f0e8">
+          Falta un paso: confirm&#225; tu correo para empezar a armar tu colecci&#243;n.
+        </p>
+        <a
+          href="{{ .ConfirmationURL }}"
+          style="
+            display: inline-block;
+            padding: 14px 32px;
+            background: #c9a24b;
+            border-radius: 999px;
+            color: #0e0a14;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+          "
+          >Confirmar mi cuenta</a
+        >
+        <p style="margin: 24px 0 0; font-size: 13px; line-height: 1.5; color: #a89fb5">
+          Si no creaste una cuenta en FragApp, pod&#233;s ignorar este correo.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding: 0; font-size: 0; line-height: 0">
+        <img
+          src="https://fragapp.pages.dev/email-footer.png"
+          width="520"
+          alt=""
+          style="display: block; width: 100%; height: auto; border: 0"
+        />
+      </td>
+    </tr>
+  </table>
+  <p style="margin: 16px 0 0; text-align: center; font-size: 12px; color: #a89fb5">
+    FragApp &#183; tu colecci&#243;n de perfumes<br /><a
+      href="https://fragapp.pages.dev"
+      style="color: #e6c77a"
+      >fragapp.pages.dev</a
+    >
+  </p>
+</div>
