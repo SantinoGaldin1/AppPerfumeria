@@ -32,7 +32,7 @@
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
 - Publicado: pantalla "Combinar" (`/combinar`), tercer botón del "+".
 - Aplicada la migración de Storage y publicada `delete-account`.
-- En `dev`, sin publicar: README y capturas nuevas, y login sin scroll en celulares bajos.
+- Publicado: README y capturas nuevas, y login sin scroll en celulares bajos.
 - Sigue: APK en PWABuilder y `public/.well-known/assetlinks.json`.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
