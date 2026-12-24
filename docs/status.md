@@ -16,6 +16,9 @@
 - Publicado: campanita con avisos y apelaciones, y notificaciones al celular (migración
   aplicada, claves cargadas, `notify` publicada y tarea `fragapp-notify` programada). Falta
   comprobar que llegue una notificación real.
+- En `dev`, sin publicar: avisos rediseñados, hora con minutos y push de apelaciones. Al
+  publicar: `npx supabase db push --remote` y volver a publicar `notify`. El 2026-12-24 el
+  servidor envió la primera notificación; falta verla llegar al celular.
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.

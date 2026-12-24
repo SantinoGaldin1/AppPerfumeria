@@ -1,10 +1,22 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import {
+  BadgeCheck,
+  Ban,
+  CircleCheck,
+  CircleX,
+  Clock,
+  Inbox,
+  MapPin,
+  Rocket,
+  type LucideIcon,
+} from 'lucide-react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { cache } from '../lib/cache.ts'
+import { timeAgo } from '../lib/notices.ts'
 import { appeal, loadNotices, markRead } from '../services/notices.ts'
 
 const t = es.notices
@@ -48,6 +60,41 @@ function Appeal() {
   )
 }
 
+// Ícono y color de cada tipo de aviso
+const LOOK = {
+  suspendido: { icon: Ban, tone: 'red' },
+  reactivado: { icon: CircleCheck, tone: 'green' },
+  apelacion_rechazada: { icon: CircleX, tone: 'red' },
+  apelacion_nueva: { icon: Inbox, tone: 'gold' },
+  perfume_aprobado: { icon: BadgeCheck, tone: 'purple' },
+} as const
+
+type ItemProps = {
+  icon: LucideIcon
+  tone: 'gold' | 'red' | 'green' | 'purple'
+  title: string
+  time?: string
+  /** Todavía sin leer */
+  fresh?: boolean
+  children?: ReactNode
+}
+
+/** Un aviso: ícono en un círculo de color, título, hora y lo que haga falta debajo. */
+function Item({ icon: Icon, tone, title, time, fresh, children }: ItemProps) {
+  return (
+    <li className={`notice notice--${tone}${fresh ? ' notice--new' : ''}`}>
+      <span className="notice__icon" aria-hidden="true">
+        <Icon />
+      </span>
+      <div className="notice__body">
+        <strong>{title}</strong>
+        {time && <small>{time}</small>}
+        {children}
+      </div>
+    </li>
+  )
+}
+
 /** Los avisos de la campanita. */
 export function NoticesPage() {
   const data = useLoad(loadNotices)?.data
@@ -79,8 +126,7 @@ export function NoticesPage() {
 
       <ul>
         {data?.outdated && (
-          <li className="card">
-            <strong>🚀 {t.update}</strong>
+          <Item tone="gold" icon={Rocket} title={t.update} fresh>
             <button
               className="button-primary"
               type="button"
@@ -88,36 +134,46 @@ export function NoticesPage() {
             >
               {t.updateButton}
             </button>
-          </li>
+          </Item>
         )}
         {data?.status?.suspendido && (
-          <li className="card notices__warning">
-            <strong>⛔ {t.types.suspendido}</strong>
+          <Item tone="red" icon={Ban} title={t.types.suspendido}>
             <p>{t.suspendedText}</p>
-            {data.status.apelacion_pendiente ? <p>{t.appealWaiting}</p> : <Appeal />}
-          </li>
+            {data.status.apelacion_pendiente ? (
+              <div className="notice__waiting" role="status">
+                <Clock aria-hidden="true" />
+                <span>
+                  <strong>{t.appealWaitingTitle}</strong>
+                  {t.appealWaiting}
+                </span>
+              </div>
+            ) : (
+              <Appeal />
+            )}
+          </Item>
         )}
         {data?.noCity && (
-          <li className="card">
-            <strong>📍 {t.noCity}</strong>
+          <Item tone="purple" icon={MapPin} title={t.noCity}>
             <Link className="button-secondary" to="/perfil">
               {es.today.addLocation}
             </Link>
-          </li>
+          </Item>
         )}
         {shown?.map((notice) => (
-          <li className={notice.leido ? 'card' : 'card notices__new'} key={notice.id}>
-            <strong>
-              {t.icons[notice.tipo]} {t.types[notice.tipo]}
-            </strong>
+          <Item
+            key={notice.id}
+            {...LOOK[notice.tipo]}
+            title={t.types[notice.tipo]}
+            time={timeAgo(notice.creado_en)}
+            fresh={!notice.leido}
+          >
             {notice.datos.perfume && <p>{notice.datos.perfume}</p>}
             {notice.tipo === 'apelacion_nueva' && (
               <Link className="button-secondary" to="/admin">
                 {es.admin.title}
               </Link>
             )}
-            <small>{new Date(notice.creado_en).toLocaleDateString('es-AR')}</small>
-          </li>
+          </Item>
         ))}
       </ul>
     </main>
