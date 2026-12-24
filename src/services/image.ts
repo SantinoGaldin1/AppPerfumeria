@@ -26,7 +26,8 @@ export async function cropPhoto(
   box: number[],
   degrees = 0,
 ): Promise<string> {
-  const source = `data:image/jpeg;base64,${image}`
+  // Llega el base64 de la IA, o una foto ya preparada como data URL
+  const source = image.startsWith('data:') ? image : `data:image/jpeg;base64,${image}`
   const element = new Image()
   element.src = source
   await element.decode()
@@ -44,7 +45,9 @@ export async function cropPhoto(
   context.translate(canvas.width / 2, canvas.height / 2)
   context.rotate((degrees * Math.PI) / 180)
   context.drawImage(element, x, y, width, height, -width / 2, -height / 2, width, height)
-  return canvas.toDataURL('image/jpeg', QUALITY)
+  // Una foto sin fondo se guarda en WebP: en JPEG lo transparente saldría negro
+  const type = source.startsWith('data:image/jpeg') ? 'image/jpeg' : 'image/webp'
+  return canvas.toDataURL(type, QUALITY)
 }
 
 const THUMB_SIDE = 320 // px: alcanza para la tarjeta y pesa unos 15 KB

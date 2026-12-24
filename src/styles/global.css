@@ -2231,3 +2231,254 @@ a.card:active,
     translate: 250% 0;
   }
 }
+
+.result-photo__cutout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Dedo que recorre el frasco de la tapa a la base, para enseñar el gesto */
+.editor__demo {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 50%;
+  border-left: 3px dashed var(--accent-gold-light);
+  pointer-events: none;
+}
+
+.editor__demo svg {
+  position: absolute;
+  left: -1.3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--text-primary);
+  fill: var(--bg-primary);
+  animation: finger 1.8s ease-in-out infinite;
+}
+
+@keyframes finger {
+  0% {
+    top: 0;
+    opacity: 0;
+    scale: 1.3;
+  }
+
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  80% {
+    top: 100%;
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ---------- Bienvenida ---------- */
+
+.welcome {
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: auto;
+  padding: env(safe-area-inset-top) var(--space-5) env(safe-area-inset-bottom);
+  border: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--bg-elevated),
+    var(--bg-primary) 70%
+  );
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.welcome::backdrop {
+  background: var(--bg-primary);
+}
+
+.welcome:focus-visible {
+  outline: none;
+}
+
+/* Marco fino dorado, como el de un frasco de lujo */
+.welcome::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-3);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: welcome-fade 1.2s both;
+}
+
+.welcome__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 100%;
+}
+
+.welcome__bottle {
+  flex: none;
+  width: 8rem;
+  overflow: visible;
+}
+
+.welcome__glass {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: welcome-draw 0.8s ease-in-out both;
+}
+
+.welcome__liquid {
+  fill: var(--accent-gold-light);
+  animation: welcome-rise 0.8s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.welcome__cap {
+  fill: var(--accent-purple-soft);
+  animation: welcome-drop 0.5s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.welcome__name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2.75rem;
+  font-weight: 700;
+  animation: welcome-reveal 0.6s 0.9s ease-out both;
+}
+
+.welcome__name span:first-child {
+  color: var(--accent-purple-soft);
+}
+
+.welcome__name span:last-child {
+  color: var(--accent-gold);
+}
+
+.welcome__intro {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-3);
+  animation: welcome-up 0.6s 1.3s ease-out both;
+}
+
+.welcome__intro h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  text-wrap: balance;
+}
+
+.welcome__intro ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.welcome__intro li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.welcome__intro svg {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--accent-gold);
+}
+
+.welcome--leaving {
+  animation: welcome-out 0.45s ease-in forwards;
+}
+
+@keyframes welcome-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes welcome-rise {
+  from {
+    translate: 0 60px;
+  }
+}
+
+@keyframes welcome-drop {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -1rem 0;
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes welcome-up {
+  from {
+    translate: 0 1.5rem;
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-fade {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
+@keyframes welcome-out {
+  to {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+/* Quien pidió menos movimiento ve todo quieto */
+@media (prefers-reduced-motion: reduce) {
+  .welcome *,
+  .welcome::before,
+  .editor__demo svg {
+    animation: none;
+  }
+}
+
+/* Un nombre largo no debe ocupar media pantalla en celulares chicos */
+.detail__header :is(h1, h2) {
+  font-size: min(var(--fs-xl), 7vw);
+}

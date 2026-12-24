@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { Calendar } from '../components/Calendar.tsx'
 import { FamilyFilter } from '../components/FamilyFilter.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
@@ -113,11 +114,18 @@ export function DiaryPage() {
                   ),
                 )}
               </ul>
-              <RecordSheet
-                date={selected}
-                label={selected === localDate(new Date()) ? t.add : t.addDay}
-                used={new Set(ofDay.map((use) => use.perfumes.id))}
-              />
+              {/* Sin perfumes todavía no hay qué anotar: se ofrece cargar el primero */}
+              {items?.length === 0 ? (
+                <Link className="button-primary" to="/agregar">
+                  {es.collection.addFirst}
+                </Link>
+              ) : (
+                <RecordSheet
+                  date={selected}
+                  label={selected === localDate(new Date()) ? t.add : t.addDay}
+                  used={new Set(ofDay.map((use) => use.perfumes.id))}
+                />
+              )}
             </>
           ) : (
             <>

@@ -21,6 +21,8 @@ type Props = {
   /** La foto que sacó el usuario, recortada al frasco */
   photo: string
   onRotate: () => void
+  /** Si viene, se puede quitar el fondo de la foto */
+  onEdit?: (photo: string) => void
   /** Devuelve el mensaje de error, o null si guardó */
   onYes: (index: number) => Promise<string | null>
   onManual: () => void
@@ -30,7 +32,7 @@ type Props = {
 
 /** "¿Es este tu perfume?" (wireframe 02), con los candidatos en tarjetas deslizables. */
 export function ConfirmPerfume(props: Props) {
-  const { candidates, photo, onRotate, onYes, onManual, onSearch } = props
+  const { candidates, photo, onRotate, onEdit, onYes, onManual, onSearch } = props
   const [error, setError] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -69,7 +71,7 @@ export function ConfirmPerfume(props: Props) {
     <div className="confirm">
       <h2>{t.title}</h2>
       {/* Sin foto cuando se buscó por nombre */}
-      {photo && <ResultPhoto photo={photo} onRotate={onRotate} />}
+      {photo && <ResultPhoto photo={photo} onRotate={onRotate} onEdit={onEdit} />}
       {several && <p className="confirm__count">{t.swipe(candidates.length)}</p>}
 
       <ul className="carousel" ref={list} onScroll={handleScroll}>

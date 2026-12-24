@@ -146,6 +146,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Decisiones sobre los wireframes:**
 - No hay imágenes de catálogo de los perfumes (son de terceros). Mostrar la foto del usuario o un frasco ilustrado propio (`BottleArt.tsx`), con color según la familia; en Perfil se puede elegir ver siempre el dibujo.
 - "Sacar foto" abre una cámara propia con guía del frasco (`CameraButton.tsx`). En "Editar foto" se puede quitar el fondo en el teléfono (`services/cutout.ts`, ver `docs/decisions/0007-background-removal.md`).
+- Bienvenida animada al abrir (`Welcome.tsx`): la primera vez presenta la app y espera "Comenzar"; después dura 2 segundos y se puede saltar. "Quitar fondo" también se ofrece al agregar un perfume.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
 - La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.

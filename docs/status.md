@@ -1,16 +1,14 @@
 # Estado del proyecto
 
-Última actualización: 2026-12-22
-
-## Hecho
-
-- Pasos 1 a 3 del orden de desarrollo (ver `CLAUDE.md`).
-- El paso 3 (colección) está en `dev`; falta pasarlo a `main`.
+Última actualización: 2026-12-24
 
 ## Sigue
 
 - En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario con calendario, catálogo, fotos,
   PWA, atomizaciones, silueta 3D, Perfil, eliminar cuenta).
+- En `dev`, sin publicar: bienvenida animada, "Quitar fondo" al agregar, dedo que enseña
+  el gesto y ajustes del primer uso. Falta probarlos en un celular.
+- Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.
 - Cuenta de prueba: registrar `santugaldin8+demo@gmail.com` y correr
@@ -26,5 +24,5 @@
 2. PR `dev` → `main` describiendo cada parte, esperar CI y mergear.
 3. Verificar https://fragapp.pages.dev y volver `dev` a 50 y 15.
 
-Pruebas visuales: archivos temporales `tmp-preview.html/.tsx` con `fetch` simulado, a
-320 px, y borrarlos antes del commit.
+Pruebas visuales: archivos temporales `tmp-*.html/.tsx` con `fetch` y sesión simulados, a
+320 a 430 px, y borrarlos antes del commit. `/dev/phone.html` muestra la app en un iPhone 13.

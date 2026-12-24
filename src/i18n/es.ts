@@ -9,6 +9,15 @@ export const es = {
   appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
   comingSoon: 'Muy pronto',
+  welcome: {
+    title: 'Tu colección, potenciada por IA',
+    steps: [
+      'Sacá una foto y cargá tus perfumes',
+      'Cada día te decimos cuál usar según el clima',
+      'Descubrí combinaciones con los que ya tenés',
+    ],
+    start: 'Comenzar',
+  },
   auth: {
     email: 'Email',
     password: 'Contraseña',

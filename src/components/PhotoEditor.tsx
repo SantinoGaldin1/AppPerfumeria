@@ -1,4 +1,4 @@
-import { RotateCw, Scissors, Undo2 } from 'lucide-react'
+import { Pointer, RotateCw, Scissors, Undo2 } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { es } from '../i18n/es.ts'
 import { resizeCrop, toImagePoint, type Corner, type Crop } from '../lib/image.ts'
@@ -26,13 +26,15 @@ type Props = {
   onClose: () => void
   /** Ofrecer "Quitar fondo" (para frascos, no para la foto de perfil) */
   cutout?: boolean
+  /** Abrir ya listo para marcar el frasco */
+  autoMark?: boolean
 }
 
 /**
  * Encuadrar la foto: mover, acercar, enderezar, girar y recortar con un marco. Se guarda
  * lo que queda dentro del marco. Lo vacío es transparente (respeta los PNG sin fondo).
  */
-export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
+export function PhotoEditor({ source, onSave, onClose, cutout, autoMark }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   // Qué se está arrastrando: una esquina del marco o la imagen
@@ -57,10 +59,16 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
 
   useEffect(() => {
     dialog.current?.showModal()
-    createImageBitmap(source, { imageOrientation: 'from-image' }).then(setImage, () =>
-      setError(es.photo.errors.badImage),
+    createImageBitmap(source, { imageOrientation: 'from-image' }).then(
+      (bitmap) => {
+        setImage(bitmap)
+        if (!autoMark) return
+        prepared.current = { photo: bitmap, cut: prepareCutout(bitmap) }
+        setMarking(true)
+      },
+      () => setError(es.photo.errors.badImage),
     )
-  }, [source])
+  }, [source, autoMark])
 
   useEffect(() => {
     const context = canvas.current?.getContext('2d')
@@ -249,13 +257,21 @@ export function PhotoEditor({ source, onSave, onClose, cutout }: Props) {
         >
           <canvas ref={canvas} width={SIDE} height={SIDE} />
           {marking || removing ? (
-            <svg
-              className="editor__line"
-              viewBox={`0 0 ${SIDE} ${SIDE}`}
-              aria-hidden="true"
-            >
-              <polyline points={line.map(({ x, y }) => `${x},${y}`).join(' ')} />
-            </svg>
+            <>
+              <svg
+                className="editor__line"
+                viewBox={`0 0 ${SIDE} ${SIDE}`}
+                aria-hidden="true"
+              >
+                <polyline points={line.map(({ x, y }) => `${x},${y}`).join(' ')} />
+              </svg>
+              {/* Muestra el gesto hasta que el usuario empieza a marcar */}
+              {marking && !line.length && (
+                <div className="editor__demo" aria-hidden="true">
+                  <Pointer />
+                </div>
+              )}
+            </>
           ) : (
             <>
               {/* Sombra de lo que se recorta, contenida dentro de la foto */}
