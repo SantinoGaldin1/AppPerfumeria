@@ -1,0 +1,10 @@
+# Cabeceras de seguridad que Cloudflare Pages agrega a todas las respuestas.
+# Content-Security-Policy: la app solo carga y habla con estos orígenes. Si un script ajeno
+# lograra colarse, el navegador no lo ejecutaría ni le dejaría mandar datos afuera.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://storage.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()

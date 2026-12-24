@@ -435,6 +435,8 @@ export const es = {
       tooLong: 'El texto es demasiado largo.',
       duplicateInWishlist: 'Ese perfume ya está en tu Wishlist.',
       duplicateInCollection: 'Ese perfume ya está en tu colección.',
+      sharedPerfume:
+        'Otra persona también usa este perfume: sus datos no se pueden cambiar. Tu nota sí se guardó.',
       duplicateInCatalog: 'Ya existe un perfume con esa marca, nombre y concentración.',
       notFound: 'No encontramos ese perfume.',
       load: 'No pudimos cargar los datos. Revisá tu conexión y recargá.',
