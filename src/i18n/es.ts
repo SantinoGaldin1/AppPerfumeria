@@ -46,6 +46,13 @@ export const es = {
     approved: 'Aprobado.',
     deleted: 'Borrado.',
     inUse: 'Alguien lo tiene guardado: no se borra. Podés corregirlo y aprobarlo.',
+    select: (name: string) => `Elegir ${name}`,
+    selectVisible: 'Elegir todos los que se ven',
+    more: (left: number) => `Ver más (quedan ${left})`,
+    approveMany: (count: number) => `Aprobar ${count}`,
+    batch: (count: number) =>
+      `Se muestran los ${count} más nuevos. Al aprobarlos aparecen los siguientes.`,
+    savedTimes: (count: number) => (count === 1 ? '1 persona' : `${count} personas`),
   },
   welcome: {
     title: 'Tu colección, potenciada por IA',

@@ -46,7 +46,7 @@ export async function listPending(): Promise<Pending[]> {
   return z.array(pendingSchema).parse(data)
 }
 
-export async function approvePerfume(id: string, marca: string, nombre: string) {
+async function approve({ id, marca, nombre }: Pick<Pending, 'id' | 'marca' | 'nombre'>) {
   const { error } = await supabase.rpc('admin_aprobar', {
     p_id: id,
     p_marca: marca.trim(),
@@ -55,7 +55,15 @@ export async function approvePerfume(id: string, marca: string, nombre: string) 
     p_nombre_normalizado: normalize(nombre),
   })
   if (error) throw error
-  cache.refresh()
+}
+
+/** Aprueba uno o varios y recarga la lista una sola vez. */
+export async function approvePerfumes(list: Parameters<typeof approve>[0][]) {
+  try {
+    for (const perfume of list) await approve(perfume)
+  } finally {
+    cache.refresh() // aunque falle a la mitad, los anteriores ya quedaron
+  }
 }
 
 /** false si no se pudo borrar porque alguien lo tiene guardado. */
