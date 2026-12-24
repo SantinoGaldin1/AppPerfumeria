@@ -77,7 +77,7 @@ export function dailyMessage(data: DailyData): Message {
   if (old) {
     return {
       title: '🕰️ Lo tenés olvidado',
-      body: `Hace más de un mes que no usás ${old.perfumes.nombre}. ¿Le das una oportunidad?`,
+      body: `Hace más de un mes que no usás ${old.perfumes.nombre}.`,
       url: '/hoy',
       useUrl: markUrl(old.perfumes.id),
     }
@@ -115,11 +115,12 @@ export function dailyMessage(data: DailyData): Message {
   const { id, nombre, marca } = pick.perfumes
   const climate = climateOf(context.temperature)
   const icon = climate === 'calor' ? '☀️' : climate === 'frio' ? '❄️' : '✨'
+  // Corta: el título dice cuándo y el texto, qué perfume
   return {
     title: data.weather
-      ? `${icon} Hoy, ${Math.round(data.weather.temperature)}°: ${nombre}`
-      : `${icon} Hoy te va ${nombre}`,
-    body: `${marca}. Tocá para ver cuánto ponerte y dónde.`,
+      ? `${icon} Hoy, ${Math.round(data.weather.temperature)}°`
+      : `${icon} Para hoy`,
+    body: `${nombre} · ${marca}`,
     url: '/hoy',
     useUrl: markUrl(id),
   }

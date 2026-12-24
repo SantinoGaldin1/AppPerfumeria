@@ -30,7 +30,8 @@ const data: DailyData = {
 describe('dailyMessage', () => {
   it('nombra el perfume que conviene y permite anotarlo', () => {
     expect(dailyMessage(data)).toMatchObject({
-      title: '☀️ Hoy, 30°: Fresco',
+      title: '☀️ Hoy, 30°',
+      body: 'Fresco · M',
       useUrl: '/hoy?usar=Fresco',
     })
   })
