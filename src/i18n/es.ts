@@ -42,6 +42,11 @@ export const es = {
       `${concentration ? `${concentration} · ` : ''}Lo tienen ${count}`,
     approve: 'Aprobar',
     usersTitle: 'Usuarios que cargan perfumes',
+    appeals: (count: number) => `Apelaciones por revisar: ${count}`,
+    accept: 'Levantar suspensión',
+    reject: 'Rechazar',
+    askAccept: '¿Levantar la suspensión de esta cuenta?',
+    askReject: '¿Rechazar la apelación? La cuenta sigue suspendida.',
     searchUser: 'Buscar por correo',
     loaded: (total: number, pending: number) => `Cargó ${total} · ${pending} sin revisar`,
     loadedBy: (email: string) => `Lo cargó ${email}`,
@@ -62,6 +67,47 @@ export const es = {
     batch: (count: number) =>
       `Se muestran los ${count} más nuevos. Al aprobarlos aparecen los siguientes.`,
     savedTimes: (count: number) => (count === 1 ? '1 persona' : `${count} personas`),
+  },
+  notices: {
+    title: 'Avisos',
+    open: (count: number) => (count ? `Avisos: ${count} sin leer` : 'Avisos'),
+    empty: 'No tenés avisos.',
+    update: 'Hay una versión nueva de FragApp',
+    updateButton: 'Actualizar',
+    noCity: 'Cargá tu ciudad para recomendarte según el clima',
+    types: {
+      suspendido: 'Tu cuenta fue suspendida',
+      reactivado: 'Se levantó la suspensión de tu cuenta',
+      apelacion_rechazada: 'Tu apelación fue rechazada',
+      apelacion_nueva: 'Hay una apelación para revisar',
+      perfume_aprobado: '¡Aprobamos un perfume que cargaste!',
+    },
+    icons: {
+      suspendido: '⛔',
+      reactivado: '✅',
+      apelacion_rechazada: '❌',
+      apelacion_nueva: '📨',
+      perfume_aprobado: '🎉',
+    },
+    suspendedText:
+      'No podés crear ni cambiar perfumes del catálogo ni usar la IA. Tu colección sigue igual.',
+    appealLabel: 'Si creés que es un error, contanos qué pasó',
+    appealSend: 'Apelar',
+    appealShort: 'Escribí al menos 10 letras.',
+    appealWaiting: 'Tu apelación está en revisión. Te avisamos acá.',
+    appealLimit: 'Ya enviaste varias apelaciones. Probá más adelante.',
+  },
+  push: {
+    title: 'Notificaciones',
+    text: 'Un aviso por día en tu celular con tu recomendación.',
+    adminTitle: 'Avisarme como administrador',
+    adminText: 'Un resumen por día, solo si hay perfumes o apelaciones por revisar.',
+    enable: 'Avisarme',
+    hour: 'Hora',
+    unavailable:
+      'En este navegador no se puede. Usá la app instalada (en iPhone, agregada a la pantalla de inicio).',
+    denied: 'No diste permiso. Activalo en los ajustes del navegador para este sitio.',
+    failed: 'No se pudo activar. Probá de nuevo más tarde.',
   },
   welcome: {
     title: 'Tu colección, potenciada por IA',
@@ -136,7 +182,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',

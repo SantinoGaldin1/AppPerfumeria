@@ -3,6 +3,7 @@
 import type { AuthError } from '@supabase/supabase-js'
 import { authErrorMessage } from '../lib/auth.ts'
 import { exitDemo, isDemo } from './demo.ts'
+import { removePush } from './push.ts'
 import { supabase } from './supabase.ts'
 
 const toMessage = (error: AuthError | null) =>
@@ -47,6 +48,7 @@ export async function signInWithGoogle() {
 
 export async function signOut() {
   if (isDemo()) return exitDemo()
+  await removePush().catch(() => {}) // sin conexión se sale igual
   await supabase.auth.signOut()
 }
 

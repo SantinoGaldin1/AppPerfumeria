@@ -1209,7 +1209,7 @@ textarea {
 }
 
 /* En pantallas fuera de la barra no hay ninguna marcada */
-.bottom-nav:not([style])::after {
+.bottom-nav:not([data-slot])::after {
   display: none;
 }
 
@@ -3017,4 +3017,125 @@ body::before {
 .admin label.chip:has(input:checked) {
   border-color: var(--accent-gold);
   background: var(--accent-gold);
+}
+
+/* ---------- Encabezado: clima a la izquierda, campanita a la derecha ---------- */
+
+.screen-title .weather {
+  right: auto;
+  left: 0;
+}
+
+.bell {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--accent-gold-light);
+}
+
+.bell svg {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+.bell span {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  min-width: 1.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--danger);
+  color: var(--bg-primary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+
+/* ---------- Avisos ---------- */
+
+.notices ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notices li.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.notices small {
+  color: var(--text-secondary);
+}
+
+.notices li.card.notices__new {
+  border-color: var(--accent-gold);
+}
+
+.notices li.card.notices__warning {
+  border-color: var(--danger);
+}
+
+.notices__appeal,
+.notices__appeal label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.notices__appeal textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+/* ---------- Notificaciones ---------- */
+
+.push {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.push h2 {
+  font-size: var(--fs-md);
+}
+
+.push p {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.push__switch,
+.push__hour {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+}
+
+.push__switch {
+  flex-direction: row-reverse;
+}
+
+.push__switch input {
+  width: var(--space-4);
+  height: var(--space-4);
+  accent-color: var(--accent-gold);
+}
+
+.push__hour select {
+  min-height: 44px;
 }
