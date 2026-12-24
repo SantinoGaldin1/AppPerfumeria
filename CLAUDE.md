@@ -100,7 +100,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `foto` (miniatura), `ciudad`, `latitud`, `longitud`.
-- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura WebP o PNG de 320 px, opcional), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
+- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura de 320 px en Storage, bucket `fotos`; se guarda la ruta), `nota_personal`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.
@@ -194,6 +194,8 @@ Requiere Node 24.
 - `npm run dev`: servidor de desarrollo. En `/dev/phone.html`, la app dentro de un iPhone 13.
 - `npm run build`: chequeo de tipos y build.
 - `npm test`: tests (Vitest).
+- `npm run test:e2e`: pruebas de punta a punta en modo demo (Playwright, usa Edge o Chrome).
+- `npm run backup`: copia de la base en `backups/` (ignorada por Git).
 - `npm run lint`: ESLint.
 - `npm run typecheck`: TypeScript sin generar archivos.
 - `npm run format` / `npm run format:check`: Prettier.

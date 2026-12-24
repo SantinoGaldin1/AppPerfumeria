@@ -26,3 +26,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Usa el Chrome que ya trae la máquina de GitHub
+      - run: npm run test:e2e

@@ -4,7 +4,11 @@ Aplicación web para que quien tiene varios perfumes sepa **cuál usar cada día
 foto de tus frascos, la app arma tu colección y te recomienda uno según el clima y la
 ocasión.
 
-**Demo:** https://fragapp.pages.dev · **Estado:** en desarrollo
+**Demo:** https://fragapp.pages.dev (botón **"Probar sin cuenta"**, no hace falta registrarse)
+
+| Bienvenida | Colección | Hoy | Agregar varios | Diario |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/bienvenida.jpg" width="150" alt="Pantalla de bienvenida"> | <img src="docs/screenshots/coleccion.jpg" width="150" alt="Colección de perfumes"> | <img src="docs/screenshots/hoy.jpg" width="150" alt="Recomendación del día"> | <img src="docs/screenshots/agregar-varios.jpg" width="150" alt="Carga de varios perfumes"> | <img src="docs/screenshots/diario.jpg" width="150" alt="Diario de uso con calendario"> |
 
 ## El problema que resuelve
 
@@ -12,21 +16,20 @@ Con varios perfumes en el estante, se termina usando siempre el mismo, o uno pes
 de calor. Y las apps de fragancias suelen ignorar las marcas nacionales o poco conocidas.
 FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un criterio claro.
 
-## Cómo va a funcionar
+## Qué hace
 
-1. Creás tu cuenta y sacás una foto del perfume.
-2. La IA lee la etiqueta (marca, nombre y concentración) y lo busca en el catálogo.
-3. Confirmás que es ese y queda en **tu colección**.
-4. Si no está, **Buscar con IA** propone hasta 3 candidatos, o lo cargás a mano.
-5. Cada día la app cruza clima, momento del día y ocasión, y te **recomienda cuál usar**.
-6. Sugiere **combinar dos perfumes** y guarda en tu **Wishlist** los que querés comprar.
-7. Con "Lo uso hoy" queda en tu **Diario**, y la app evita repetirte el mismo.
+- **Cargar la colección** eligiendo del catálogo, con una foto de varios frascos o de a uno
+  (la IA lee la etiqueta; si no está en el catálogo, propone candidatos).
+- **Recomendar cada día** según clima, hora y ocasión, con cuántas veces atomizar y dónde
+  (silueta 3D propia), y **combinar dos perfumes**.
+- **Wishlist** y **Diario** con calendario; lo usado hace poco baja en el orden.
+- **Quitar el fondo** de las fotos en el propio teléfono.
+- **Avisos** y notificación diaria al celular.
+- **Panel de administrador:** catálogo por revisar, usuarios, apelaciones y errores.
+- **Modo demo** sin cuenta, con datos de ejemplo que no salen del dispositivo.
 
 La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
 no gasta cuota.
-
-> Hoy funcionan la cuenta y la carga manual de perfumes. El resto está
-> en la [hoja de ruta](#estado-y-hoja-de-ruta).
 
 ## Instalar en el celular
 
@@ -38,14 +41,6 @@ Abrí la web publicada y elegí **"Agregar a pantalla de inicio"** (en iPhone, d
 El catálogo inicial usa en parte la [Scento Perfume Database](https://www.scento.com/perfume-database),
 con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), traducida y adaptada.
 El resto de los perfumes se cargó a mano y crece con lo que suman los usuarios.
-
-## Así se va a ver
-
-| Colección | ¿Es este tu perfume? | Hoy | Agregar |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/wireframes/01-coleccion.jpeg" width="180" alt="Wireframe de la colección de perfumes"> | <img src="docs/wireframes/02-es-este.jpeg" width="180" alt="Wireframe de confirmación de un perfume"> | <img src="docs/wireframes/03-hoy.jpeg" width="180" alt="Wireframe de la recomendación del día"> | <img src="docs/wireframes/04-agregar.jpeg" width="180" alt="Wireframe para agregar un perfume"> |
-
-_Wireframes generados con IA como guía visual; todavía no son capturas de la app._
 
 ## Arquitectura
 
@@ -59,7 +54,8 @@ Frontend  ── React en Cloudflare Pages
 Supabase
       ├─► Auth        (cuentas y sesiones)
       ├─► PostgreSQL  (perfiles, catálogo y colecciones, con RLS)
-      └─► Edge Function ─► Gemini API  (lectura de la foto)
+      ├─► Storage     (fotos de la colección)
+      └─► Edge Functions ─► Gemini API  (lectura de fotos) y notificaciones
 
 Clima: Open-Meteo
 ```
@@ -80,7 +76,7 @@ Clima: Open-Meteo
 | Hosting | [Cloudflare Pages](https://pages.cloudflare.com/) |
 | IA | [Gemini API](https://ai.google.dev/), desde Supabase Edge Functions |
 | Clima | [Open-Meteo](https://open-meteo.com/) |
-| Calidad | [Vitest](https://vitest.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
+| Calidad | [Vitest](https://vitest.dev/), [Playwright](https://playwright.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
 | CI/CD | [GitHub Actions](https://github.com/features/actions), Dependabot y deploy automático |
 
 ## Estructura del repositorio
@@ -88,7 +84,9 @@ Clima: Open-Meteo
 ```
 src/        Aplicación: pantallas, componentes, reglas, servicios, estilos y textos.
 supabase/   Migraciones SQL: tablas, permisos y políticas.
-docs/       Decisiones técnicas y wireframes.
+docs/       Decisiones técnicas, capturas y wireframes.
+e2e/        Pruebas de punta a punta.
+scripts/    Copia de seguridad y claves de notificaciones.
 public/     Archivos estáticos (ícono).
 .github/    Workflow de CI y configuración de Dependabot.
 ```
@@ -119,7 +117,9 @@ Requiere Node 24 y un proyecto de Supabase.
 
 6. `npm run dev`
 
-Antes de subir cambios: `npm run lint`, `npm run format:check`, `npm test` y `npm run build`.
+Antes de subir cambios: `npm run lint`, `npm run format:check`, `npm test`, `npm run build` y
+`npm run test:e2e` (usa el Edge o Chrome instalado). `npm run backup` guarda una copia de la
+base en `backups/`.
 
 Los cambios llegan primero a `dev`; `main` es lo publicado, con las variables `VITE_*`
 cargadas en Cloudflare Pages. El motivo de cada decisión está en
@@ -127,16 +127,12 @@ cargadas en Cloudflare Pages. El motivo de cada decisión está en
 
 ## Estado y hoja de ruta
 
-- [x] Proyecto base, CI y deploy
-- [x] Base de datos con Row Level Security
-- [x] Registro, inicio de sesión y contraseña con email
-- [x] Continuar con Google, privacidad y términos
-- [ ] Eliminar cuenta
-- [x] Carga manual de perfumes: agregar, ver, editar y quitar
-- [ ] Identificación por foto y búsqueda con IA
-- [ ] Clima y recomendación diaria
-- [ ] Combinación de perfumes (layering)
-- [ ] Versión móvil
+- [x] Cuentas (email y Google), privacidad y eliminar cuenta
+- [x] Colección, identificación por foto y búsqueda con IA
+- [x] Clima, recomendación diaria y combinaciones
+- [x] Notificaciones, administrador y modo demo
+- [ ] App para Android (APK)
+- [ ] Video de la demo
 
 ---
 

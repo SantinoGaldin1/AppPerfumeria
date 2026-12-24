@@ -13,6 +13,7 @@ import {
   type PerfumeValues,
 } from '../lib/perfume.ts'
 import { thumbnail } from './image.ts'
+import { moveOldPhotos, removePhoto, shownPhoto, uploadPhoto } from './photos.ts'
 import { supabase } from './supabase.ts'
 
 const { errors } = es.perfume
@@ -22,8 +23,8 @@ const DUPLICATE = '23505' // código de PostgreSQL para "ya existe"
 const itemSchema = z.object({
   id: z.string(),
   nota_personal: z.string().nullable(),
-  // Miniatura propia; la Wishlist no tiene
-  foto: z.string().nullable().default(null),
+  // Miniatura propia (ruta en Storage o incrustada); la Wishlist no tiene
+  foto: z.string().nullable().default(null).transform(shownPhoto),
   perfumes: z.object({
     id: z.string(),
     marca: z.string(),
@@ -52,7 +53,9 @@ export async function listCollection(): Promise<CollectionItem[]> {
     .select(OWNED)
     .order('agregado_en', { ascending: false })
   if (error) throw error
-  return z.array(itemSchema).parse(data)
+  const items = z.array(itemSchema).parse(data)
+  void moveOldPhotos(items).catch(() => {})
+  return items
 }
 
 export async function getItem(id: string): Promise<CollectionItem | null> {
@@ -199,14 +202,16 @@ export async function addToList(
   photo = '',
 ): Promise<string | null> {
   // Si no se puede achicar, se guarda sin foto: no vale perder el perfume por eso
-  const foto =
+  const small =
     photo && list === 'coleccion' ? await thumbnail(photo).catch(() => null) : null
+  const foto = small && (await uploadPhoto(small).catch(() => small))
   const { error } = await supabase.from(list).insert({
     perfume_id: perfumeId,
     nota_personal: note || null,
     ...(foto && { foto }),
   })
   if (!error) return null
+  await removePhoto(foto) // no quedó guardada: el archivo sobra
   if (error.code === DUPLICATE) {
     return list === 'coleccion'
       ? errors.duplicateInCollection
@@ -217,11 +222,17 @@ export async function addToList(
 
 /** photo: la miniatura ya encuadrada, como data URL. */
 export async function savePhoto(itemId: string, photo: string) {
+  const before = (await getItem(itemId))?.foto ?? null
+  const stored = await uploadPhoto(photo)
   const { error } = await supabase
     .from('coleccion')
-    .update({ foto: photo })
+    .update({ foto: stored })
     .eq('id', itemId)
-  if (error) throw error
+  if (error) {
+    await removePhoto(stored)
+    throw error
+  }
+  await removePhoto(before)
   cache.refresh()
 }
 
@@ -285,6 +296,11 @@ export async function addMany(perfumeIds: string[]) {
 }
 
 export async function removeItem(id: string) {
-  const { error } = await supabase.from('coleccion').delete().eq('id', id)
+  const { data, error } = await supabase
+    .from('coleccion')
+    .delete()
+    .eq('id', id)
+    .select('foto')
   if (error) throw error
+  await removePhoto(data?.[0]?.foto ?? null)
 }

@@ -44,8 +44,57 @@ export const es = {
     usersTitle: 'Usuarios que cargan perfumes',
     errors: 'Errores de la app',
     noErrors: 'Sin errores anotados.',
-    errorInfo: (times: number, path: string, when: string) =>
-      `${times === 1 ? '1 vez' : `${times} veces`} · ${path} · ${when}`,
+    errorInfo: (times: number, screen: string, when: string) =>
+      `En ${screen} · ${times === 1 ? '1 vez' : `${times} veces`} · ${when}`,
+    technical: 'Ver detalle técnico',
+    errorKinds: {
+      connection: {
+        title: 'Falló la conexión',
+        help: 'Sin internet o un servicio que no respondió. Si es aislado, no hay que hacer nada.',
+      },
+      version: {
+        title: 'Versión vieja abierta',
+        help: 'La app se actualizó mientras estaba abierta. Se arregla al recargar.',
+      },
+      permission: {
+        title: 'Permiso denegado',
+        help: 'El usuario no dio permiso a la cámara o a las notificaciones.',
+      },
+      storage: {
+        title: 'Celular sin espacio',
+        help: 'No pudo guardar datos en el dispositivo.',
+      },
+      data: {
+        title: 'Datos con formato inesperado',
+        help: 'Algo llegó distinto a lo que la app espera. Conviene revisarlo.',
+      },
+      screen: {
+        title: 'Falló una pantalla',
+        help: 'Es un error del código. Conviene revisarlo.',
+      },
+      other: {
+        title: 'Error sin clasificar',
+        help: 'Mirá el detalle técnico.',
+      },
+    },
+    screens: {
+      '': 'Colección',
+      hoy: 'Hoy',
+      diario: 'Diario',
+      perfil: 'Perfil',
+      agregar: 'Agregar',
+      'agregar-varios': 'Agregar varios',
+      perfume: 'Perfume',
+      wishlist: 'Wishlist',
+      admin: 'Administrador',
+      avisos: 'Avisos',
+      atomizar: 'Dónde atomizar',
+      login: 'Iniciar sesión',
+      registro: 'Registro',
+      recuperar: 'Recuperar contraseña',
+      'cambiar-clave': 'Cambiar contraseña',
+      other: 'otra pantalla',
+    } as Record<string, string>,
     clearErrors: 'Borrar la lista',
     askClearErrors: '¿Borrar todos los errores anotados?',
     appeals: (count: number) => `Apelaciones por revisar: ${count}`,
@@ -212,7 +261,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si la app falla, se anota el error y la pantalla donde pasó, sin tu nombre ni correo. Para frenar robots usamos Cloudflare Turnstile en el inicio de sesión. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Cada miniatura tiene una dirección imposible de adivinar; quien la tuviera podría verla. Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si la app falla, se anota el error y la pantalla donde pasó, sin tu nombre ni correo. Para frenar robots usamos Cloudflare Turnstile en el inicio de sesión. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',

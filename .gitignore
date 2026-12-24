@@ -34,3 +34,9 @@ dist-ssr
 # Archivos temporales de la CLI de Supabase
 supabase/.temp/
 supabase/.branches/
+
+# Copias de seguridad (datos de personas) y salida de las pruebas
+backups/
+dist-e2e/
+test-results/
+playwright-report/
