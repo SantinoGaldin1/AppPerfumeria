@@ -3048,14 +3048,19 @@ body::before {
   position: absolute;
   top: -0.25rem;
   right: -0.25rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
   min-width: 1.25rem;
+  height: 1.25rem;
   padding: 0 var(--space-1);
   border-radius: var(--radius-full);
   background: var(--danger);
   color: var(--bg-primary);
   font-size: var(--fs-xs);
   font-weight: 700;
-  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 /* ---------- Avisos ---------- */

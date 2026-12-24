@@ -68,7 +68,6 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title ?? 'FragApp', {
       body: data.body,
-      icon: '/icons/icon-192.png',
       badge: '/icons/badge.png',
       vibrate: [80, 40, 80],
       data: { url: data.url ?? '/' },
