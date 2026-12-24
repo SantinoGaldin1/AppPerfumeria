@@ -96,8 +96,8 @@ export default {
       }
 
       const parts = [
-        pending && `${pending} perfumes por revisar`,
-        appeals && `${appeals} apelaciones`,
+        pending && `${pending} ${pending === 1 ? 'perfume' : 'perfumes'} por revisar`,
+        appeals && `${appeals} ${appeals === 1 ? 'apelación' : 'apelaciones'}`,
       ].filter(Boolean)
       if (
         parts.length &&

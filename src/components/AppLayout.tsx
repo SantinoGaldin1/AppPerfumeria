@@ -1,6 +1,6 @@
 import { CalendarDays, LibraryBig, NotebookPen, User } from 'lucide-react'
-import { Suspense, type CSSProperties } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { Suspense, useLayoutEffect, useRef, type CSSProperties } from 'react'
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { es } from '../i18n/es.ts'
 import { CollectionPage } from '../pages/CollectionPage.tsx'
 import { DiaryPage } from '../pages/DiaryPage.tsx'
@@ -9,6 +9,7 @@ import { TodayPage } from '../pages/TodayPage.tsx'
 import { AddMenu } from './AddMenu.tsx'
 import { Skeleton } from './Skeleton.tsx'
 import { Pager } from './Pager.tsx'
+import { rememberScroll } from './useScrollMemory.ts'
 
 // Las pantallas entre las que se desliza, en el mismo orden que la barra
 const SCREENS = [
@@ -23,6 +24,12 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const index = SCREENS.findIndex((screen) => screen.path === pathname)
   const isMain = index >= 0
+  const frame = useRef<HTMLDivElement>(null)
+  // POP: se llegó con "Volver", así que la pantalla vuelve a donde estaba
+  const back = useNavigationType() === 'POP'
+  useLayoutEffect(() => {
+    if (frame.current) return rememberScroll(frame.current, pathname, back)
+  }, [pathname, back])
   // Columna de la barra: después de la segunda pantalla está el "+"
   const slot = index > 1 ? index + 1 : index
 
@@ -33,7 +40,7 @@ export function AppLayout() {
       ) : (
         // El scroll queda adentro, igual que en las pantallas deslizables. Si se mueve
         // la página entera, el celular esconde sus barras y la nuestra se estira.
-        <div className="frame" key={pathname}>
+        <div className="frame" key={pathname} ref={frame}>
           {/* Este Suspense deja la barra puesta mientras baja la pantalla */}
           <Suspense fallback={<Skeleton />}>
             <Outlet />
@@ -43,7 +50,9 @@ export function AppLayout() {
       <nav
         className="bottom-nav"
         aria-label={es.nav.label}
-        style={isMain ? ({ '--slot': slot } as CSSProperties) : undefined}
+        // Fuera de las cuatro principales no se marca ninguna
+        data-slot={isMain ? slot : undefined}
+        style={{ '--slot': slot } as CSSProperties}
       >
         <NavLink to="/" end>
           <LibraryBig aria-hidden="true" />

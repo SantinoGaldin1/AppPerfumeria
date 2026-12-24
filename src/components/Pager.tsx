@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode, type TouchEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { swipeIndex } from '../lib/swipe.ts'
+import { rememberScroll } from './useScrollMemory.ts'
 
 export type Screen = { path: string; element: ReactNode }
 
@@ -25,6 +26,14 @@ export function Pager({ screens }: { screens: Screen[] }) {
   const show = (position: number, offset = 0) => {
     track.current!.style.transform = `translateX(calc(${-position * 100}% + ${offset}px))`
   }
+
+  // Al volver de otra pantalla, cada una queda donde se la había dejado
+  useLayoutEffect(() => {
+    const stops = [...track.current!.children].map((child, position) =>
+      rememberScroll(child as HTMLElement, screens[position].path, true),
+    )
+    return () => stops.forEach((stop) => stop())
+  }, [screens])
 
   useLayoutEffect(() => {
     // Solo se anima si se llegó deslizando: desde la barra es un salto directo

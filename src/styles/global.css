@@ -1209,7 +1209,7 @@ textarea {
 }
 
 /* En pantallas fuera de la barra no hay ninguna marcada */
-.bottom-nav:not([style])::after {
+.bottom-nav:not([data-slot])::after {
   display: none;
 }
 
