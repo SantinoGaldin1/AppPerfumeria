@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { AdminUsers } from '../components/AdminUsers.tsx'
 import { BackLink } from '../components/BackLink.tsx'
@@ -30,8 +31,6 @@ function Meter({ label, value, max, text }: MeterProps) {
   )
 }
 type MeterProps = { label: string; value: number; max: number; text: string }
-
-const PAGE = 8 // cuántos se ven antes de "Ver más"
 
 /** Una fila del catálogo: cerrada ocupa poco; al tocarla se corrige, aprueba o borra. */
 function Review({ perfume, checked, onCheck }: ReviewProps) {
@@ -171,16 +170,14 @@ type ReviewProps = { perfume: Pending; checked: boolean; onCheck: () => void }
 /** Lista por revisar: buscar, ver de a poco y aprobar varios juntos. */
 function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
   const [query, setQuery] = useState('')
-  const [shown, setShown] = useState(PAGE)
   const [chosen, setChosen] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
   const found = pending.filter((perfume) => matchesSearch(perfume, query))
-  const visible = found.slice(0, shown)
   // Solo cuentan los elegidos que siguen en la lista
   const selected = pending.filter((perfume) => chosen.includes(perfume.id))
-  const allChosen = visible.length > 0 && visible.every((p) => chosen.includes(p.id))
+  const allChosen = found.length > 0 && found.every((p) => chosen.includes(p.id))
 
   const toggle = (id: string) =>
     setChosen((ids) =>
@@ -201,10 +198,13 @@ function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
   }
 
   return (
-    <section className="card">
-      <h2>
-        {t.review} <span className="review__count">{total}</span>
-      </h2>
+    <details className="card admin__fold">
+      <summary>
+        <h2>
+          {t.review} <span className="review__count">{total}</span>
+        </h2>
+        <ChevronDown aria-hidden="true" />
+      </summary>
       {pending.length === 0 ? (
         <p>{t.nothingToReview}</p>
       ) : (
@@ -222,14 +222,14 @@ function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
               type="checkbox"
               checked={allChosen}
               onChange={() =>
-                setChosen(allChosen ? [] : visible.map((perfume) => perfume.id))
+                setChosen(allChosen ? [] : found.map((perfume) => perfume.id))
               }
             />
             {t.selectVisible}
           </label>
           {found.length === 0 && <p>{es.collection.noResults}</p>}
-          <ul>
-            {visible.map((perfume) => (
+          <ul className="admin__scroll">
+            {found.map((perfume) => (
               <Review
                 key={perfume.id}
                 perfume={perfume}
@@ -238,15 +238,6 @@ function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
               />
             ))}
           </ul>
-          {found.length > shown && (
-            <button
-              className="button-secondary"
-              type="button"
-              onClick={() => setShown(shown + PAGE)}
-            >
-              {t.more(found.length - shown)}
-            </button>
-          )}
           {selected.length > 0 && (
             <button
               className="button-primary review__bulk"
@@ -261,7 +252,7 @@ function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
           {total > pending.length && <p>{t.batch(pending.length)}</p>}
         </>
       )}
-    </section>
+    </details>
   )
 }
 

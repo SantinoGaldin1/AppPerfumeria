@@ -96,7 +96,7 @@ const userSchema = z.object({
   es_administrador: z.boolean(),
 })
 
-/** Hasta 20 usuarios, primero los que tienen perfumes sin revisar. */
+/** Hasta 50 usuarios, primero los que tienen perfumes sin revisar. */
 export async function listUsers(query: string) {
   const { data, error } = await supabase.rpc('admin_usuarios', {
     p_buscar: query.trim(),

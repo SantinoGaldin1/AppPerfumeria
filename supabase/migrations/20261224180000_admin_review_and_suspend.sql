@@ -144,7 +144,7 @@ begin
     where position(lower(p_buscar) in lower(u.email)) > 0
     group by u.id
     order by 4 desc, 3 desc, u.email
-    limit 20;
+    limit 50;
 end;
 $$;
 

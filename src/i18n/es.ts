@@ -57,8 +57,7 @@ export const es = {
     deleted: 'Borrado.',
     inUse: 'Alguien lo tiene guardado: no se borra. Podés corregirlo y aprobarlo.',
     select: (name: string) => `Elegir ${name}`,
-    selectVisible: 'Elegir todos los que se ven',
-    more: (left: number) => `Ver más (quedan ${left})`,
+    selectVisible: 'Elegir todos',
     approveMany: (count: number) => `Aprobar ${count}`,
     batch: (count: number) =>
       `Se muestran los ${count} más nuevos. Al aprobarlos aparecen los siguientes.`,

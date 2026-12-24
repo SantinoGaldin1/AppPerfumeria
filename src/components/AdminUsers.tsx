@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { es } from '../i18n/es.ts'
 import { listUsers, suspendUser } from '../services/admin.ts'
@@ -6,7 +7,7 @@ import { useLoad } from './useLoad.ts'
 
 const t = es.admin
 
-/** Usuarios: quién carga perfumes y suspender (o reactivar) a quien lo hace mal. */
+/** Lista desplegable de usuarios: quién carga perfumes y suspender (o reactivar) a quien lo hace mal. */
 export function AdminUsers() {
   const [query, setQuery] = useState('')
   const [failed, setFailed] = useState(false)
@@ -22,8 +23,11 @@ export function AdminUsers() {
   }
 
   return (
-    <section className="card">
-      <h2>{t.usersTitle}</h2>
+    <details className="card admin__fold">
+      <summary>
+        <h2>{t.usersTitle}</h2>
+        <ChevronDown aria-hidden="true" />
+      </summary>
       <input
         className="input"
         type="search"
@@ -33,7 +37,7 @@ export function AdminUsers() {
         onChange={(event) => setQuery(event.target.value)}
       />
       {(failed || users?.failed) && <p role="alert">{es.auth.errors.generic}</p>}
-      <ul>
+      <ul className="admin__scroll">
         {users?.data?.map((user) => (
           <li className="admin__user" key={user.id}>
             <span>
@@ -56,6 +60,6 @@ export function AdminUsers() {
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   )
 }

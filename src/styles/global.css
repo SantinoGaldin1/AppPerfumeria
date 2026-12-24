@@ -2855,12 +2855,6 @@ body::before {
   margin-top: var(--space-2);
 }
 
-/* "Aprobar N" queda a mano mientras se recorre la lista */
-.review__bulk {
-  position: sticky;
-  bottom: calc(var(--nav-height) + var(--space-4));
-}
-
 /* Podio de los más guardados */
 .admin ol.popular {
   list-style: none;
@@ -2968,4 +2962,59 @@ body::before {
   background: var(--accent-gold);
   color: var(--bg-primary);
   font-weight: 600;
+}
+
+/* Secciones plegables: cerradas ocupan una línea */
+.admin .admin__fold {
+  display: block;
+}
+
+.admin__fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin__fold[open] > summary {
+  margin-bottom: var(--space-2);
+}
+
+.admin__fold[open] > summary > svg {
+  rotate: 180deg;
+}
+
+.admin__fold > :not(summary) {
+  margin-bottom: var(--space-2);
+}
+
+.admin__fold > .input {
+  width: 100%;
+}
+
+/* Scroll propio: la lista no estira la pantalla. Cada fila conserva su alto */
+.admin ul.admin__scroll {
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: var(--space-1);
+}
+
+.admin__scroll > li {
+  flex-shrink: 0;
+}
+
+/* El borde suave se perdía sobre la fila: se usa uno claro */
+.admin label.chip {
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.admin label.chip:has(input:checked) {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold);
 }
