@@ -789,8 +789,10 @@ fieldset {
 }
 
 /* Como en una app: deslizar hacia abajo no recarga la página ni pierde la foto */
-body {
-  overscroll-behavior-y: contain;
+/* Deslizar hacia abajo no recarga la página, como en una app. Tiene que ir en html:
+   el navegador no lo toma del body */
+html {
+  overscroll-behavior-y: none;
 }
 
 /* ---------- Tarjetas deslizables de candidatos ---------- */
