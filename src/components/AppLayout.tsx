@@ -7,6 +7,7 @@ import { DiaryPage } from '../pages/DiaryPage.tsx'
 import { ProfilePage } from '../pages/ProfilePage.tsx'
 import { TodayPage } from '../pages/TodayPage.tsx'
 import { AddMenu } from './AddMenu.tsx'
+import { LimitNotice } from './LimitNotice.tsx'
 import { Skeleton } from './Skeleton.tsx'
 import { Pager } from './Pager.tsx'
 import { rememberScroll } from './useScrollMemory.ts'
@@ -72,6 +73,7 @@ export function AppLayout() {
           {es.nav.profile}
         </NavLink>
       </nav>
+      <LimitNotice />
     </>
   )
 }

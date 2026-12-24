@@ -3763,6 +3763,39 @@ body::before {
   font-size: var(--fs-xs);
 }
 
+/* ---------- Cartel de límite de IA ---------- */
+.limit .sheet__body {
+  align-items: center;
+  text-align: center;
+}
+
+.limit svg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--accent-gold);
+}
+
+.limit .button-primary {
+  align-self: stretch;
+}
+
+.limit__time {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: var(--space-3);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+.limit__time strong {
+  color: var(--accent-gold-light);
+  font-family: var(--font-title);
+  font-size: var(--fs-lg);
+}
+
 /* ---------- Preguntas frecuentes ---------- */
 .faq__lead {
   color: var(--text-secondary);

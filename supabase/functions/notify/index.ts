@@ -84,7 +84,9 @@ export default {
         await webpush.sendNotification(
           { endpoint: to.endpoint, keys: { p256dh: to.p256dh, auth: to.auth } },
           JSON.stringify({ title, body, url }),
-          { TTL: 3600 * 4 },
+          // urgencia alta: que llegue aunque el celular esté en reposo; si está sin
+          // internet, se intenta durante 12 horas
+          { TTL: 3600 * 12, urgency: 'high' },
         )
         return true
       } catch (error) {
