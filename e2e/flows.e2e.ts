@@ -53,7 +53,8 @@ test('en Combinar se busca, se eligen dos y Volver regresa a la lista', async ({
   await enterDemo(page)
   await page.getByRole('button', { name: 'Abrir acciones rápidas' }).click()
   await page.getByRole('button', { name: 'Combinar' }).click()
-  const search = page.getByRole('searchbox')
+  // El de Combinar: el de la colección puede seguir en pantalla mientras carga
+  const search = page.locator('.combine__search')
   await search.fill('khamrah')
   await expect(page.locator('.combine__row:has(small)')).toHaveCount(1)
   await page.locator('.combine__row:has(small)').click()
