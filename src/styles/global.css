@@ -2290,13 +2290,10 @@ a.card:active,
   height: 100dvh;
   max-height: 100dvh;
   margin: auto;
-  padding: env(safe-area-inset-top) var(--space-5) env(safe-area-inset-bottom);
+  padding: 0;
+  overflow: hidden;
   border: 0;
-  background: radial-gradient(
-    circle at 50% 35%,
-    var(--bg-elevated),
-    var(--bg-primary) 70%
-  );
+  background: var(--bg-primary);
   color: var(--text-primary);
   text-align: center;
 }
@@ -2309,37 +2306,69 @@ a.card:active,
   outline: none;
 }
 
-/* Marco fino dorado, como el de un frasco de lujo */
-.welcome::before {
-  content: '';
-  position: absolute;
-  inset: var(--space-3);
-  border: 1px solid var(--accent-gold);
-  border-radius: var(--radius-md);
-  opacity: 0.35;
-  pointer-events: none;
-  animation: welcome-fade 1.2s both;
-}
-
 .welcome__body {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   gap: var(--space-3);
-  min-height: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-4)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* Manchas de color que flotan. Son degradados, sin filtros: no traban el celular */
+.welcome__lights i {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--light), transparent);
+  animation:
+    welcome-fade 1.2s both,
+    welcome-float 9s ease-in-out infinite alternate;
+}
+
+.welcome__lights i:nth-child(1) {
+  --light: color-mix(in srgb, var(--accent-purple) 75%, transparent);
+
+  top: -6rem;
+  left: -9rem;
+}
+
+.welcome__lights i:nth-child(2) {
+  --light: color-mix(in srgb, var(--accent-gold) 45%, transparent);
+
+  right: -11rem;
+  bottom: 18%;
+  animation-delay:
+    0s,
+    -4s;
+}
+
+.welcome__lights i:nth-child(3) {
+  --light: color-mix(in srgb, var(--accent-purple-soft) 55%, transparent);
+
+  bottom: -9rem;
+  left: -7rem;
+  animation-delay:
+    0s,
+    -7s;
 }
 
 .welcome__bottle {
   flex: none;
   width: 8rem;
   overflow: visible;
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--accent-gold) 45%, transparent));
 }
 
 .welcome__glass {
-  fill: none;
+  fill: color-mix(in srgb, var(--text-primary) 5%, transparent);
   stroke: var(--accent-gold);
-  stroke-width: 4;
+  stroke-width: 3;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   animation: welcome-draw 0.8s ease-in-out both;
@@ -2347,7 +2376,9 @@ a.card:active,
 
 .welcome__liquid {
   fill: var(--accent-gold-light);
-  animation: welcome-rise 0.8s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation:
+    welcome-rise 0.8s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    welcome-wave 2.4s 1.3s ease-in-out infinite alternate;
 }
 
 .welcome__cap {
@@ -2355,28 +2386,56 @@ a.card:active,
   animation: welcome-drop 0.5s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
 }
 
+.welcome__shine {
+  stroke: var(--text-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: welcome-fade 0.6s 1.2s backwards;
+}
+
 .welcome__name {
   margin: 0;
   font-family: var(--font-title);
   font-size: 2.75rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   animation: welcome-reveal 0.6s 0.9s ease-out both;
 }
 
+.welcome__name span {
+  background: linear-gradient(160deg, var(--text-primary), var(--tone) 55%);
+  background-clip: text;
+  color: transparent;
+}
+
 .welcome__name span:first-child {
-  color: var(--accent-purple-soft);
+  --tone: var(--accent-purple-soft);
 }
 
 .welcome__name span:last-child {
-  color: var(--accent-gold);
+  --tone: var(--accent-gold);
 }
 
+/* Tarjeta de vidrio esmerilado */
 .welcome__intro {
   display: flex;
   flex-direction: column;
   align-self: stretch;
   gap: var(--space-3);
-  animation: welcome-up 0.6s 1.3s ease-out both;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
+  border-radius: var(--space-4);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--text-primary) 11%, transparent),
+    color-mix(in srgb, var(--text-primary) 3%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 1.5rem 3rem color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  animation: welcome-up 0.6s 1.2s ease-out both;
 }
 
 .welcome__intro h1 {
@@ -2388,26 +2447,84 @@ a.card:active,
 .welcome__intro ul {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--text-secondary);
   font-size: var(--fs-sm);
   text-align: left;
 }
 
+/* Los pasos entran de a uno */
 .welcome__intro li {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  animation: welcome-up 0.5s 1.45s ease-out both;
 }
 
-.welcome__intro svg {
+.welcome__intro li:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+.welcome__intro li:nth-child(3) {
+  animation-delay: 1.75s;
+}
+
+.welcome__intro li svg {
   flex: none;
-  width: var(--space-4);
-  height: var(--space-4);
-  color: var(--accent-gold);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  color: var(--accent-gold-light);
+}
+
+/* Botón con un destello que lo recorre cada tanto */
+.welcome__intro .button-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome__intro .button-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--text-primary) 75%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -100% 0;
+  animation: welcome-glint 3.2s 2.2s ease-in-out infinite;
+}
+
+/* Celulares bajitos: todo entra sin desplazar */
+@media (max-height: 640px) {
+  .welcome__bottle {
+    width: 4.5rem;
+  }
+
+  .welcome__name {
+    font-size: 2rem;
+  }
+
+  .welcome__body,
+  .welcome__intro,
+  .welcome__intro ul {
+    gap: var(--space-2);
+  }
+
+  .welcome__intro {
+    padding: var(--space-3);
+  }
+
+  .welcome__intro h1 {
+    font-size: var(--fs-lg);
+  }
 }
 
 .welcome--leaving {
@@ -2427,6 +2544,26 @@ a.card:active,
 @keyframes welcome-rise {
   from {
     translate: 0 60px;
+  }
+}
+
+@keyframes welcome-wave {
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes welcome-float {
+  to {
+    translate: 3rem 2rem;
+    scale: 1.15;
+  }
+}
+
+@keyframes welcome-glint {
+  40%,
+  100% {
+    translate: 100% 0;
   }
 }
 
@@ -2458,7 +2595,6 @@ a.card:active,
 @keyframes welcome-fade {
   from {
     opacity: 0;
-    scale: 1.06;
   }
 }
 
@@ -2472,7 +2608,7 @@ a.card:active,
 /* Quien pidió menos movimiento ve todo quieto */
 @media (prefers-reduced-motion: reduce) {
   .welcome *,
-  .welcome::before,
+  .welcome *::after,
   .editor__demo svg {
     animation: none;
   }
