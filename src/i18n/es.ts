@@ -167,6 +167,9 @@ export const es = {
     appealLimit: 'Ya enviaste varias apelaciones. Probá más adelante.',
   },
   push: {
+    empty:
+      'Todavía no tenés perfumes en tu colección. Las notificaciones empiezan a llegar cuando agregues el primero.',
+    addFirst: 'Agregar uno',
     title: 'Notificaciones',
     text: 'Un aviso por día en tu celular con tu recomendación.',
     adminTitle: 'Avisarme como administrador',

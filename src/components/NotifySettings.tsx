@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
+import { listCollection } from '../services/collection.ts'
 import { getPush, savePush, testPush, type Hours } from '../services/push.ts'
 import { TimePicker } from './TimePicker.tsx'
 import { useLoad } from './useLoad.ts'
@@ -10,6 +12,7 @@ const DEFAULT = 8 * 60 // las 8:00
 /** Interruptor y hora de las notificaciones: la diaria, o la del administrador. */
 export function NotifySettings({ admin }: { admin?: boolean }) {
   const loaded = useLoad(getPush)?.data
+  const items = useLoad(listCollection)?.data
   const [saved, setSaved] = useState<Hours>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -53,6 +56,12 @@ export function NotifySettings({ admin }: { admin?: boolean }) {
           </label>
           {value !== null && (
             <>
+              {/* La diaria recomienda un perfume: sin ninguno no llega */}
+              {!admin && items?.length === 0 && (
+                <p className="push__empty" role="status">
+                  {t.empty} <Link to="/agregar">{t.addFirst}</Link>
+                </p>
+              )}
               <div className="push__hour">
                 <span>{t.hour}</span>
                 <TimePicker value={value} disabled={busy} onChange={save} />

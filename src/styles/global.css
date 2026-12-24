@@ -3796,6 +3796,13 @@ body::before {
   font-size: var(--fs-lg);
 }
 
+.push__empty {
+  padding: var(--space-3);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  color: var(--accent-gold-light);
+}
+
 /* ---------- Opiniones y correcciones ---------- */
 .today__opinion {
   display: grid;

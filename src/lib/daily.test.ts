@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   dailyMessage,
-  GENERIC,
   type DailyData,
   type Owned,
 } from '../../supabase/functions/_shared/daily.ts'
@@ -36,8 +35,8 @@ describe('dailyMessage', () => {
     })
   })
 
-  it('sin perfumes manda el mensaje de siempre', () => {
-    expect(dailyMessage({ ...data, items: [] })).toEqual(GENERIC)
+  it('sin perfumes no manda nada', () => {
+    expect(dailyMessage({ ...data, items: [] })).toBeNull()
   })
 
   it('tiene en cuenta las correcciones propias', () => {
@@ -46,7 +45,7 @@ describe('dailyMessage', () => {
       { perfume_id: 'Pesado', intensidad: 'liviano', familias: ['citrica'] },
     ] as const
     const own = corrections.map((c) => ({ ...c, familias: [...c.familias] }))
-    expect(dailyMessage({ ...data, corrections: own }).useUrl).toBe('/hoy?usar=Pesado')
+    expect(dailyMessage({ ...data, corrections: own })!.useUrl).toBe('/hoy?usar=Pesado')
   })
 
   it('el domingo rescata uno que hace más de un mes que no se usa', () => {
@@ -55,8 +54,8 @@ describe('dailyMessage', () => {
       local: { date: '2026-12-20', minutes: 600 },
       uses: [{ perfume_id: 'Fresco', fecha: '2026-12-18' }],
     }
-    expect(dailyMessage(sunday).body).toContain('Pesado')
-    expect(dailyMessage({ ...sunday, uses: [] }).title).toContain('Hoy')
+    expect(dailyMessage(sunday)!.body).toContain('Pesado')
+    expect(dailyMessage({ ...sunday, uses: [] })!.title).toContain('Hoy')
   })
 })
 
