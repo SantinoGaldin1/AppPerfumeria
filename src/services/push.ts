@@ -83,7 +83,6 @@ export async function testPush(title: string, body: string) {
   if (!worker || Notification.permission !== 'granted') return false
   await worker.showNotification(title, {
     body,
-    icon: '/icons/icon-192.png',
     badge: '/icons/badge.png',
   })
   return true
