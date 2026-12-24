@@ -1,140 +1,185 @@
-# FragApp — Qué perfume usar hoy
+<div align="center">
 
-Aplicación web para que quien tiene varios perfumes sepa **cuál usar cada día**. Sacás una
-foto de tus frascos, la app arma tu colección y te recomienda uno según el clima y la
-ocasión.
+<img src="src/assets/logo.webp" width="300" alt="FragApp">
 
-**Demo:** https://fragapp.pages.dev (botón **"Probar sin cuenta"**, no hace falta registrarse)
+### ¿Qué perfume me pongo hoy?
 
-| Bienvenida | Colección | Hoy | Agregar varios | Diario |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/bienvenida.jpg" width="150" alt="Pantalla de bienvenida"> | <img src="docs/screenshots/coleccion.jpg" width="150" alt="Colección de perfumes"> | <img src="docs/screenshots/hoy.jpg" width="150" alt="Recomendación del día"> | <img src="docs/screenshots/agregar-varios.jpg" width="150" alt="Carga de varios perfumes"> | <img src="docs/screenshots/diario.jpg" width="150" alt="Diario de uso con calendario"> |
+Sacale una foto a tus frascos y FragApp arma tu colección, elige cuál usar según el clima y
+la ocasión, y te enseña a combinarlos.
 
-## El problema que resuelve
+[![CI](https://github.com/SantinoGaldin1/AppPerfumeria/actions/workflows/ci.yml/badge.svg)](https://github.com/SantinoGaldin1/AppPerfumeria/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React_19-20232a?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-1c1c1c?logo=supabase)
+![PWA](https://img.shields.io/badge/PWA-instalable-6d3fc0)
 
-Con varios perfumes en el estante, se termina usando siempre el mismo, o uno pesado un día
-de calor. Y las apps de fragancias suelen ignorar las marcas nacionales o poco conocidas.
-FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un criterio claro.
+## [▶ Probar la demo](https://fragapp.pages.dev)
+
+Tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de tu equipo.
+
+</div>
+
+<div align="center">
+
+| Bienvenida | Tu colección | Recomendación del día | Combinar |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/bienvenida.jpg" width="200" alt="Pantalla de bienvenida"> | <img src="docs/screenshots/coleccion.jpg" width="200" alt="Colección de perfumes con filtros por familia"> | <img src="docs/screenshots/hoy.jpg" width="200" alt="Perfume recomendado según el clima"> | <img src="docs/screenshots/combinar.jpg" width="200" alt="Resultado de combinar dos perfumes"> |
+| **Dónde atomizar** | **Diario** | **Carga rápida** | **Perfil** |
+| <img src="docs/screenshots/atomizar.jpg" width="200" alt="Silueta 3D con las zonas marcadas"> | <img src="docs/screenshots/diario.jpg" width="200" alt="Calendario con los perfumes usados"> | <img src="docs/screenshots/agregar-varios.jpg" width="200" alt="Agregar varios perfumes de una vez"> | <img src="docs/screenshots/perfil.jpg" width="200" alt="Perfil con estadísticas"> |
+
+</div>
+
+## El problema
+
+Con varios perfumes en el estante se termina usando siempre el mismo, o uno pesado un día de
+calor. Además, muchas apps de fragancias dejan afuera las marcas nacionales o poco conocidas.
+FragApp ordena tu colección, incluidos esos perfumes, y elige por vos con un criterio que se
+puede explicar.
 
 ## Qué hace
 
-- **Cargar la colección** eligiendo del catálogo, con una foto de varios frascos o de a uno
-  (la IA lee la etiqueta; si no está en el catálogo, propone candidatos).
-- **Recomendar cada día** según clima, hora y ocasión, con cuántas veces atomizar y dónde
-  (silueta 3D propia), y **combinar dos perfumes**.
-- **Wishlist** y **Diario** con calendario; lo usado hace poco baja en el orden.
-- **Quitar el fondo** de las fotos en el propio teléfono.
-- **Avisos** y notificación diaria al celular.
-- **Panel de administrador:** catálogo por revisar, usuarios, apelaciones y errores.
-- **Modo demo** sin cuenta, con datos de ejemplo que no salen del dispositivo.
+| | |
+| --- | --- |
+| 📷 **Carga con foto** | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
+| ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar. |
+| 🧪 **Combinar** | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar. |
+| 🧍 **Dónde atomizar** | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías. |
+| 🗓️ **Diario y Wishlist** | Calendario de uso y lista de los que querés comprar. |
+| ✂️ **Quitar fondo** | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte. |
+| 🔔 **Avisos** | Campanita y notificación diaria al celular. |
+| 🛠️ **Administración** | Catálogo por revisar, usuarios, suspensiones, apelaciones y errores. |
 
-La recomendación sale de **reglas propias**, no de la IA: es predecible, se puede testear y
-no gasta cuota.
+## Cómo decide
 
-## Instalar en el celular
+La IA **solo lee etiquetas**. Las recomendaciones salen de reglas propias: son predecibles,
+tienen pruebas automáticas y no gastan cuota.
 
-Abrí la web publicada y elegí **"Agregar a pantalla de inicio"** (en iPhone, desde
-"Compartir"). Queda como una app, a pantalla completa.
+| Situación | Qué prioriza |
+| --- | --- |
+| Calor (24 °C o más) | Intensidad liviana; cítricos, acuáticos y frescos |
+| Frío (15 °C o menos) | Intensidad media o pesada; ámbar, amaderados y gourmand |
+| Noche o cita | Sube la intensidad |
+| Usado en los últimos 3 días | Baja en el orden, para variar |
+| Al combinar | El más pesado de base; mejor si comparten acordes; nunca dos pesados y dulces |
 
-## Datos
-
-El catálogo inicial usa en parte la [Scento Perfume Database](https://www.scento.com/perfume-database),
-con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), traducida y adaptada.
-El resto de los perfumes se cargó a mano y crece con lo que suman los usuarios.
+El código está en [`src/lib/`](src/lib/), sin React.
 
 ## Arquitectura
 
-```
-Usuario (celular o PC)
-      │
-      ▼
-Frontend  ── React en Cloudflare Pages
-      │  HTTPS (sesión del usuario)
-      ▼
-Supabase
-      ├─► Auth        (cuentas y sesiones)
-      ├─► PostgreSQL  (perfiles, catálogo y colecciones, con RLS)
-      ├─► Storage     (fotos de la colección)
-      └─► Edge Functions ─► Gemini API  (lectura de fotos) y notificaciones
-
-Clima: Open-Meteo
+```mermaid
+flowchart LR
+    U([Celular o PC]) --> F["React + Vite<br/>Cloudflare Pages"]
+    F -->|sesión del usuario| A[Supabase Auth]
+    F -->|Row Level Security| DB[(PostgreSQL)]
+    F --> S[(Storage: fotos)]
+    F --> E[Edge Functions]
+    E -->|clave secreta| G[Gemini API]
+    C["pg_cron"] --> E
+    F --> W[Open-Meteo]
 ```
 
-- **Seguridad:** el frontend solo conoce la clave publicable. Las políticas **Row Level
-  Security** hacen que cada usuario acceda únicamente a lo suyo; las claves secretas viven
-  solo en el backend.
-- **Interfaz separada de la lógica:** reglas en `src/lib/` y servicios en `src/services/`,
-  para reutilizarlos en la futura app móvil.
-- **Todo gratuito:** solo herramientas con plan gratuito.
-
-## Tecnologías
-
-| Capa | Herramienta |
+| Capa | Herramientas |
 | --- | --- |
-| Frontend | [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/), [React Router](https://reactrouter.com/) y [Zod](https://zod.dev/) |
-| Base de datos y login | [PostgreSQL](https://www.postgresql.org/) y Auth en [Supabase](https://supabase.com/) |
-| Hosting | [Cloudflare Pages](https://pages.cloudflare.com/) |
-| IA | [Gemini API](https://ai.google.dev/), desde Supabase Edge Functions |
-| Clima | [Open-Meteo](https://open-meteo.com/) |
-| Calidad | [Vitest](https://vitest.dev/), [Playwright](https://playwright.dev/), [ESLint](https://eslint.org/) y [Prettier](https://prettier.io/) |
-| CI/CD | [GitHub Actions](https://github.com/features/actions), Dependabot y deploy automático |
+| Frontend | React 19, TypeScript estricto, Vite, React Router, Zod, CSS propio con tokens |
+| Backend | Supabase: PostgreSQL, Auth (email y Google), Storage y Edge Functions |
+| IA | Gemini API (lectura de etiquetas) y MediaPipe (recorte en el dispositivo) |
+| Clima | Open-Meteo |
+| Calidad | Vitest, Playwright, ESLint, Prettier, GitHub Actions y Dependabot |
+| Hosting | Cloudflare Pages, con despliegue automático desde `main` |
 
-## Estructura del repositorio
+## Desafíos resueltos
 
-```
-src/        Aplicación: pantallas, componentes, reglas, servicios, estilos y textos.
-supabase/   Migraciones SQL: tablas, permisos y políticas.
-docs/       Decisiones técnicas, capturas y wireframes.
-e2e/        Pruebas de punta a punta.
-scripts/    Copia de seguridad y claves de notificaciones.
-public/     Archivos estáticos (ícono).
-.github/    Workflow de CI y configuración de Dependabot.
-```
+- **Una clave de IA que no se puede exponer.** El navegador nunca la ve: llama a una Edge
+  Function que valida la sesión, el tamaño de la imagen y el cupo diario de cada usuario, y
+  revisa la respuesta del modelo antes de usarla.
+- **Un catálogo compartido que escriben los usuarios.** Se normalizan marca y nombre para no
+  duplicar, lo estimado por la IA queda marcado "sin verificar" y un administrador lo revisa.
+- **Demo sin cuenta y sin ensuciar la base.** La misma app corre contra un servidor simulado
+  en el dispositivo, que además sirve para las pruebas de punta a punta.
+- **Que ande en celulares chicos.** Pantallas revisadas desde 320 px de ancho.
+- **Todo con planes gratuitos.** Cada decisión, con su motivo, está en
+  [`docs/decisions/`](docs/decisions/).
 
-## Cómo ejecutarlo
+## Seguridad y calidad
+
+- **Row Level Security** en las tablas: cada usuario accede solo a lo suyo. El frontend
+  conoce únicamente la clave publicable.
+- Content Security Policy y cabeceras de seguridad, CAPTCHA en las cuentas y límites de uso
+  validados en el backend.
+- Privacidad, términos y **eliminar la cuenta** con todos sus datos.
+- Pruebas de la lógica (Vitest) y de punta a punta (Playwright) en cada pull request, junto
+  con lint, formato, tipos, build y `npm audit`.
+
+## Instalar en el celular
+
+Abrí [la app](https://fragapp.pages.dev) y elegí **"Agregar a pantalla de inicio"** (en
+iPhone, desde "Compartir"). Queda a pantalla completa, como una app.
+
+## Ejecutarlo localmente
 
 Requiere Node 24 y un proyecto de Supabase.
 
-1. `npm install`
-2. Copiá `.env.example` como `.env.local` y completá la URL y la clave publicable.
-3. Aplicá la base de datos:
+```bash
+npm install
+cp .env.example .env.local      # completar la URL y la clave publicable
+npx supabase login
+npx supabase link --project-ref <id-del-proyecto>
+npx supabase db push --remote
+npm run dev
+```
 
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref <id-del-proyecto>
-   npx supabase db push --remote
-   ```
+En Supabase, **Authentication → URL Configuration**, agregar `http://localhost:5173/**`.
 
-4. En Supabase, **Authentication → URL Configuration**, agregá `http://localhost:5173/**`
-   a las URLs de redirección.
-5. Para la lectura de fotos, cargá una clave de
-   [Google AI Studio](https://aistudio.google.com/apikey) como secreto y publicá la función:
+<details>
+<summary>Funciones de backend (IA, eliminar cuenta y notificaciones)</summary>
 
-   ```bash
-   npx supabase secrets set GEMINI_API_KEY=<tu-clave>
-   npx supabase functions deploy read-label --use-api
-   ```
+```bash
+npx supabase secrets set GEMINI_API_KEY=<tu-clave>   # de Google AI Studio
+npx supabase functions deploy read-label --use-api
+npx supabase functions deploy delete-account --use-api
+npx supabase functions deploy notify --use-api --no-verify-jwt
+```
 
-6. `npm run dev`
+Las notificaciones además necesitan claves VAPID y una tarea programada: ver
+[`docs/decisions/0010-notifications.md`](docs/decisions/0010-notifications.md).
 
-Antes de subir cambios: `npm run lint`, `npm run format:check`, `npm test`, `npm run build` y
-`npm run test:e2e` (usa el Edge o Chrome instalado). `npm run backup` guarda una copia de la
-base en `backups/`.
+</details>
 
-Los cambios llegan primero a `dev`; `main` es lo publicado, con las variables `VITE_*`
-cargadas en Cloudflare Pages. El motivo de cada decisión está en
-[`docs/decisions/`](docs/decisions/).
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo (`/dev/phone.html` la muestra dentro de un celular) |
+| `npm test` / `npm run test:e2e` | Pruebas unitarias / de punta a punta |
+| `npm run lint` / `npm run typecheck` | Calidad del código |
+| `npm run build` | Build de producción |
+| `npm run backup` | Copia de la base en `backups/` |
 
-## Estado y hoja de ruta
+```
+src/        pantallas, componentes, reglas (lib/), servicios, estilos y textos
+supabase/   migraciones SQL, Edge Functions y plantillas de correo
+e2e/        pruebas de punta a punta
+docs/       decisiones técnicas, capturas y wireframes
+```
 
-- [x] Cuentas (email y Google), privacidad y eliminar cuenta
-- [x] Colección, identificación por foto y búsqueda con IA
+## Hoja de ruta
+
+- [x] Cuentas, colección e identificación por foto
 - [x] Clima, recomendación diaria y combinaciones
 - [x] Notificaciones, administrador y modo demo
 - [ ] App para Android (APK)
 - [ ] Video de la demo
 
+## Créditos
+
+El catálogo inicial usa en parte la
+[Scento Perfume Database](https://www.scento.com/perfume-database), con licencia
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), traducida y adaptada. Datos del
+clima de [Open-Meteo](https://open-meteo.com/).
+
 ---
+
+<div align="center">
 
 Proyecto de portfolio de [SantinoGaldin1](https://github.com/SantinoGaldin1). Código público
 para consulta; todos los derechos reservados.
+
+</div>

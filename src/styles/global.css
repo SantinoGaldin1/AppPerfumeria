@@ -3667,6 +3667,51 @@ body::before {
   }
 }
 
+/* Celulares muy bajos (320×568, 360×640): el logo dice dónde estás y los enlaces
+   van más juntos, para que no haya que desplazar */
+@media (max-height: 680px) {
+  .auth {
+    gap: var(--space-1);
+  }
+
+  .auth__logo {
+    width: 6.5rem;
+  }
+
+  /* Sigue estando para los lectores de pantalla */
+  .auth h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .auth__card {
+    padding: var(--space-2);
+  }
+
+  .auth__legal {
+    font-size: var(--fs-xs);
+  }
+
+  .auth nav a {
+    min-height: 32px;
+    font-size: var(--fs-xs);
+  }
+}
+
+/* El CAPTCHA mide 300 px como mínimo: en pantallas angostas se achica */
+@media (max-width: 360px) {
+  .auth__card {
+    padding-inline: var(--space-2);
+  }
+
+  .captcha {
+    zoom: 0.9;
+  }
+}
+
 /* Un error, en palabras */
 .error-item {
   display: flex;
