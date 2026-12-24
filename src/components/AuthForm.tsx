@@ -49,31 +49,33 @@ export function AuthForm<T>(props: Props<T>) {
     <main className="auth">
       <img className="auth__logo" src={logo} alt={es.appName} width={600} height={237} />
       <h1>{props.title}</h1>
-      {/* noValidate: los mensajes los ponemos nosotros, en español */}
-      <form onSubmit={handleSubmit} noValidate>
-        {props.fields.map((field) => (
-          <label key={field.name}>
-            {field.label}
-            <input
-              name={field.name}
-              type={field.name}
-              autoComplete={field.autoComplete}
-              required
-            />
-          </label>
-        ))}
-        {result.error && (
-          <p className="auth__error" role="alert">
-            {result.error}
-          </p>
-        )}
-        {result.success && <p role="status">{result.success}</p>}
-        <button className="button-primary" type="submit" disabled={sending}>
-          {sending ? es.auth.loading : props.submitLabel}
-        </button>
-      </form>
-      {props.extra}
-      <nav>{props.children}</nav>
+      <div className="auth__card">
+        {/* noValidate: los mensajes los ponemos nosotros, en español */}
+        <form onSubmit={handleSubmit} noValidate>
+          {props.fields.map((field) => (
+            <label key={field.name}>
+              {field.label}
+              <input
+                name={field.name}
+                type={field.name}
+                autoComplete={field.autoComplete}
+                required
+              />
+            </label>
+          ))}
+          {result.error && (
+            <p className="auth__error" role="alert">
+              {result.error}
+            </p>
+          )}
+          {result.success && <p role="status">{result.success}</p>}
+          <button className="button-primary" type="submit" disabled={sending}>
+            {sending ? es.auth.loading : props.submitLabel}
+          </button>
+        </form>
+        {props.extra}
+        <nav>{props.children}</nav>
+      </div>
     </main>
   )
 }

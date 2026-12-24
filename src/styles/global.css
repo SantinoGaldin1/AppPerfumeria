@@ -2618,3 +2618,74 @@ a.card:active,
 .detail__header :is(h1, h2) {
   font-size: min(var(--fs-xl), 7vw);
 }
+
+/* ---------- Estilo de la bienvenida dentro de la app ---------- */
+
+/* Dos luces tenues y quietas detrás de todo: dan continuidad sin gastar batería */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 0 0,
+      color-mix(in srgb, var(--accent-purple) 30%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 65%,
+      color-mix(in srgb, var(--accent-gold) 12%, transparent),
+      transparent 45%
+    );
+  pointer-events: none;
+}
+
+/* Vidrio esmerilado: se trasluce lo que pasa por detrás */
+.bottom-nav::before {
+  background: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+.sheet {
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.sheet::backdrop {
+  opacity: 0.6;
+}
+
+/* Cuenta: el formulario en una tarjeta de vidrio */
+.auth__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+  border-radius: var(--space-4);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--text-primary) 9%, transparent),
+    color-mix(in srgb, var(--text-primary) 2%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 16%, transparent),
+    0 1.5rem 3rem color-mix(in srgb, var(--bg-primary) 70%, transparent);
+}
+
+.auth input {
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  border-color: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+/* La recomendación es la protagonista de Hoy */
+.today__pick {
+  border-color: color-mix(in srgb, var(--accent-gold) 70%, transparent);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent-gold) 14%, var(--bg-card)),
+    var(--bg-card) 55%
+  );
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent-gold) 22%, transparent);
+}
