@@ -3946,6 +3946,11 @@ body::before {
   color: var(--accent-gold);
 }
 
+.combine__search {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
 .combine__help summary {
   min-height: 24px;
   cursor: pointer;

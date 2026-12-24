@@ -1,6 +1,6 @@
 import { ArrowDown, Plus, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
@@ -8,7 +8,7 @@ import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { bestPairs, rateLayering, type Rating } from '../lib/layering.ts'
-import { formatAccords } from '../lib/perfume.ts'
+import { formatAccords, matchesSearch } from '../lib/perfume.ts'
 import { climateOf } from '../lib/recommendation.ts'
 import { layeringSprays } from '../lib/sprays.ts'
 import { listCollection, type CollectionItem } from '../services/collection.ts'
@@ -45,14 +45,27 @@ export function CombinePage() {
   const state = useLoad(loadCombine)
   const [params, setParams] = useSearchParams()
   const [active, setActive] = useState(0) // qué lugar se está eligiendo
+  const [query, setQuery] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
   const items = state?.data?.items ?? []
   // La elección vive en la dirección: al volver desde otra pantalla se conserva
   const picks = ['a', 'b'].map((key) => items.find((i) => i.id === params.get(key)))
   const [first, second] = picks
   const rating = first && second && rateLayering(first, second, perfumeOf)
 
+  // Salir de la lista suma un paso al historial (así "Volver" regresa a ella);
+  // los cambios siguientes lo reemplazan
   function choose(a?: string, b?: string) {
-    setParams({ ...(a && { a }), ...(b && { b }) }, { replace: true })
+    const fromList = !params.size || !!location.state?.fromList
+    if (!a && !b && location.state?.fromList) void navigate(-1)
+    else
+      setParams(
+        { ...(a && { a }), ...(b && { b }) },
+        { replace: params.size > 0, state: { fromList } },
+      )
+    setQuery('')
+    window.scrollTo(0, 0)
   }
 
   function pick(item: CollectionItem) {
@@ -71,7 +84,9 @@ export function CombinePage() {
   // Con uno elegido, los demás salen ordenados del que mejor combina al peor
   const chosen = first ?? second
   const options = items
-    .filter((item) => item !== first && item !== second)
+    .filter(
+      (item) => item !== first && item !== second && matchesSearch(item.perfumes, query),
+    )
     .map((item) => ({
       item,
       rating: chosen && rateLayering(chosen, item, perfumeOf),
@@ -164,6 +179,15 @@ export function CombinePage() {
               )}
               <section>
                 <h2>{chosen ? t.pickSecond : t.pickFirst}</h2>
+                <input
+                  className="input combine__search"
+                  type="search"
+                  aria-label={es.collection.search}
+                  placeholder={es.collection.search}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+                {options.length === 0 && <p>{es.collection.noResults}</p>}
                 <ul className="combine__list">
                   {options.map(({ item, rating }) => (
                     <li key={item.id}>
