@@ -67,8 +67,9 @@ function forgotten(data: DailyData) {
     .sort((a, b) => a.since - b.since)[0]?.item
 }
 
-export function dailyMessage(data: DailyData): Message {
-  if (!data.items.length) return GENERIC
+export function dailyMessage(data: DailyData): Message | null {
+  // Sin perfumes no hay nada que recomendar: no se manda nada
+  if (!data.items.length) return null
   const today = dayNumber(data.local.date)
 
   // Los domingos, en vez de la recomendación, se rescata uno olvidado

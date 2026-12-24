@@ -188,9 +188,11 @@ export default {
       }
 
       if (isDue(item.minuto, item.ultimo, local)) {
-        const message: Message = await daily(item.usuario_id, local)
-        const { title, body, url, useUrl } = message
-        if (await send(item, title, body, url, useUrl)) await mark('ultimo')
+        const message: Message | null = await daily(item.usuario_id, local)
+        if (message) {
+          const { title, body, url, useUrl } = message
+          if (await send(item, title, body, url, useUrl)) await mark('ultimo')
+        }
       }
 
       const parts = [

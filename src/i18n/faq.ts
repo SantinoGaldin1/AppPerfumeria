@@ -106,7 +106,7 @@ export const faq = [
       ],
       [
         '¿Qué dice la notificación?',
-        'El perfume recomendado del día, con un botón "Lo usé". Los domingos puede recordarte uno que hace más de un mes que no usás.',
+        'El perfume recomendado del día (si tenés alguno cargado), con un botón "Lo usé". Los domingos puede recordarte uno que hace más de un mes que no usás.',
       ],
       ['¿Cómo pongo mi ciudad?', 'En Perfil, en "Tu ubicación". No usamos el GPS.'],
       [
