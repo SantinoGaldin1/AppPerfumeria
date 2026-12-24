@@ -33,7 +33,8 @@
 - Publicado: pantalla "Combinar" (`/combinar`), tercer botón del "+".
 - Aplicada la migración de Storage y publicada `delete-account`.
 - Publicado: README y capturas nuevas, y login sin scroll en celulares bajos.
-- Sigue: APK en PWABuilder y `public/.well-known/assetlinks.json`.
+- APK generada con PWABuilder (`dev.pages.fragapp`), publicada en Releases de GitHub. La
+  clave de firma la guarda el autor fuera del repositorio. Falta probarla en el celular.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
