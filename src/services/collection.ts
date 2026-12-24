@@ -167,13 +167,23 @@ async function findOrCreatePerfume(
 /** Dónde se guarda un perfume: lo que tengo o lo que quiero comprar. */
 export type List = 'coleccion' | 'deseados'
 
+/** La base rechaza los cambios al catálogo de una cuenta suspendida. */
+const isSuspended = (error: unknown) =>
+  String((error as { message?: string })?.message).includes('cuenta_suspendida')
+
 export async function addPerfume(
   values: PerfumeValues,
   source: Source,
   list: List = 'coleccion',
   photo = '',
 ): Promise<string | null> {
-  const perfumeId = await findOrCreatePerfume(values, source)
+  let perfumeId: string
+  try {
+    perfumeId = await findOrCreatePerfume(values, source)
+  } catch (error) {
+    if (isSuspended(error)) return errors.suspended
+    throw error
+  }
   return addToList(perfumeId, values.nota_personal, list, photo)
 }
 
@@ -247,6 +257,7 @@ export async function updateItem(
       .eq('id', item.perfumes.id)
       .select('id')
     if (error?.code === DUPLICATE) return errors.duplicateInCatalog
+    if (error && isSuspended(error)) return errors.suspended
     if (error) throw error
     // La base no lo deja cambiar si otra persona ya lo tiene
     locked = data.length === 0

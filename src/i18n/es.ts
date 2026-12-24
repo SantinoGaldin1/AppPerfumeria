@@ -41,6 +41,16 @@ export const es = {
     savedBy: (count: number, concentration: string) =>
       `${concentration ? `${concentration} · ` : ''}Lo tienen ${count}`,
     approve: 'Aprobar',
+    usersTitle: 'Usuarios que cargan perfumes',
+    searchUser: 'Buscar por correo',
+    loaded: (total: number, pending: number) => `Cargó ${total} · ${pending} sin revisar`,
+    loadedBy: (email: string) => `Lo cargó ${email}`,
+    suspended: 'Suspendido',
+    suspend: 'Suspender',
+    restore: 'Reactivar',
+    askSuspend:
+      '¿Suspender esta cuenta? No podrá crear ni cambiar perfumes ni usar la IA. Se puede deshacer.',
+    askRestore: '¿Reactivar esta cuenta?',
     delete: 'Borrar',
     confirmDelete: '¿Borrar este perfume del catálogo?',
     approved: 'Aprobado.',
@@ -127,7 +137,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El panel de administración muestra totales y el catálogo compartido, no tus fotos, notas ni Diario. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -283,6 +293,7 @@ export const es = {
     style: (family: string) => `Tu estilo: ${family}`,
     viewTitle: 'En tu colección ver',
     photos: 'Mis fotos',
+    askSignOut: '¿Querés cerrar sesión?',
     drawings: 'Frascos dibujados',
   },
   diary: {
@@ -481,6 +492,8 @@ export const es = {
       tooLong: 'El texto es demasiado largo.',
       duplicateInWishlist: 'Ese perfume ya está en tu Wishlist.',
       duplicateInCollection: 'Ese perfume ya está en tu colección.',
+      suspended:
+        'Tu cuenta no puede crear ni cambiar perfumes del catálogo. Escribinos si es un error.',
       sharedPerfume:
         'Otra persona también usa este perfume: sus datos no se pueden cambiar. Tu nota sí se guardó.',
       duplicateInCatalog: 'Ya existe un perfume con esa marca, nombre y concentración.',
