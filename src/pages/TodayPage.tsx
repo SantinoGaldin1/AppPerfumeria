@@ -169,8 +169,6 @@ export function TodayPage() {
                   {t.reason(
                     climate ? t.climateWhy[climate] : t.noClimate,
                     family ? t.familyWhy[family] : '',
-                    t.intensityWhy[pick.perfumes.intensidad],
-                    t.occasionWhy[occasion],
                   )}
                 </p>
                 <p>

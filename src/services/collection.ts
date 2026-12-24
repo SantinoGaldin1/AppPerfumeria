@@ -66,9 +66,10 @@ export async function getItem(id: string): Promise<CollectionItem | null> {
 }
 
 /** Catálogo compartido por texto: cada palabra puede estar en la marca o en el nombre. */
-export async function searchCatalog(query: string): Promise<CatalogPerfume[]> {
+export async function searchCatalog(query: string, limit = 8): Promise<CatalogPerfume[]> {
   const words = searchWords(query)
-  if (!words.length) return []
+  // Sin texto solo tiene sentido para recorrer el catálogo (límite grande)
+  if (!words.length && limit <= 8) return []
   let request = supabase
     .from('perfumes')
     .select(
@@ -79,7 +80,10 @@ export async function searchCatalog(query: string): Promise<CatalogPerfume[]> {
       `marca_normalizada.ilike.%${word}%,nombre_normalizado.ilike.%${word}%`,
     )
   }
-  const { data, error } = await request.order('nombre_normalizado').limit(8)
+  const { data, error } = await request
+    .order('marca_normalizada')
+    .order('nombre_normalizado')
+    .limit(limit)
   if (error) throw error
   return z.array(itemSchema.shape.perfumes).parse(data)
 }
@@ -268,6 +272,16 @@ export async function updateItem(
     .eq('id', item.id)
   if (error) throw error
   return locked ? errors.sharedPerfume : null
+}
+
+/** Suma varios del catálogo a la colección; los que ya estaban se ignoran. */
+export async function addMany(perfumeIds: string[]) {
+  const { error } = await supabase.from('coleccion').upsert(
+    perfumeIds.map((id) => ({ perfume_id: id })),
+    { onConflict: 'usuario_id,perfume_id', ignoreDuplicates: true },
+  )
+  if (error) throw error
+  cache.refresh()
 }
 
 export async function removeItem(id: string) {

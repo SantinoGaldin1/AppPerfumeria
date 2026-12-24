@@ -40,7 +40,7 @@ export function AppLayout() {
       ) : (
         // El scroll queda adentro, igual que en las pantallas deslizables. Si se mueve
         // la página entera, el celular esconde sus barras y la nuestra se estira.
-        <div className="frame" key={pathname} ref={frame}>
+        <div className={back ? 'frame frame--back' : 'frame'} key={pathname} ref={frame}>
           {/* Este Suspense deja la barra puesta mientras baja la pantalla */}
           <Suspense fallback={<Skeleton />}>
             <Outlet />

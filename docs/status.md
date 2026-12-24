@@ -19,6 +19,10 @@
 - Publicado: avisos rediseñados con filtros y borrado, hora con minutos y push de
   apelaciones (migración `20261224230000_notify_minutes.sql` y función `notify`). Falta ver
   una notificación llegar al celular.
+- En `dev`, sin publicar: agregar varios (catálogo y foto), colección vacía nueva, registro
+  de errores, CAPTCHA (apagado sin clave), librerías en archivos aparte y transiciones.
+  Falta: `npx supabase db push --remote`, publicar `read-label` (desde `main`, 20 y 3) y la
+  clave de Turnstile. Pendiente de decidir: pruebas de flujos con Playwright.
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.

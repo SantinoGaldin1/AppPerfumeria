@@ -49,7 +49,7 @@ type Result<T> = { data: T; photo: string } | { error: string }
 const { errors } = es.photo
 
 /** Llama a la función de backend y traduce sus errores a mensajes. */
-async function invoke(body: { mode: 'label' | 'search' | 'name' }) {
+async function invoke(body: { mode: 'label' | 'search' | 'name' | 'multi' }) {
   const { data, error } = await supabase.functions.invoke('read-label', { body })
   if (!error) return { data: data as unknown }
 
@@ -58,7 +58,8 @@ async function invoke(body: { mode: 'label' | 'search' | 'name' }) {
       ? await error.context.json().catch(() => null)
       : null
   if (detail?.code === 'daily_limit') {
-    return { error: body.mode === 'label' ? errors.dailyLimit : errors.searchLimit }
+    const photo = body.mode === 'label' || body.mode === 'multi'
+    return { error: photo ? errors.dailyLimit : errors.searchLimit }
   }
   if (detail?.code === 'quota') return { error: errors.quota }
   if (detail?.code === 'demo') return { error: errors.demo }
@@ -66,7 +67,7 @@ async function invoke(body: { mode: 'label' | 'search' | 'name' }) {
 }
 
 /** Comprime la foto y se la manda al backend en el modo pedido. */
-async function ask(mode: 'label' | 'search', file: File) {
+async function ask(mode: 'label' | 'search' | 'multi', file: File) {
   let image: string
   try {
     image = await compressImage(file)
@@ -144,4 +145,18 @@ export async function searchPerfume(file: File): Promise<Result<Candidate[]>> {
   const candidates = toCandidates(result.data.candidatos)
   if (!candidates.length) return { error: errors.noCandidates }
   return { data: candidates, photo: await preparePhoto(response.image, result.data) }
+}
+
+/** Varios frascos en una foto. Cuenta como una sola lectura del día. */
+export async function readShelf(
+  file: File,
+): Promise<{ data: Candidate[] } | { error: string }> {
+  const response = await ask('multi', file)
+  if ('error' in response) return { error: response.error! }
+  const result = z
+    .object({ perfumes: z.array(z.object(perfumeFields)) })
+    .safeParse(response.data)
+  if (!result.success) return { error: errors.generic }
+  const found = toCandidates(result.data.perfumes)
+  return found.length ? { data: found } : { error: errors.noneFound }
 }

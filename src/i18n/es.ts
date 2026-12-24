@@ -42,6 +42,12 @@ export const es = {
       `${concentration ? `${concentration} · ` : ''}Lo tienen ${count}`,
     approve: 'Aprobar',
     usersTitle: 'Usuarios que cargan perfumes',
+    errors: 'Errores de la app',
+    noErrors: 'Sin errores anotados.',
+    errorInfo: (times: number, path: string, when: string) =>
+      `${times === 1 ? '1 vez' : `${times} veces`} · ${path} · ${when}`,
+    clearErrors: 'Borrar la lista',
+    askClearErrors: '¿Borrar todos los errores anotados?',
     appeals: (count: number) => `Apelaciones por revisar: ${count}`,
     accept: 'Levantar suspensión',
     reject: 'Rechazar',
@@ -114,6 +120,24 @@ export const es = {
     denied: 'No diste permiso. Activalo en los ajustes del navegador para este sitio.',
     failed: 'No se pudo activar. Probá de nuevo más tarde.',
   },
+  many: {
+    title: 'Agregar varios',
+    open: 'Agregar varios de una vez',
+    catalog: 'De la lista',
+    photo: 'Con una foto',
+    owned: 'Ya lo tenés',
+    add: (count: number) => (count === 1 ? 'Agregar 1' : `Agregar ${count}`),
+    notFound: 'No está en la lista. Podés cargarlo con foto desde “+”.',
+    photoTip:
+      'Poné los frascos en fila, con la etiqueta al frente. Con muchos puede equivocarse: revisá antes de agregar.',
+    reading: 'Buscando los frascos…',
+    detected: (count: number) => `Encontramos ${count}`,
+  },
+  crash: {
+    title: 'Algo falló',
+    text: 'Ya quedó anotado para arreglarlo.',
+    reload: 'Volver al inicio',
+  },
   welcome: {
     title: 'Tu colección, potenciada por IA',
     steps: [
@@ -150,6 +174,7 @@ export const es = {
     passwordChanged: 'Listo, tu contraseña se actualizó.',
     errors: {
       invalidEmail: 'Escribí un email válido.',
+      captcha: 'Completá la comprobación de que no sos un robot.',
       missingPassword: 'Escribí tu contraseña.',
       shortPassword: 'La contraseña necesita al menos 8 caracteres.',
       invalidCredentials: 'Email o contraseña incorrectos.',
@@ -187,7 +212,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El administrador ve tu correo, cuántos perfumes cargaste al catálogo compartido y puede suspender cuentas que lo usen mal; no ve tus fotos, notas ni Diario desde la app. Si la app falla, se anota el error y la pantalla donde pasó, sin tu nombre ni correo. Para frenar robots usamos Cloudflare Turnstile en el inicio de sesión. Si activás las notificaciones, guardamos la dirección que entrega tu navegador para enviarlas y tu zona horaria; se borra al desactivarlas o cerrar sesión. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -247,7 +272,7 @@ export const es = {
     layering: {
       title: 'Combinación sugerida',
       text: (baseSprays: number, base: string, topSprays: number, top: string) =>
-        `Primero ${times(baseSprays)} de ${base} en el pecho y la nuca. Esperá un minuto y sumá ${times(topSprays)} de ${top} en el cuello y las muñecas.`,
+        `${times(baseSprays)} de ${base} en pecho y nuca. Un minuto después, ${times(topSprays)} de ${top} en cuello y muñecas.`,
       shared: 'Comparten:',
     },
     occasionLabel: 'Ocasión',
@@ -275,9 +300,8 @@ export const es = {
       frio: 'Hace frío',
       templado: 'El día está templado',
     },
-    // El motivo junta tres cosas: el momento, el perfume y la ocasión elegida
-    reason: (climate: string, family: string, intensity: string, occasion: string) =>
-      `${climate}. ${family} ${intensity} ${occasion}`,
+    // Corto a propósito: el momento y por qué ese perfume
+    reason: (climate: string, family: string) => `${climate}. ${family}`,
     climateWhy: {
       calor: 'Hace calor, así que conviene algo que no sature',
       frio: 'Hace frío y los aromas proyectan menos: viene bien algo con cuerpo',
@@ -295,19 +319,6 @@ export const es = {
       amaderada: 'Las maderas le dan una presencia sobria y duradera.',
       ambar: 'El ámbar lo vuelve cálido, envolvente y de larga duración.',
       gourmand: 'Sus notas dulces son cálidas y muy recordables.',
-    },
-    intensityWhy: {
-      liviano: 'Es liviano: queda cerca de la piel.',
-      medio: 'Tiene una intensidad media: se nota sin imponerse.',
-      pesado: 'Es intenso: deja rastro y dura muchas horas.',
-    },
-    occasionWhy: {
-      diario: 'Para todos los días es una opción cómoda, que acompaña sin cansarte.',
-      trabajo:
-        'En el trabajo se comparte el aire, por eso buscamos algo prolijo que no moleste.',
-      salida: 'Para salir necesitás que se sienta aunque haya gente y movimiento.',
-      cita: 'En una cita se está cerca: importa más que invite a acercarse que la potencia.',
-      deporte: 'Haciendo deporte el cuerpo proyecta más, así que conviene algo fresco.',
     },
     presenceLabel: 'Cuánta presencia querés',
     presence: { tranquila: 'Actividad tranquila', presencia: 'Quiero presencia' },
@@ -437,8 +448,16 @@ export const es = {
     filters: 'Filtrar por familia',
     all: 'Todos',
     title: 'Mi colección',
-    emptyTitle: 'Tu colección está vacía',
-    emptyText: 'Cargá tu primer perfume para empezar.',
+    emptyTitle: 'Armá tu colección',
+    emptyText: '¿Cómo querés empezar?',
+    ways: {
+      catalog: {
+        title: 'Elegir de la lista',
+        text: 'Tildá los que tenés. Lo más rápido',
+      },
+      shelf: { title: 'Foto de varios', text: 'Varios frascos en una sola foto' },
+      single: { title: 'Uno por uno', text: 'Con foto o por nombre' },
+    },
     addFirst: 'Agregar perfume',
     search: 'Buscar por marca o nombre',
     noResults: 'Ningún perfume coincide con la búsqueda.',
@@ -483,6 +502,7 @@ export const es = {
       demo: 'La IA no está disponible en la demo. Creá una cuenta gratis para usarla.',
       notFound: 'No pudimos reconocer el perfume. Probá con otra foto o cargalo a mano.',
       noCandidates: 'La IA no encontró ningún candidato. Podés cargarlo a mano.',
+      noneFound: 'No pudimos reconocer ningún frasco. Probá con menos y más cerca.',
       searchLimit: 'Llegaste al límite de búsquedas por hoy. Podés cargarlo a mano.',
       dailyLimit: 'Llegaste al límite de fotos por hoy. Podés cargarlo a mano.',
       quota: 'La IA no está disponible por ahora. Podés cargarlo a mano.',

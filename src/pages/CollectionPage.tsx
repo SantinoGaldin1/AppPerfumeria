@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
-import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { DemoChip } from '../components/DemoChip.tsx'
+import { EmptyCollection } from '../components/EmptyCollection.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
@@ -36,16 +35,7 @@ export function CollectionPage() {
       {!state && <Skeleton kind="grid" />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
-      {items?.length === 0 && (
-        <div className="empty">
-          <BottleIllustration />
-          <h2>{t.emptyTitle}</h2>
-          <p>{t.emptyText}</p>
-          <Link className="button-primary" to="/agregar">
-            {t.addFirst}
-          </Link>
-        </div>
-      )}
+      {items?.length === 0 && <EmptyCollection />}
 
       {!!items?.length && (
         <>

@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { AdminAppeals } from '../components/AdminAppeals.tsx'
+import { AdminErrors } from '../components/AdminErrors.tsx'
 import { AdminUsers } from '../components/AdminUsers.tsx'
 import { BackLink } from '../components/BackLink.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
@@ -334,6 +335,8 @@ export function AdminPage() {
           {pending && <ReviewList pending={pending} total={data.sin_revisar} />}
 
           <AdminUsers />
+
+          <AdminErrors />
 
           {data.populares.length > 0 && (
             <section className="card">

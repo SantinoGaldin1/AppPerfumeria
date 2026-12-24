@@ -3,6 +3,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/global.css'
 import App from './App.tsx'
+import { watchErrors } from './services/errors.ts'
+
+watchErrors()
 
 // Tras publicar una versión nueva, los archivos viejos ya no existen: se recarga
 window.addEventListener('vite:preloadError', () => window.location.reload())
