@@ -9,6 +9,51 @@ export const es = {
   appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
   comingSoon: 'Muy pronto',
+  demo: {
+    enter: 'Probar sin cuenta',
+    chip: 'Modo demo: salir',
+  },
+  admin: {
+    title: 'Administrador',
+    attention: 'Para revisar',
+    allGood: 'Todo en orden.',
+    failed: 'No tenés acceso a este panel o no se pudo cargar.',
+    alerts: {
+      lecturas: 'Las lecturas de IA de hoy están cerca del tope.',
+      busquedas: 'Las búsquedas de IA de hoy están cerca del tope.',
+      base: 'La base de datos está cerca de llenar el plan gratuito.',
+      pendientes: 'Hay perfumes cargados sin revisar.',
+    },
+    users: 'Usuarios',
+    newUsers: 'Nuevos (7 días)',
+    activeUsers: 'Entraron (7 días)',
+    saved: 'Guardados',
+    catalog: 'En catálogo',
+    unreviewed: 'Sin revisar',
+    limits: 'Límites del plan gratuito',
+    reads: 'Lecturas de IA hoy',
+    searches: 'Búsquedas de IA hoy',
+    database: 'Base de datos',
+    pauseNote: 'Supabase pausa el proyecto gratuito si pasa una semana sin uso.',
+    popular: 'Los más guardados',
+    review: 'Catálogo por revisar',
+    nothingToReview: 'No hay nada para revisar.',
+    savedBy: (count: number, concentration: string) =>
+      `${concentration ? `${concentration} · ` : ''}Lo tienen ${count}`,
+    approve: 'Aprobar',
+    delete: 'Borrar',
+    confirmDelete: '¿Borrar este perfume del catálogo?',
+    approved: 'Aprobado.',
+    deleted: 'Borrado.',
+    inUse: 'Alguien lo tiene guardado: no se borra. Podés corregirlo y aprobarlo.',
+    select: (name: string) => `Elegir ${name}`,
+    selectVisible: 'Elegir todos los que se ven',
+    more: (left: number) => `Ver más (quedan ${left})`,
+    approveMany: (count: number) => `Aprobar ${count}`,
+    batch: (count: number) =>
+      `Se muestran los ${count} más nuevos. Al aprobarlos aparecen los siguientes.`,
+    savedTimes: (count: number) => (count === 1 ? '1 persona' : `${count} personas`),
+  },
   welcome: {
     title: 'Tu colección, potenciada por IA',
     steps: [
@@ -82,7 +127,7 @@ export const es = {
         },
         {
           heading: 'Las fotos de tus perfumes',
-          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
+          body: 'Cuando sacás una foto, se envía a Gemini (de Google) para leer la etiqueta. FragApp solo guarda una miniatura en tu colección (la podés cambiar, y se borra al quitar el perfume). Además, pero con el plan gratuito Google puede usar ese contenido para mejorar sus productos. No fotografíes personas ni datos personales. El panel de administración muestra totales y el catálogo compartido, no tus fotos, notas ni Diario. "Quitar fondo" se hace en tu teléfono: la foto no se envía; la primera vez se descarga de Google el programa que la recorta. Si buscás un perfume por nombre con IA, se le envía a Gemini el texto que escribiste.',
         },
         {
           heading: 'Tu ubicación',
@@ -374,6 +419,7 @@ export const es = {
     addAnyway: 'Es otra versión, cargarlo igual',
     errors: {
       badImage: 'No pudimos abrir esa imagen. Probá con otra.',
+      demo: 'La IA no está disponible en la demo. Creá una cuenta gratis para usarla.',
       notFound: 'No pudimos reconocer el perfume. Probá con otra foto o cargalo a mano.',
       noCandidates: 'La IA no encontró ningún candidato. Podés cargarlo a mano.',
       searchLimit: 'Llegaste al límite de búsquedas por hoy. Podés cargarlo a mano.',

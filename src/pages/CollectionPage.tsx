@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { DemoChip } from '../components/DemoChip.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
@@ -31,6 +32,7 @@ export function CollectionPage() {
   return (
     <main className="screen">
       <ScreenTitle title={t.title} />
+      <DemoChip />
       {!state && <Skeleton kind="grid" />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 

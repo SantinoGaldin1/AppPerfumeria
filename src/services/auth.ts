@@ -2,6 +2,7 @@
 // directo. Cada una devuelve el mensaje de error, o null si salió bien.
 import type { AuthError } from '@supabase/supabase-js'
 import { authErrorMessage } from '../lib/auth.ts'
+import { exitDemo, isDemo } from './demo.ts'
 import { supabase } from './supabase.ts'
 
 const toMessage = (error: AuthError | null) =>
@@ -45,6 +46,7 @@ export async function signInWithGoogle() {
 }
 
 export async function signOut() {
+  if (isDemo()) return exitDemo()
   await supabase.auth.signOut()
 }
 

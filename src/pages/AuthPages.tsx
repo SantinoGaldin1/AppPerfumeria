@@ -11,6 +11,7 @@ import {
   registerSchema,
 } from '../lib/auth.ts'
 import { sendPasswordRecovery, signIn, signUp, updatePassword } from '../services/auth.ts'
+import { enterDemo } from '../services/demo.ts'
 
 const t = es.auth
 
@@ -34,7 +35,14 @@ export function LoginPage() {
       submitLabel={t.loginButton}
       fields={[emailField, passwordField]}
       schema={loginSchema}
-      extra={<GoogleButton />}
+      extra={
+        <>
+          <GoogleButton />
+          <button className="button-secondary" type="button" onClick={enterDemo}>
+            {es.demo.enter}
+          </button>
+        </>
+      }
       onSubmit={async ({ email, password }) => ({
         error: await signIn(email, password),
       })}

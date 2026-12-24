@@ -2693,3 +2693,220 @@ body::before {
   );
   box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent-gold) 22%, transparent);
 }
+
+/* ---------- Modo demo ---------- */
+
+.demo-chip {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px dashed var(--accent-gold);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--accent-gold-light);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.demo-chip svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+/* ---------- Panel de administrador ---------- */
+
+.admin ul,
+.admin ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.admin ul {
+  list-style: none;
+}
+
+.admin ul.profile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.admin h2 {
+  font-size: var(--fs-md);
+}
+
+.admin .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.admin .profile__stats .card {
+  align-items: center;
+  gap: 0;
+  padding: var(--space-2);
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+
+.admin__meter span {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+}
+
+.admin__meter progress {
+  width: 100%;
+  accent-color: var(--accent-gold);
+}
+
+.admin__review,
+.admin__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.admin__review {
+  flex-direction: column;
+}
+
+.admin__actions button {
+  flex: 1;
+  min-height: 44px;
+}
+
+/* Catálogo por revisar: filas cerradas y compactas */
+.review__count {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-size: var(--fs-sm);
+}
+
+.review__all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--fs-sm);
+}
+
+.review {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.admin input[type='checkbox'] {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  accent-color: var(--accent-gold);
+}
+
+.review > input[type='checkbox'] {
+  margin-top: var(--space-2);
+}
+
+.review details {
+  flex: 1;
+  min-width: 0;
+}
+
+.review summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.review small,
+.popular small {
+  display: block;
+  color: var(--accent-gold);
+}
+
+.review em {
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-style: normal;
+}
+
+.review form {
+  margin-top: var(--space-2);
+}
+
+/* "Aprobar N" queda a mano mientras se recorre la lista */
+.review__bulk {
+  position: sticky;
+  bottom: calc(var(--nav-height) + var(--space-4));
+}
+
+/* Podio de los más guardados */
+.admin ol.popular {
+  list-style: none;
+}
+
+.popular li {
+  display: grid;
+  grid-template-columns: var(--space-5) 1fr auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.popular b {
+  display: grid;
+  place-items: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--accent-gold-light);
+}
+
+.popular li:first-child b {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+.popular strong {
+  font-size: var(--fs-sm);
+}
+
+.popular progress {
+  grid-column: 2 / -1;
+  width: 100%;
+  height: var(--space-1);
+  accent-color: var(--accent-gold);
+}
+
+/* .card recorta con backdrop: sin esto el botón pegado no se queda */
+.admin .card {
+  overflow: visible;
+}
+
+/* En celulares angostos los botones pasan uno debajo del otro */
+.review .admin__actions {
+  flex-wrap: wrap;
+}
+
+.review .admin__actions button {
+  flex: 1 0 7rem;
+  padding: 0 var(--space-2);
+}
