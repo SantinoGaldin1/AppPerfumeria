@@ -38,6 +38,7 @@
 - Publicado: sin recarga al deslizar, demo solo en `/login?demo` y notificación sin la inicial
   (falta confirmarlo en el celular). En la APK la barra con la dirección sigue apareciendo al
   abrir; la firma y `assetlinks.json` están bien.
+- Publicado: sin selección de texto, menú al mantener apretado ni recuadro al tocar.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
