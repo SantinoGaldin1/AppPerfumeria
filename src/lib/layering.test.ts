@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { suggestLayering } from './layering.ts'
+import { bestPairs, rateLayering, suggestLayering } from './layering.ts'
 import type { Family, Intensity } from './perfume.ts'
 
 const perfume = (intensidad: Intensity, acordes: string[], familia: Family) => ({
@@ -28,5 +28,31 @@ describe('suggestLayering', () => {
   it('no combina dos de la misma intensidad', () => {
     expect(suggest(heavy, [heavy, twin])).toBeUndefined()
     expect(suggest(heavy, [])).toBeUndefined()
+  })
+})
+
+describe('rateLayering', () => {
+  const rate = (a: typeof heavy, b: typeof heavy) => rateLayering(a, b, (p) => p)
+
+  it('ordena base y arriba aunque se elijan al revés', () => {
+    expect(rate(match, heavy)).toMatchObject({
+      base: heavy,
+      top: match,
+      level: 'ideal',
+    })
+  })
+
+  it('avisa que no conviene juntar dos pesados y dulces', () => {
+    expect(rate(heavy, twin).level).toBe('evitar')
+  })
+
+  it('sin nada en común queda para probar', () => {
+    expect(rate(heavy, light).level).toBe('probar')
+  })
+
+  it('las mejores parejas van ordenadas y sin las dudosas', () => {
+    const pairs = bestPairs([heavy, light, match, twin], (p) => p)
+    expect(pairs[0].level).toBe('ideal')
+    expect(pairs.every((p) => p.level === 'ideal' || p.level === 'buena')).toBe(true)
   })
 })
