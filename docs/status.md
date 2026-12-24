@@ -6,14 +6,17 @@
 
 - En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario con calendario, catálogo, fotos,
   PWA, atomizaciones, silueta 3D, Perfil, eliminar cuenta).
-- En `dev`, sin publicar: bienvenida animada, "Quitar fondo" al agregar, dedo que enseña
-  el gesto y ajustes del primer uso. Falta probarlos en un celular.
+- Publicado el 2026-12-24: bienvenida animada, estilo de vidrio, barra flotante, "Quitar
+  fondo" al agregar y plantillas de correo (`supabase/templates/`, se pegan a mano en el
+  panel). Falta probarlo en un celular.
+- El autor configuró SMTP propio con Gmail; la recuperación de contraseña funciona (llega a
+  spam). "Confirm email" sigue apagado hasta tener dominio.
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.
 - Cuenta de prueba: registrar `santugaldin8+demo@gmail.com` y correr
   `npx supabase db query --remote -f supabase/demo/demo-account.sql`.
-- Antes de compartir el link: SMTP propio con "Confirm email" y publicar `read-label` con
+- Antes de compartir el link: publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
 - El tercer botón del "+" está reservado.
