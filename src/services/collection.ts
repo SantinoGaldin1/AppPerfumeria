@@ -239,20 +239,24 @@ export async function updateItem(
   values: PerfumeValues,
   canEditPerfume: boolean,
 ): Promise<string | null> {
+  let locked = false
   if (canEditPerfume) {
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('perfumes')
       .update(toPerfume(values))
       .eq('id', item.perfumes.id)
+      .select('id')
     if (error?.code === DUPLICATE) return errors.duplicateInCatalog
     if (error) throw error
+    // La base no lo deja cambiar si otra persona ya lo tiene
+    locked = data.length === 0
   }
   const { error } = await supabase
     .from('coleccion')
     .update({ nota_personal: values.nota_personal || null })
     .eq('id', item.id)
   if (error) throw error
-  return null
+  return locked ? errors.sharedPerfume : null
 }
 
 export async function removeItem(id: string) {
