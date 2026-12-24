@@ -495,7 +495,10 @@ fieldset {
   font-size: var(--fs-sm);
 }
 
-.form label.chip {
+.form label.chip,
+.admin label.chip {
+  display: flex;
+  align-items: center;
   position: relative;
   justify-content: center;
   min-height: 44px;
@@ -2852,12 +2855,6 @@ body::before {
   margin-top: var(--space-2);
 }
 
-/* "Aprobar N" queda a mano mientras se recorre la lista */
-.review__bulk {
-  position: sticky;
-  bottom: calc(var(--nav-height) + var(--space-4));
-}
-
 /* Podio de los más guardados */
 .admin ol.popular {
   list-style: none;
@@ -2909,4 +2906,115 @@ body::before {
 .review .admin__actions button {
   flex: 1 0 7rem;
   padding: 0 var(--space-2);
+}
+
+/* Aviso del administrador: en color para que no se pase */
+.admin .card.admin__alert {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 16%, var(--bg-card));
+}
+
+.admin__alert h2 {
+  color: var(--danger);
+}
+
+.admin__user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.admin__user span {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.admin__user small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.admin__user small b {
+  color: var(--danger);
+}
+
+.admin__user button {
+  min-height: 44px;
+}
+
+/* En el panel lo marcado va en dorado lleno: se ve de un vistazo */
+.admin .chips {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin label.chip {
+  font-size: var(--fs-sm);
+}
+
+.admin label.chip:has(input:checked) {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+/* Secciones plegables: cerradas ocupan una línea */
+.admin .admin__fold {
+  display: block;
+}
+
+.admin__fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin__fold[open] > summary {
+  margin-bottom: var(--space-2);
+}
+
+.admin__fold[open] > summary > svg {
+  rotate: 180deg;
+}
+
+.admin__fold > :not(summary) {
+  margin-bottom: var(--space-2);
+}
+
+.admin__fold > .input {
+  width: 100%;
+}
+
+/* Scroll propio: la lista no estira la pantalla. Cada fila conserva su alto */
+.admin ul.admin__scroll {
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: var(--space-1);
+}
+
+.admin__scroll > li {
+  flex-shrink: 0;
+}
+
+/* El borde suave se perdía sobre la fila: se usa uno claro */
+.admin label.chip {
+  border: 1px solid color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.admin label.chip:has(input:checked) {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold);
 }

@@ -11,6 +11,9 @@
   panel). Falta probarlo en un celular.
 - El autor configuró SMTP propio con Gmail; la recuperación de contraseña funciona (llega a
   spam). "Confirm email" sigue apagado hasta tener dominio.
+- Publicado: revisión completa del catálogo, suspender usuarios, aviso en color y
+  confirmación al cerrar sesión (migración `20261224180000_admin_review_and_suspend.sql`).
+- Pendiente de decidir: notificaciones push (administrador y recomendación diaria).
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.

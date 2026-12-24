@@ -1,7 +1,7 @@
 // Panel de administrador. Quién puede usarlo lo decide la base (ver la migración admin).
 import { z } from 'zod'
 import { cache } from '../lib/cache.ts'
-import { normalize } from '../lib/perfume.ts'
+import { FAMILIES, INTENSITIES, normalize, type PerfumeValues } from '../lib/perfume.ts'
 import { supabase } from './supabase.ts'
 
 const summarySchema = z.object({
@@ -25,6 +25,10 @@ const pendingSchema = z.object({
   nombre: z.string(),
   concentracion: z.string(),
   usos: z.number(),
+  familias: z.array(z.enum(FAMILIES)).default([]),
+  acordes: z.array(z.string()).default([]),
+  intensidad: z.enum(INTENSITIES).default('medio'),
+  autor: z.string().nullable().default(null),
 })
 export type Pending = z.infer<typeof pendingSchema>
 
@@ -46,19 +50,28 @@ export async function listPending(): Promise<Pending[]> {
   return z.array(pendingSchema).parse(data)
 }
 
-async function approve({ id, marca, nombre }: Pick<Pending, 'id' | 'marca' | 'nombre'>) {
+/** Los datos que el administrador puede corregir al aprobar. */
+export type Approval = { id: string } & Pick<
+  PerfumeValues,
+  'marca' | 'nombre' | 'familias' | 'acordes' | 'intensidad'
+>
+
+async function approve({ id, marca, nombre, ...data }: Approval) {
   const { error } = await supabase.rpc('admin_aprobar', {
     p_id: id,
     p_marca: marca.trim(),
     p_nombre: nombre.trim(),
     p_marca_normalizada: normalize(marca),
     p_nombre_normalizado: normalize(nombre),
+    p_familias: data.familias,
+    p_acordes: data.acordes,
+    p_intensidad: data.intensidad,
   })
   if (error) throw error
 }
 
 /** Aprueba uno o varios y recarga la lista una sola vez. */
-export async function approvePerfumes(list: Parameters<typeof approve>[0][]) {
+export async function approvePerfumes(list: Approval[]) {
   try {
     for (const perfume of list) await approve(perfume)
   } finally {
@@ -72,4 +85,31 @@ export async function deletePerfume(id: string) {
   if (error) throw error
   cache.refresh()
   return data === true
+}
+
+const userSchema = z.object({
+  id: z.string(),
+  email: z.string(),
+  cargados: z.number(),
+  pendientes: z.number(),
+  suspendido: z.boolean(),
+  es_administrador: z.boolean(),
+})
+
+/** Hasta 50 usuarios, primero los que tienen perfumes sin revisar. */
+export async function listUsers(query: string) {
+  const { data, error } = await supabase.rpc('admin_usuarios', {
+    p_buscar: query.trim(),
+  })
+  if (error) throw error
+  return z.array(userSchema).parse(data)
+}
+
+export async function suspendUser(id: string, suspend: boolean) {
+  const { error } = await supabase.rpc('admin_suspender', {
+    p_usuario: id,
+    p_suspender: suspend,
+  })
+  if (error) throw error
+  cache.refresh()
 }

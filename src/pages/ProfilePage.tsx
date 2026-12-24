@@ -1,6 +1,7 @@
 import { ChevronRight, FileText, Gauge, KeyRound, LogOut, Shield } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { DeleteAccount } from '../components/DeleteAccount.tsx'
 import { DemoChip } from '../components/DemoChip.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
@@ -121,10 +122,14 @@ export function ProfilePage() {
             <ChevronRight aria-hidden="true" />
           </Link>
         ))}
-        <button type="button" onClick={signOut}>
+        <ConfirmButton
+          question={t.askSignOut}
+          confirm={es.auth.signOut}
+          onConfirm={signOut}
+        >
           <LogOut aria-hidden="true" />
           <span>{es.auth.signOut}</span>
-        </button>
+        </ConfirmButton>
       </nav>
 
       {!demo && <DeleteAccount />}
