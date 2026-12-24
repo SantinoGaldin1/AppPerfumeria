@@ -12,8 +12,8 @@
 - El autor configuró SMTP propio con Gmail; la recuperación de contraseña funciona (llega a
   spam). "Confirm email" sigue apagado hasta tener dominio.
 - En `dev`, sin publicar: refuerzos de seguridad (`docs/decisions/0008-security.md`). La
-  migración `20261224000000_security_limits.sql` no está probada contra una base: probarla
-  antes de `npx supabase db push --remote`.
+  migración `20261224000000_security_limits.sql` se probó en una base local (PGlite); falta
+  aplicarla con `npx supabase db push --remote`.
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.
