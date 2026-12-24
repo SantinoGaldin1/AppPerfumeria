@@ -30,8 +30,10 @@
 - Antes de compartir el link: publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
-- En `dev`, sin publicar: pantalla "Combinar" (`/combinar`), tercer botón del "+". Los
-  niveles (ideal, buena, para probar, mejor no) están en `src/lib/layering.ts`.
+- Publicado: pantalla "Combinar" (`/combinar`), tercer botón del "+".
+- Aplicada la migración de Storage y publicada `delete-account`.
+- Publicado: README y capturas nuevas, y login sin scroll en celulares bajos.
+- Sigue: APK en PWABuilder y `public/.well-known/assetlinks.json`.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
