@@ -13,7 +13,7 @@ la ocasión, y te enseña a combinarlos.
 ![Supabase](https://img.shields.io/badge/Supabase-1c1c1c?logo=supabase)
 ![PWA](https://img.shields.io/badge/PWA-instalable-6d3fc0)
 
-## [▶ Probar la demo](https://fragapp.pages.dev)
+## [▶ Probar la demo](https://fragapp.pages.dev) · [📱 Descargar para Android](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk)
 
 Tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de tu equipo.
 
@@ -21,11 +21,11 @@ Tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de
 
 <div align="center">
 
-| Bienvenida | Tu colección | Recomendación del día | Combinar |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/bienvenida.jpg" width="200" alt="Pantalla de bienvenida"> | <img src="docs/screenshots/coleccion.jpg" width="200" alt="Colección de perfumes con filtros por familia"> | <img src="docs/screenshots/hoy.jpg" width="200" alt="Perfume recomendado según el clima"> | <img src="docs/screenshots/combinar.jpg" width="200" alt="Resultado de combinar dos perfumes"> |
-| **Dónde atomizar** | **Diario** | **Carga rápida** | **Perfil** |
-| <img src="docs/screenshots/atomizar.jpg" width="200" alt="Silueta 3D con las zonas marcadas"> | <img src="docs/screenshots/diario.jpg" width="200" alt="Calendario con los perfumes usados"> | <img src="docs/screenshots/agregar-varios.jpg" width="200" alt="Agregar varios perfumes de una vez"> | <img src="docs/screenshots/perfil.jpg" width="200" alt="Perfil con estadísticas"> |
+|                                          Bienvenida                                           |                                                Tu colección                                                |                                        Recomendación del día                                         |                                            Combinar                                            |
+| :-------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
+|     <img src="docs/screenshots/bienvenida.jpg" width="200" alt="Pantalla de bienvenida">      | <img src="docs/screenshots/coleccion.jpg" width="200" alt="Colección de perfumes con filtros por familia"> |      <img src="docs/screenshots/hoy.jpg" width="200" alt="Perfume recomendado según el clima">       | <img src="docs/screenshots/combinar.jpg" width="200" alt="Resultado de combinar dos perfumes"> |
+|                                      **Dónde atomizar**                                       |                                                 **Diario**                                                 |                                           **Carga rápida**                                           |                                           **Perfil**                                           |
+| <img src="docs/screenshots/atomizar.jpg" width="200" alt="Silueta 3D con las zonas marcadas"> |        <img src="docs/screenshots/diario.jpg" width="200" alt="Calendario con los perfumes usados">        | <img src="docs/screenshots/agregar-varios.jpg" width="200" alt="Agregar varios perfumes de una vez"> |       <img src="docs/screenshots/perfil.jpg" width="200" alt="Perfil con estadísticas">        |
 
 </div>
 
@@ -38,29 +38,29 @@ puede explicar.
 
 ## Qué hace
 
-| | |
-| --- | --- |
-| 📷 **Carga con foto** | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
-| ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar. |
-| 🧪 **Combinar** | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar. |
-| 🧍 **Dónde atomizar** | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías. |
-| 🗓️ **Diario y Wishlist** | Calendario de uso y lista de los que querés comprar. |
-| ✂️ **Quitar fondo** | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte. |
-| 🔔 **Avisos** | Campanita y notificación diaria al celular. |
-| 🛠️ **Administración** | Catálogo por revisar, usuarios, suspensiones, apelaciones y errores. |
+|                             |                                                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
+| ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar.                                                            |
+| 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar.                                                   |
+| 🧍 **Dónde atomizar**       | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías.                                                             |
+| 🗓️ **Diario y Wishlist**    | Calendario de uso y lista de los que querés comprar.                                                                              |
+| ✂️ **Quitar fondo**         | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte.                                       |
+| 🔔 **Avisos**               | Campanita y notificación diaria al celular.                                                                                       |
+| 🛠️ **Administración**       | Catálogo por revisar, usuarios, suspensiones, apelaciones y errores.                                                              |
 
 ## Cómo decide
 
 La IA **solo lee etiquetas**. Las recomendaciones salen de reglas propias: son predecibles,
 tienen pruebas automáticas y no gastan cuota.
 
-| Situación | Qué prioriza |
-| --- | --- |
-| Calor (24 °C o más) | Intensidad liviana; cítricos, acuáticos y frescos |
-| Frío (15 °C o menos) | Intensidad media o pesada; ámbar, amaderados y gourmand |
-| Noche o cita | Sube la intensidad |
-| Usado en los últimos 3 días | Baja en el orden, para variar |
-| Al combinar | El más pesado de base; mejor si comparten acordes; nunca dos pesados y dulces |
+| Situación                   | Qué prioriza                                                                  |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| Calor (24 °C o más)         | Intensidad liviana; cítricos, acuáticos y frescos                             |
+| Frío (15 °C o menos)        | Intensidad media o pesada; ámbar, amaderados y gourmand                       |
+| Noche o cita                | Sube la intensidad                                                            |
+| Usado en los últimos 3 días | Baja en el orden, para variar                                                 |
+| Al combinar                 | El más pesado de base; mejor si comparten acordes; nunca dos pesados y dulces |
 
 El código está en [`src/lib/`](src/lib/), sin React.
 
@@ -78,14 +78,14 @@ flowchart LR
     F --> W[Open-Meteo]
 ```
 
-| Capa | Herramientas |
-| --- | --- |
+| Capa     | Herramientas                                                                  |
+| -------- | ----------------------------------------------------------------------------- |
 | Frontend | React 19, TypeScript estricto, Vite, React Router, Zod, CSS propio con tokens |
-| Backend | Supabase: PostgreSQL, Auth (email y Google), Storage y Edge Functions |
-| IA | Gemini API (lectura de etiquetas) y MediaPipe (recorte en el dispositivo) |
-| Clima | Open-Meteo |
-| Calidad | Vitest, Playwright, ESLint, Prettier, GitHub Actions y Dependabot |
-| Hosting | Cloudflare Pages, con despliegue automático desde `main` |
+| Backend  | Supabase: PostgreSQL, Auth (email y Google), Storage y Edge Functions         |
+| IA       | Gemini API (lectura de etiquetas) y MediaPipe (recorte en el dispositivo)     |
+| Clima    | Open-Meteo                                                                    |
+| Calidad  | Vitest, Playwright, ESLint, Prettier, GitHub Actions y Dependabot             |
+| Hosting  | Cloudflare Pages, con despliegue automático desde `main`                      |
 
 ## Desafíos resueltos
 
@@ -112,8 +112,11 @@ flowchart LR
 
 ## Instalar en el celular
 
-Abrí [la app](https://fragapp.pages.dev) y elegí **"Agregar a pantalla de inicio"** (en
-iPhone, desde "Compartir"). Queda a pantalla completa, como una app.
+**Android:** [descargá la APK](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk),
+abrila y permití "instalar apps desconocidas" cuando el teléfono lo pida.
+
+**iPhone (o sin instalar la APK):** abrí [la app](https://fragapp.pages.dev) y elegí
+**"Agregar a pantalla de inicio"**. Queda a pantalla completa, como una app.
 
 ## Ejecutarlo localmente
 
@@ -145,13 +148,13 @@ Las notificaciones además necesitan claves VAPID y una tarea programada: ver
 
 </details>
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo (`/dev/phone.html` la muestra dentro de un celular) |
-| `npm test` / `npm run test:e2e` | Pruebas unitarias / de punta a punta |
-| `npm run lint` / `npm run typecheck` | Calidad del código |
-| `npm run build` | Build de producción |
-| `npm run backup` | Copia de la base en `backups/` |
+| Comando                              | Qué hace                                                                   |
+| ------------------------------------ | -------------------------------------------------------------------------- |
+| `npm run dev`                        | Servidor de desarrollo (`/dev/phone.html` la muestra dentro de un celular) |
+| `npm test` / `npm run test:e2e`      | Pruebas unitarias / de punta a punta                                       |
+| `npm run lint` / `npm run typecheck` | Calidad del código                                                         |
+| `npm run build`                      | Build de producción                                                        |
+| `npm run backup`                     | Copia de la base en `backups/`                                             |
 
 ```
 src/        pantallas, componentes, reglas (lib/), servicios, estilos y textos
@@ -165,7 +168,7 @@ docs/       decisiones técnicas, capturas y wireframes
 - [x] Cuentas, colección e identificación por foto
 - [x] Clima, recomendación diaria y combinaciones
 - [x] Notificaciones, administrador y modo demo
-- [ ] App para Android (APK)
+- [x] App para Android (APK)
 - [ ] Video de la demo
 
 ## Créditos

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.pages.fragapp",
+      "sha256_cert_fingerprints": [
+        "DF:E5:D1:22:56:95:DE:E6:85:D3:0B:C6:37:E5:81:E7:64:07:46:85:A1:91:87:95:8A:B4:2A:7E:61:EB:AB:F1"
+      ]
+    }
+  }
+]
