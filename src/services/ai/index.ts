@@ -61,6 +61,7 @@ async function invoke(body: { mode: 'label' | 'search' | 'name' }) {
     return { error: body.mode === 'label' ? errors.dailyLimit : errors.searchLimit }
   }
   if (detail?.code === 'quota') return { error: errors.quota }
+  if (detail?.code === 'demo') return { error: errors.demo }
   return { error: errors.generic }
 }
 

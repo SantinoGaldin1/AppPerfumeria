@@ -155,6 +155,8 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 **Pantallas y estados sin wireframe** (mismo sistema de diseño): inicio de sesión y registro, carga manual, perfil (ciudad para el clima), detalle de un perfume (ver, editar, eliminar), analizando foto, error, sin candidatos, límite diario de IA alcanzado y colección vacía.
 
+**Administrador y demo** (ver `docs/decisions/0009-admin-and-demo.md`): `/admin` solo para quien figure en `administradores`; "Probar sin cuenta" usa datos de ejemplo en el dispositivo. Una función nueva que lea o guarde datos debe andar también en la demo (`src/lib/demo.ts`).
+
 ## Alcance del MVP
 **Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones, Wishlist y Diario.
 

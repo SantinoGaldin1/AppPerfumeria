@@ -14,6 +14,9 @@
 - En `dev`, sin publicar: refuerzos de seguridad (`docs/decisions/0008-security.md`). La
   migración `20261224000000_security_limits.sql` se probó en una base local (PGlite); falta
   aplicarla con `npx supabase db push --remote`.
+- En `dev`, sin publicar: panel de administrador (`/admin`), "Probar sin cuenta" y logo del
+  correo. Para el panel: aplicar la migración `20261224120000_admin.sql` y correr
+  `supabase/admin/add-admin.sql`.
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.

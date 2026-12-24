@@ -1,7 +1,8 @@
-import { ChevronRight, FileText, KeyRound, LogOut, Shield } from 'lucide-react'
+import { ChevronRight, FileText, Gauge, KeyRound, LogOut, Shield } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { DeleteAccount } from '../components/DeleteAccount.tsx'
+import { DemoChip } from '../components/DemoChip.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
 import { ProfileEditor } from '../components/ProfileEditor.tsx'
 import { useLoad } from '../components/useLoad.ts'
@@ -13,6 +14,8 @@ import { signOut } from '../services/auth.ts'
 import { listCollection, listWishlist } from '../services/collection.ts'
 import { listUses } from '../services/diary.ts'
 import { getProfile } from '../services/profile.ts'
+import { isAdmin } from '../services/admin.ts'
+import { isDemo } from '../services/demo.ts'
 
 const t = es.profile
 
@@ -24,6 +27,8 @@ export function ProfilePage() {
   const uses = useLoad(listUses)?.data
   const [drawings, setDrawings] = useState(prefersDrawings)
   const profile = useLoad(getProfile)?.data
+  const admin = useLoad(isAdmin)?.data
+  const demo = isDemo()
 
   const email = session?.user.email ?? ''
   const name = String(
@@ -52,6 +57,7 @@ export function ProfilePage() {
   return (
     <main className="screen profile">
       <h1>{es.nav.profile}</h1>
+      <DemoChip />
 
       <header className="profile__header">
         <div className="profile__photo">
@@ -102,7 +108,10 @@ export function ProfilePage() {
 
       <nav className="card profile__menu" aria-label={t.account}>
         {[
-          { to: '/cambiar-clave', label: es.auth.changeTitle, Icon: KeyRound },
+          ...(admin ? [{ to: '/admin', label: es.admin.title, Icon: Gauge }] : []),
+          ...(demo
+            ? []
+            : [{ to: '/cambiar-clave', label: es.auth.changeTitle, Icon: KeyRound }]),
           { to: '/terminos', label: t.terms, Icon: FileText },
           { to: '/privacidad', label: t.privacy, Icon: Shield },
         ].map(({ to, label, Icon }) => (
@@ -118,7 +127,7 @@ export function ProfilePage() {
         </button>
       </nav>
 
-      <DeleteAccount />
+      {!demo && <DeleteAccount />}
     </main>
   )
 }

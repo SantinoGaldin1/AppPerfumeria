@@ -3,6 +3,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { cache } from '../lib/cache.ts'
+import { DEMO_SESSION_KEY, demoFetch, isDemo } from './demo.ts'
 
 const env = z
   .object({
@@ -15,6 +16,13 @@ const env = z
 export const supabase = createClient(
   env.VITE_SUPABASE_URL,
   env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  // En la demo los pedidos se atienden en el dispositivo, con datos de ejemplo
+  isDemo()
+    ? {
+        auth: { storageKey: DEMO_SESSION_KEY, autoRefreshToken: false },
+        global: { fetch: demoFetch() },
+      }
+    : undefined,
 )
 
 // Al entrar con el enlace de "olvidé mi contraseña", ir siempre a cambiarla, aunque
