@@ -32,6 +32,7 @@
   --font-body: 'Inter', system-ui, sans-serif;
 
   /* Tamaños de texto */
+  --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
   --fs-lg: 1.25rem;

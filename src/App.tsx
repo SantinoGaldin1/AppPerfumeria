@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './components/AppLayout.tsx'
 import { SessionRoute } from './components/SessionRoute.tsx'
 import { Skeleton } from './components/Skeleton.tsx'
+import { Welcome } from './components/Welcome.tsx'
 
 // Estas pantallas se descargan recién cuando se abren: así la app arranca más rápido.
 // Las cuatro principales van con el inicio porque se precargan para deslizar.
@@ -37,6 +38,7 @@ const WishlistPage = lazy(() =>
 function App() {
   return (
     <BrowserRouter>
+      <Welcome />
       <Suspense fallback={<Skeleton />}>
         <Routes>
           {/* Públicas */}

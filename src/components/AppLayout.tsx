@@ -1,5 +1,5 @@
 import { CalendarDays, LibraryBig, NotebookPen, User } from 'lucide-react'
-import { Suspense } from 'react'
+import { Suspense, type CSSProperties } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { es } from '../i18n/es.ts'
 import { CollectionPage } from '../pages/CollectionPage.tsx'
@@ -21,7 +21,10 @@ const SCREENS = [
 /** Marco de las pantallas con sesión: contenido y barra de navegación inferior. */
 export function AppLayout() {
   const { pathname } = useLocation()
-  const isMain = SCREENS.some((screen) => screen.path === pathname)
+  const index = SCREENS.findIndex((screen) => screen.path === pathname)
+  const isMain = index >= 0
+  // Columna de la barra: después de la segunda pantalla está el "+"
+  const slot = index > 1 ? index + 1 : index
 
   return (
     <>
@@ -37,7 +40,11 @@ export function AppLayout() {
           </Suspense>
         </div>
       )}
-      <nav className="bottom-nav" aria-label={es.nav.label}>
+      <nav
+        className="bottom-nav"
+        aria-label={es.nav.label}
+        style={isMain ? ({ '--slot': slot } as CSSProperties) : undefined}
+      >
         <NavLink to="/" end>
           <LibraryBig aria-hidden="true" />
           {es.nav.collection}

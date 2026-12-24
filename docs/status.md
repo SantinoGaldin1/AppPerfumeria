@@ -1,21 +1,22 @@
 # Estado del proyecto
 
-Última actualización: 2026-12-22
-
-## Hecho
-
-- Pasos 1 a 3 del orden de desarrollo (ver `CLAUDE.md`).
-- El paso 3 (colección) está en `dev`; falta pasarlo a `main`.
+Última actualización: 2026-12-24
 
 ## Sigue
 
 - En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario con calendario, catálogo, fotos,
   PWA, atomizaciones, silueta 3D, Perfil, eliminar cuenta).
+- Publicado el 2026-12-24: bienvenida animada, estilo de vidrio, barra flotante, "Quitar
+  fondo" al agregar y plantillas de correo (`supabase/templates/`, se pegan a mano en el
+  panel). Falta probarlo en un celular.
+- El autor configuró SMTP propio con Gmail; la recuperación de contraseña funciona (llega a
+  spam). "Confirm email" sigue apagado hasta tener dominio.
+- Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.
 - Cuenta de prueba: registrar `santugaldin8+demo@gmail.com` y correr
   `npx supabase db query --remote -f supabase/demo/demo-account.sql`.
-- Antes de compartir el link: SMTP propio con "Confirm email" y publicar `read-label` con
+- Antes de compartir el link: publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
 - El tercer botón del "+" está reservado.
@@ -26,5 +27,5 @@
 2. PR `dev` → `main` describiendo cada parte, esperar CI y mergear.
 3. Verificar https://fragapp.pages.dev y volver `dev` a 50 y 15.
 
-Pruebas visuales: archivos temporales `tmp-preview.html/.tsx` con `fetch` simulado, a
-320 px, y borrarlos antes del commit.
+Pruebas visuales: archivos temporales `tmp-*.html/.tsx` con `fetch` y sesión simulados, a
+320 a 430 px, y borrarlos antes del commit. `/dev/phone.html` muestra la app en un iPhone 13.

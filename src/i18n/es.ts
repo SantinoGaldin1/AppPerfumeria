@@ -9,6 +9,15 @@ export const es = {
   appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
   comingSoon: 'Muy pronto',
+  welcome: {
+    title: 'Tu colección, potenciada por IA',
+    steps: [
+      'Sacá una foto y cargá tus perfumes',
+      'Cada día te decimos cuál usar según el clima',
+      'Descubrí combinaciones con los que ya tenés',
+    ],
+    start: 'Comenzar',
+  },
   auth: {
     email: 'Email',
     password: 'Contraseña',
@@ -29,8 +38,10 @@ export const es = {
     google: 'Continuar con Google',
     accept: 'Al continuar aceptás los',
     and: 'y la',
-    confirmEmail: 'Revisá tu correo y confirmá la cuenta para entrar.',
-    recoverySent: 'Si ese email tiene cuenta, te llega un enlace en unos minutos.',
+    confirmEmail:
+      'Revisá tu correo y confirmá la cuenta para entrar. Si no lo ves, buscá en spam.',
+    recoverySent:
+      'Si ese email tiene cuenta, te llega un enlace en unos minutos. Si no lo ves, buscá en spam.',
     passwordChanged: 'Listo, tu contraseña se actualizó.',
     errors: {
       invalidEmail: 'Escribí un email válido.',

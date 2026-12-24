@@ -140,12 +140,13 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Tipografías (Google Fonts, sin cursivas): **Plus Jakarta Sans** para títulos e **Inter** para textos y botones.
 - Títulos de pantalla centrados. Favicon (`public/favicon.png`) y logo (`src/assets/logo.webp`) salen de las referencias del autor.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
-- Un único margen lateral y una única barra de navegación inferior en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Sacar foto, Wishlist y un tercer lugar reservado. Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
+- Un único margen lateral y una única barra de navegación inferior (píldora flotante de vidrio, con la sección activa marcada) en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Sacar foto, Wishlist y un tercer lugar reservado. Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
 - No hay imágenes de catálogo de los perfumes (son de terceros). Mostrar la foto del usuario o un frasco ilustrado propio (`BottleArt.tsx`), con color según la familia; en Perfil se puede elegir ver siempre el dibujo.
 - "Sacar foto" abre una cámara propia con guía del frasco (`CameraButton.tsx`). En "Editar foto" se puede quitar el fondo en el teléfono (`services/cutout.ts`, ver `docs/decisions/0007-background-removal.md`).
+- Bienvenida animada al abrir (`Welcome.tsx`): la primera vez presenta la app y espera "Comenzar"; después dura 2 segundos y se puede saltar. "Quitar fondo" también se ofrece al agregar un perfume.
 - La barra de intensidad tiene 3 segmentos (liviano, medio, pesado), igual que los datos.
 - La tarjeta "Combinación sugerida" de Hoy aparece solo si hay otro perfume de intensidad distinta.
 - En Hoy: la etiqueta "Recomendación de hoy" va arriba de la tarjeta, se agrega un botón "Otra sugerencia" y el acceso al perfil es solo el de la barra inferior.

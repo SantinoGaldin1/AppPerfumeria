@@ -62,9 +62,12 @@ export function AddPerfumePage() {
     screen.current?.scrollIntoView()
   }, [step.name])
 
+  // La Wishlist no guarda foto: ahí no se ofrece quitar el fondo
+  const editPhoto = wish ? undefined : setPhoto
+
   // Gira a mano en el dispositivo: no gasta cuota de la IA
   async function rotate() {
-    setPhoto(await cropPhoto(photo.split(',')[1], [], 90))
+    setPhoto(await cropPhoto(photo, [], 90))
   }
 
   function restart() {
@@ -162,7 +165,11 @@ export function AddPerfumePage() {
       {step.name === 'analyzing' && <Analyzing message={step.message} />}
 
       {photo && (step.name === 'owned' || step.name === 'form') && (
-        <ResultPhoto photo={photo} onRotate={rotate} />
+        <ResultPhoto
+          photo={photo}
+          onRotate={rotate}
+          onEdit={step.name === 'form' ? editPhoto : undefined}
+        />
       )}
 
       {step.name === 'owned' && (
@@ -194,6 +201,7 @@ export function AddPerfumePage() {
           candidates={step.found}
           photo={photo}
           onRotate={rotate}
+          onEdit={editPhoto}
           onYes={async (index) => {
             const error = await addToList(step.found[index].id, '', list, photo)
             if (!error) await navigate(after)
@@ -214,6 +222,7 @@ export function AddPerfumePage() {
           }))}
           photo={photo}
           onRotate={rotate}
+          onEdit={editPhoto}
           onYes={async (index) => {
             const values = { ...step.list[index], nota_personal: '' }
             const error = await addPerfume(values, 'estimado_ia', list, photo)

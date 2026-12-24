@@ -279,17 +279,17 @@ a.button-primary {
 }
 
 .bottom-nav {
+  /* Píldora flotante: separada de los bordes y por encima de la barra de gestos */
   position: fixed;
-  bottom: 0;
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
   left: 50%;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
-  width: 100%;
-  max-width: var(--app-max-width);
-  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-  /* Deja libre la barra de gestos */
-  padding-bottom: env(safe-area-inset-bottom);
+  width: calc(100% - 2 * var(--space-3));
+  max-width: calc(var(--app-max-width) - 2 * var(--space-3));
+  height: var(--nav-height);
+  padding: 0 var(--space-1);
   transform: translateX(-50%);
 }
 
@@ -299,7 +299,7 @@ a.button-primary {
   justify-self: center;
   gap: var(--space-1);
   color: var(--text-secondary);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   text-decoration: none;
 }
 
@@ -1054,11 +1054,10 @@ textarea {
 
 .add-menu {
   position: relative;
-  align-self: start;
   justify-self: center;
   width: var(--icon-button);
   height: var(--icon-button);
-  margin-top: calc(var(--icon-button) / -2);
+  margin-top: calc(-1 * var(--space-4));
 }
 
 .add-menu button {
@@ -1081,7 +1080,8 @@ textarea {
 }
 
 .add-menu .add-menu__toggle {
-  border: 1.5px solid var(--text-primary);
+  background: linear-gradient(150deg, var(--accent-gold-light), var(--accent-gold) 60%);
+  box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--accent-gold) 45%, transparent);
 }
 
 /* El "+" gira hasta quedar como una "×" */
@@ -1153,9 +1153,10 @@ textarea {
 /* Oscurece la pantalla y cierra el menú al tocar afuera */
 .add-menu__backdrop {
   position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
+  bottom: calc(-1 * (var(--space-2) + env(safe-area-inset-bottom)));
+  left: calc(-1 * var(--space-3));
+  z-index: -2; /* detrás del vidrio de la barra */
+  width: calc(100% + 2 * var(--space-3));
   height: 100dvh;
   border: 0;
   background: var(--bg-primary);
@@ -1169,42 +1170,50 @@ textarea {
   }
 }
 
-/* ---------- Silueta de la barra alrededor del "+" ---------- */
+/* ---------- Vidrio de la barra y pastilla de la sección activa ---------- */
 
 .bottom-nav {
-  /* Radio del hueco: medio botón más un poco de aire */
-  --notch: calc(var(--icon-button) / 2 + var(--space-2));
-
   isolation: isolate;
 }
 
-/* Fondo y línea superior, con un semicírculo recortado en el medio */
 .bottom-nav::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-top: 1px solid var(--border-soft);
-  background: var(--bg-card);
-  mask: radial-gradient(
-    circle at 50% 0,
-    transparent var(--notch),
-    black calc(var(--notch) + 0.5px)
-  );
+  border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 14%, transparent),
+    0 0.75rem 2rem color-mix(in srgb, var(--bg-primary) 80%, transparent);
+  backdrop-filter: blur(16px) saturate(1.5);
 }
 
-/* La línea sigue el contorno del hueco */
+/* Se desliza hasta la sección abierta. --slot es su columna (la del medio es el "+") */
 .bottom-nav::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: calc(50% - var(--notch));
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--space-1);
   z-index: -1;
-  width: calc(var(--notch) * 2);
-  height: var(--notch);
-  border: 1px solid var(--border-soft);
-  border-top: 0;
-  border-radius: 0 0 var(--notch) var(--notch);
+  width: calc((100% - 2 * var(--space-1)) / 5);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent-gold) 16%, transparent);
+  translate: calc(var(--slot) * 100%) 0;
+  transition: translate 280ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+/* En pantallas fuera de la barra no hay ninguna marcada */
+.bottom-nav:not([style])::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav::after {
+    transition: none;
+  }
 }
 
 /* ---------- Combinación sugerida ---------- */
@@ -2230,4 +2239,457 @@ a.card:active,
   to {
     translate: 250% 0;
   }
+}
+
+.result-photo__cutout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Dedo que recorre el frasco de la tapa a la base, para enseñar el gesto */
+.editor__demo {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 50%;
+  border-left: 3px dashed var(--accent-gold-light);
+  pointer-events: none;
+}
+
+.editor__demo svg {
+  position: absolute;
+  left: -1.3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--text-primary);
+  fill: var(--bg-primary);
+  animation: finger 1.8s ease-in-out infinite;
+}
+
+@keyframes finger {
+  0% {
+    top: 0;
+    opacity: 0;
+    scale: 1.3;
+  }
+
+  15% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  80% {
+    top: 100%;
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ---------- Bienvenida ---------- */
+
+.welcome {
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.welcome::backdrop {
+  background: var(--bg-primary);
+}
+
+.welcome:focus-visible {
+  outline: none;
+}
+
+.welcome__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: var(--space-3);
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-4)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* Manchas de color que flotan. Son degradados, sin filtros: no traban el celular */
+.welcome__lights i {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--light), transparent);
+  animation:
+    welcome-fade 1.2s both,
+    welcome-float 9s ease-in-out infinite alternate;
+}
+
+.welcome__lights i:nth-child(1) {
+  --light: color-mix(in srgb, var(--accent-purple) 75%, transparent);
+
+  top: -6rem;
+  left: -9rem;
+}
+
+.welcome__lights i:nth-child(2) {
+  --light: color-mix(in srgb, var(--accent-gold) 45%, transparent);
+
+  right: -11rem;
+  bottom: 18%;
+  animation-delay:
+    0s,
+    -4s;
+}
+
+.welcome__lights i:nth-child(3) {
+  --light: color-mix(in srgb, var(--accent-purple-soft) 55%, transparent);
+
+  bottom: -9rem;
+  left: -7rem;
+  animation-delay:
+    0s,
+    -7s;
+}
+
+.welcome__bottle {
+  flex: none;
+  width: 8rem;
+  overflow: visible;
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--accent-gold) 45%, transparent));
+}
+
+.welcome__glass {
+  fill: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  stroke: var(--accent-gold);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: welcome-draw 0.8s ease-in-out both;
+}
+
+.welcome__liquid {
+  fill: var(--accent-gold-light);
+  animation:
+    welcome-rise 0.8s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    welcome-wave 2.4s 1.3s ease-in-out infinite alternate;
+}
+
+.welcome__cap {
+  fill: var(--accent-purple-soft);
+  animation: welcome-drop 0.5s 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.welcome__shine {
+  stroke: var(--text-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: welcome-fade 0.6s 1.2s backwards;
+}
+
+.welcome__name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  animation: welcome-reveal 0.6s 0.9s ease-out both;
+}
+
+.welcome__name span {
+  background: linear-gradient(160deg, var(--text-primary), var(--tone) 55%);
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome__name span:first-child {
+  --tone: var(--accent-purple-soft);
+}
+
+.welcome__name span:last-child {
+  --tone: var(--accent-gold);
+}
+
+/* Tarjeta de vidrio esmerilado */
+.welcome__intro {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
+  border-radius: var(--space-4);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--text-primary) 11%, transparent),
+    color-mix(in srgb, var(--text-primary) 3%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 18%, transparent),
+    0 1.5rem 3rem color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  animation: welcome-up 0.6s 1.2s ease-out both;
+}
+
+.welcome__intro h1 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  text-wrap: balance;
+}
+
+.welcome__intro ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+/* Los pasos entran de a uno */
+.welcome__intro li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  animation: welcome-up 0.5s 1.45s ease-out both;
+}
+
+.welcome__intro li:nth-child(2) {
+  animation-delay: 1.6s;
+}
+
+.welcome__intro li:nth-child(3) {
+  animation-delay: 1.75s;
+}
+
+.welcome__intro li svg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 45%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  color: var(--accent-gold-light);
+}
+
+/* Botón con un destello que lo recorre cada tanto */
+.welcome__intro .button-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome__intro .button-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    color-mix(in srgb, var(--text-primary) 75%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -100% 0;
+  animation: welcome-glint 3.2s 2.2s ease-in-out infinite;
+}
+
+/* Celulares bajitos: todo entra sin desplazar */
+@media (max-height: 640px) {
+  .welcome__bottle {
+    width: 4.5rem;
+  }
+
+  .welcome__name {
+    font-size: 2rem;
+  }
+
+  .welcome__body,
+  .welcome__intro,
+  .welcome__intro ul {
+    gap: var(--space-2);
+  }
+
+  .welcome__intro {
+    padding: var(--space-3);
+  }
+
+  .welcome__intro h1 {
+    font-size: var(--fs-lg);
+  }
+}
+
+.welcome--leaving {
+  animation: welcome-out 0.45s ease-in forwards;
+}
+
+@keyframes welcome-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes welcome-rise {
+  from {
+    translate: 0 60px;
+  }
+}
+
+@keyframes welcome-wave {
+  to {
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes welcome-float {
+  to {
+    translate: 3rem 2rem;
+    scale: 1.15;
+  }
+}
+
+@keyframes welcome-glint {
+  40%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes welcome-drop {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -1rem 0;
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes welcome-up {
+  from {
+    translate: 0 1.5rem;
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-out {
+  to {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+/* Quien pidió menos movimiento ve todo quieto */
+@media (prefers-reduced-motion: reduce) {
+  .welcome *,
+  .welcome *::after,
+  .editor__demo svg {
+    animation: none;
+  }
+}
+
+/* Un nombre largo no debe ocupar media pantalla en celulares chicos */
+.detail__header :is(h1, h2) {
+  font-size: min(var(--fs-xl), 7vw);
+}
+
+/* ---------- Estilo de la bienvenida dentro de la app ---------- */
+
+/* Dos luces tenues y quietas detrás de todo: dan continuidad sin gastar batería */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 0 0,
+      color-mix(in srgb, var(--accent-purple) 30%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 65%,
+      color-mix(in srgb, var(--accent-gold) 12%, transparent),
+      transparent 45%
+    );
+  pointer-events: none;
+}
+
+/* Vidrio esmerilado: se trasluce lo que pasa por detrás */
+.sheet {
+  background: color-mix(in srgb, var(--bg-card) 78%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+.sheet::backdrop {
+  opacity: 0.6;
+}
+
+/* Cuenta: el formulario en una tarjeta de vidrio */
+.auth__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+  border-radius: var(--space-4);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--text-primary) 9%, transparent),
+    color-mix(in srgb, var(--text-primary) 2%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 16%, transparent),
+    0 1.5rem 3rem color-mix(in srgb, var(--bg-primary) 70%, transparent);
+}
+
+.auth input {
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  border-color: color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+/* La recomendación es la protagonista de Hoy */
+.today__pick {
+  border-color: color-mix(in srgb, var(--accent-gold) 70%, transparent);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent-gold) 14%, var(--bg-card)),
+    var(--bg-card) 55%
+  );
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent-gold) 22%, transparent);
 }
