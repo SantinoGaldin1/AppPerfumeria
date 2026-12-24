@@ -47,6 +47,10 @@ export const faq = [
         'Elegí de la lista o cargá el perfume a mano: eso no tiene límite. Los cupos se renuevan todos los días a las 21 (hora de Argentina).',
       ],
       [
+        '¿Me avisa cuando llego al límite?',
+        'Sí: aparece un cartel que dice cuánto falta para que se renueve.',
+      ],
+      [
         '¿Cuántas personas pueden usarla?',
         'Guardar datos aguanta miles de cuentas. Lo que se termina primero es la IA: si muchas personas sacan fotos el mismo día, se puede agotar hasta el día siguiente.',
       ],
@@ -117,6 +121,10 @@ export const faq = [
       [
         '¿Cómo activo las notificaciones?',
         'En Perfil, en "Notificaciones": elegís la hora y aceptás el permiso del teléfono. En iPhone la app tiene que estar agregada a la pantalla de inicio.',
+      ],
+      [
+        '¿Las notificaciones llegan con la app cerrada?',
+        'Sí, aunque no la hayas abierto en todo el día. Pueden demorar si el teléfono no tiene internet o si el ahorro de batería la frena.',
       ],
       [
         '¿Quién ve mi colección?',

@@ -303,6 +303,19 @@ export const es = {
       ],
     },
   },
+  limit: {
+    title: 'Llegaste al límite de hoy',
+    what: {
+      photo:
+        'Usaste las 20 lecturas de foto del día (o se agotó el cupo que comparte la app).',
+      search:
+        'Usaste las 3 búsquedas con IA del día (o se agotó el cupo que comparte la app).',
+    },
+    in: (left: string) => `Se renueva en ${left}`,
+    at: (hour: string) => `A las ${hour}`,
+    meanwhile: 'Mientras tanto podés elegirlo de la lista o cargarlo a mano.',
+    ok: 'Entendido',
+  },
   faq: {
     title: 'Preguntas frecuentes',
     lead: 'Todo lo que conviene saber para usar FragApp.',
@@ -604,7 +617,8 @@ export const es = {
       noneFound: 'No pudimos reconocer ningún frasco. Probá con menos y más cerca.',
       searchLimit: 'Llegaste al límite de búsquedas por hoy. Podés cargarlo a mano.',
       dailyLimit: 'Llegaste al límite de fotos por hoy. Podés cargarlo a mano.',
-      quota: 'La IA no está disponible por ahora. Podés cargarlo a mano.',
+      quota:
+        'La IA está saturada. Probá de nuevo en un minuto; si sigue, volvé mañana o cargalo a mano.',
       generic: 'No pudimos analizar la foto. Probá de nuevo o cargalo a mano.',
     },
   },

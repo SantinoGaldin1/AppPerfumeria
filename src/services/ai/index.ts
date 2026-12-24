@@ -15,6 +15,7 @@ import {
 import { degreesToUpright, DIRECTIONS } from '../../lib/image.ts'
 import { compressImage, cropPhoto } from '../image.ts'
 import { supabase } from '../supabase.ts'
+import { announceLimit } from './limit.ts'
 
 // La respuesta del backend es un dato externo: se valida
 const perfumeFields = {
@@ -59,6 +60,7 @@ async function invoke(body: { mode: 'label' | 'search' | 'name' | 'multi' }) {
       : null
   if (detail?.code === 'daily_limit') {
     const photo = body.mode === 'label' || body.mode === 'multi'
+    announceLimit(photo ? 'photo' : 'search')
     return { error: photo ? errors.dailyLimit : errors.searchLimit }
   }
   if (detail?.code === 'quota') return { error: errors.quota }

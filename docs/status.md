@@ -43,6 +43,9 @@
 - Publicado: Preguntas frecuentes (`/preguntas`, textos en `src/i18n/faq.ts`) y "Combinar"
   ágil con cientos de perfumes. Probado con 20/30/40 usuarios simulados sobre una copia local
   de la base, sin errores ni datos cruzados.
+- En `dev`, sin publicar: cartel de límite de IA con cuenta regresiva y `notify` con urgencia
+  alta (hay que publicar la función). Cuota real de Gemini: 500 por día y 15 por minuto.
+  El sonido propio no se puede poner desde la web: se elige en Android.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
