@@ -16,12 +16,13 @@ async function current() {
   return (await (await registration())?.pushManager.getSubscription()) ?? null
 }
 
-export type Hours = { hora: number | null; hora_admin: number | null }
-const OFF: Hours = { hora: null, hora_admin: null }
+/** Minuto del día (0 a 1439) de cada aviso; null = apagado. */
+export type Hours = { minuto: number | null; minuto_admin: number | null }
+const OFF: Hours = { minuto: null, minuto_admin: null }
 
 const hoursSchema = z.object({
-  hora: z.number().nullable(),
-  hora_admin: z.number().nullable(),
+  minuto: z.number().nullable(),
+  minuto_admin: z.number().nullable(),
 })
 
 /** Las horas elegidas en este celular. available: false si acá no se puede. */
@@ -31,7 +32,7 @@ export async function getPush() {
   if (!subscription) return { available: true, ...OFF }
   const { data } = await supabase
     .from('suscripciones')
-    .select('hora, hora_admin')
+    .select('minuto, minuto_admin')
     .eq('endpoint', subscription.endpoint)
     .maybeSingle()
   return { available: true, ...(hoursSchema.safeParse(data).data ?? OFF) }
@@ -58,8 +59,8 @@ export async function savePush(hours: Hours): Promise<'denied' | 'failed' | null
       p_endpoint: subscription.endpoint,
       p_p256dh: keys!.p256dh,
       p_auth: keys!.auth,
-      p_hora: hours.hora,
-      p_hora_admin: hours.hora_admin,
+      p_minuto: hours.minuto,
+      p_minuto_admin: hours.minuto_admin,
       p_zona: Intl.DateTimeFormat().resolvedOptions().timeZone,
     })
     return error ? 'failed' : null
@@ -74,4 +75,16 @@ export async function removePush() {
   if (!subscription) return
   await supabase.from('suscripciones').delete().eq('endpoint', subscription.endpoint)
   await subscription.unsubscribe()
+}
+
+/** Muestra una en este celular, sin pasar por el servidor: prueba permisos y ajustes. */
+export async function testPush(title: string, body: string) {
+  const worker = await registration()
+  if (!worker || Notification.permission !== 'granted') return false
+  await worker.showNotification(title, {
+    body,
+    icon: '/icons/icon-192.png',
+    badge: '/icons/badge.png',
+  })
+  return true
 }

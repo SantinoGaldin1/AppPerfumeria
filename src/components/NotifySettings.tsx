@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { es } from '../i18n/es.ts'
-import { getPush, savePush, type Hours } from '../services/push.ts'
+import { getPush, savePush, testPush, type Hours } from '../services/push.ts'
+import { TimePicker } from './TimePicker.tsx'
 import { useLoad } from './useLoad.ts'
 
 const t = es.push
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
+const DEFAULT = 8 * 60 // las 8:00
 
 /** Interruptor y hora de las notificaciones: la diaria, o la del administrador. */
 export function NotifySettings({ admin }: { admin?: boolean }) {
@@ -14,14 +15,18 @@ export function NotifySettings({ admin }: { admin?: boolean }) {
   const [error, setError] = useState('')
 
   const hours = saved ?? loaded
-  const key = admin ? 'hora_admin' : 'hora'
+  const key = admin ? 'minuto_admin' : 'minuto'
   const value = hours?.[key] ?? null
 
   async function save(next: number | null) {
     if (!hours) return
     setBusy(true)
     setError('')
-    const updated = { hora: hours.hora, hora_admin: hours.hora_admin, [key]: next }
+    const updated = {
+      minuto: hours.minuto,
+      minuto_admin: hours.minuto_admin,
+      [key]: next,
+    }
     const problem = await savePush(updated)
     if (problem) setError(t[problem])
     else setSaved(updated)
@@ -42,26 +47,27 @@ export function NotifySettings({ admin }: { admin?: boolean }) {
               role="switch"
               checked={value !== null}
               disabled={!hours || busy}
-              onChange={(event) => save(event.target.checked ? 8 : null)}
+              onChange={(event) => save(event.target.checked ? DEFAULT : null)}
             />
             {t.enable}
           </label>
           {value !== null && (
-            <label className="push__hour">
-              {t.hour}
-              <select
-                className="input"
-                value={value}
-                disabled={busy}
-                onChange={(event) => save(Number(event.target.value))}
+            <>
+              <div className="push__hour">
+                <span>{t.hour}</span>
+                <TimePicker value={value} disabled={busy} onChange={save} />
+              </div>
+              <button
+                className="button-secondary"
+                type="button"
+                onClick={async () => {
+                  const shown = await testPush(t.testTitle, t.testBody).catch(() => false)
+                  setError(shown ? '' : t.denied)
+                }}
               >
-                {HOURS.map((hour) => (
-                  <option key={hour} value={hour}>
-                    {hour}:00
-                  </option>
-                ))}
-              </select>
-            </label>
+                {t.test}
+              </button>
+            </>
           )}
         </>
       )}
