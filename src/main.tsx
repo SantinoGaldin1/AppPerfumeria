@@ -15,13 +15,13 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/sw.js')
 }
 
-// StrictMode solo actúa en desarrollo: avisa sobre usos problemáticos de React.
 // Mantener apretado no abre el menú del navegador (buscar, abrir en otra pestaña),
 // salvo en los campos, donde hace falta para pegar
 document.addEventListener('contextmenu', (event) => {
   if (!(event.target as Element).closest?.('input, textarea')) event.preventDefault()
 })
 
+// StrictMode solo actúa en desarrollo: avisa sobre usos problemáticos de React.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
