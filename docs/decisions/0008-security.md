@@ -3,6 +3,7 @@
 Fecha: 2026-12-24
 
 **Decisión:**
+
 - Cabeceras de seguridad en `public/_headers` (CSP, HSTS, sin marcos ajenos, permisos).
   Si se agrega un servicio externo nuevo, hay que sumarlo a la CSP o el navegador lo bloquea.
 - Las reglas de los formularios se repiten en la base (largos, familias válidas).

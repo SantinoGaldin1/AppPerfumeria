@@ -9,25 +9,30 @@ import { supabase } from './supabase.ts'
 const toMessage = (error: AuthError | null) =>
   error ? authErrorMessage(error.code) : null
 
-export async function signIn(email: string, password: string) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password })
+export async function signIn(email: string, password: string, captchaToken?: string) {
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+    options: { captchaToken },
+  })
   return toMessage(error)
 }
 
 /** needsConfirmation: true si Supabase pide confirmar el email antes de entrar. */
-export async function signUp(email: string, password: string) {
+export async function signUp(email: string, password: string, captchaToken?: string) {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: window.location.origin },
+    options: { emailRedirectTo: window.location.origin, captchaToken },
   })
   return { error: toMessage(error), needsConfirmation: !error && !data.session }
 }
 
-export async function sendPasswordRecovery(email: string) {
+export async function sendPasswordRecovery(email: string, captchaToken?: string) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     // El enlace del correo vuelve a la app con una sesión temporal
     redirectTo: `${window.location.origin}/cambiar-clave`,
+    captchaToken,
   })
   return toMessage(error)
 }

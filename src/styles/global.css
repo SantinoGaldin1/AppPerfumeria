@@ -3421,3 +3421,194 @@ body::before {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ---------- Carga de varios y colección vacía ---------- */
+
+.ways {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+}
+
+.ways li:first-child a {
+  border-color: var(--accent-gold);
+}
+
+.ways a > svg {
+  flex: none;
+  color: var(--accent-gold-light);
+}
+
+.ways span {
+  flex: 1;
+}
+
+.ways small {
+  display: block;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.picks__tabs {
+  justify-content: center;
+}
+
+.picks__tip {
+  padding: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.screen h2.picks__title {
+  font-size: var(--fs-md);
+}
+
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.pick:has(input:checked) {
+  border-color: var(--accent-gold);
+}
+
+.pick--owned {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pick input {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  accent-color: var(--accent-gold);
+}
+
+.pick span {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick small {
+  display: block;
+  color: var(--accent-gold);
+}
+
+.pick em {
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-style: normal;
+}
+
+/* "Agregar N" queda a mano mientras se recorre la lista */
+.picks__add {
+  position: sticky;
+  bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* Nombres largos: dos renglones como mucho, para que las tarjetas queden parejas */
+.perfume-card__name,
+.perfume-card__brand {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.captcha {
+  display: flex;
+  justify-content: center;
+  min-height: 65px;
+}
+
+/* ---------- Transiciones ---------- */
+
+/* Una pantalla nueva entra desde la derecha; al volver, desde la izquierda */
+.frame > * {
+  animation: screen-in 0.24s ease-out backwards;
+}
+
+.frame--back > * {
+  animation-name: screen-back;
+}
+
+.pager {
+  animation: fade-in 0.2s ease-out backwards;
+}
+
+.sheet[open] {
+  animation: sheet-in 0.25s ease-out backwards;
+}
+
+@keyframes screen-in {
+  from {
+    translate: 1.5rem 0;
+    opacity: 0;
+  }
+}
+
+@keyframes screen-back {
+  from {
+    translate: -1.5rem 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    translate: 0 2rem;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame > *,
+  .pager,
+  .sheet[open] {
+    animation: none;
+  }
+}
+
+.photo__button {
+  gap: var(--space-2);
+}

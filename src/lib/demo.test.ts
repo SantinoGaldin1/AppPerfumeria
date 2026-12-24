@@ -22,6 +22,13 @@ describe('createDemoDb', () => {
     expect(query('usos', 'GET', by('fecha=eq.2026-01-01'))).toHaveLength(0)
   })
 
+  it('agrega varios sin repetir lo que ya estaba', () => {
+    const query = createDemoDb()
+    const before = query('coleccion', 'GET', none).length
+    query('coleccion', 'POST', none, [{ perfume_id: 'p0' }, { perfume_id: 'p6' }])
+    expect(query('coleccion', 'GET', none)).toHaveLength(before + 1)
+  })
+
   it('busca en el catálogo por palabras', () => {
     const query = createDemoDb()
     const params = by(

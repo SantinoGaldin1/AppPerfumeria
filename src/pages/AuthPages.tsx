@@ -43,8 +43,9 @@ export function LoginPage() {
           </button>
         </>
       }
-      onSubmit={async ({ email, password }) => ({
-        error: await signIn(email, password),
+      captcha
+      onSubmit={async ({ email, password }, captcha) => ({
+        error: await signIn(email, password, captcha),
       })}
     >
       <Link to="/recuperar">{t.toRecover}</Link>
@@ -61,8 +62,9 @@ export function RegisterPage() {
       fields={[emailField, newPasswordField]}
       schema={registerSchema}
       extra={<GoogleButton />}
-      onSubmit={async ({ email, password }) => {
-        const { error, needsConfirmation } = await signUp(email, password)
+      captcha
+      onSubmit={async ({ email, password }, captcha) => {
+        const { error, needsConfirmation } = await signUp(email, password, captcha)
         return { error, success: needsConfirmation ? t.confirmEmail : undefined }
       }}
     >
@@ -78,8 +80,9 @@ export function RecoverPage() {
       submitLabel={t.recoverButton}
       fields={[emailField]}
       schema={recoverSchema}
-      onSubmit={async ({ email }) => {
-        const error = await sendPasswordRecovery(email)
+      captcha
+      onSubmit={async ({ email }, captcha) => {
+        const error = await sendPasswordRecovery(email, captcha)
         // Mismo mensaje exista o no la cuenta, para no revelar quién está registrado
         return { error, success: error ? undefined : t.recoverySent }
       }}

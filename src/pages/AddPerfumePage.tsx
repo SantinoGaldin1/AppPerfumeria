@@ -151,6 +151,11 @@ export function AddPerfumePage() {
           {wish && nameSearch}
           <PhotoPicker onPick={analyze} />
           {!wish && nameSearch}
+          {!wish && (
+            <Link className="button-secondary" to="/agregar-varios">
+              {es.many.open}
+            </Link>
+          )}
           <button
             className="link-button"
             type="button"

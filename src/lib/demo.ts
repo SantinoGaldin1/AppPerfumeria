@@ -126,7 +126,7 @@ export function createDemoDb(now = new Date()) {
     table: string,
     method: string,
     params: URLSearchParams,
-    body?: Row,
+    body?: Row | Row[],
   ): Row[] {
     const rows = tables[table] ?? []
     // Como en la base: estas tablas traen los datos del perfume adentro
@@ -136,13 +136,19 @@ export function createDemoDb(now = new Date()) {
         : row
 
     if (method === 'POST' && body) {
-      const row = { id: `n${next++}`, nota_personal: null, ...body }
-      rows.push(row)
-      return [row]
+      const added = (Array.isArray(body) ? body : [body])
+        // Como en la base: el mismo perfume no entra dos veces en la colección
+        .filter(
+          (item) =>
+            table !== 'coleccion' || !rows.some((r) => r.perfume_id === item.perfume_id),
+        )
+        .map((item) => ({ id: `n${next++}`, nota_personal: null, foto: null, ...item }))
+      rows.push(...added)
+      return added
     }
     const found = rows.filter((row) => matches(row, params))
     if (method === 'DELETE') tables[table] = rows.filter((row) => !found.includes(row))
-    if (method === 'PATCH') found.forEach((row) => Object.assign(row, body))
+    if (method === 'PATCH') found.forEach((row) => Object.assign(row, body as Row))
     return found.map(joined)
   }
 }
