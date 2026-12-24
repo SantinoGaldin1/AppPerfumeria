@@ -3701,3 +3701,261 @@ body::before {
   color: var(--text-secondary);
   font-size: var(--fs-xs);
 }
+
+/* ---------- Combinar ---------- */
+.combine h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-md);
+}
+
+.combine__lead {
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.combine__empty {
+  text-align: center;
+}
+
+.combine__slots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* El "+" dorado que une los dos lugares */
+.combine__slots::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+}
+
+.combine__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 13rem;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.combine__slot small,
+.combine__names small,
+.combine__change {
+  color: var(--text-secondary);
+}
+
+.combine__slot--empty {
+  border-style: dashed;
+  border-color: var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.combine__slot--empty[aria-pressed='true'] {
+  border-color: var(--accent-purple-soft);
+  color: var(--text-primary);
+}
+
+.combine__change {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-xs);
+}
+
+.combine__change svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.combine__slot .bottle,
+.combine__slot .perfume-photo {
+  width: 4.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+.combine__row .bottle,
+.combine__row .perfume-photo,
+.combine__steps .bottle,
+.combine__steps .perfume-photo {
+  flex: none;
+  width: 2.75rem;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+.combine__list,
+.combine__steps,
+.combine__verdict ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.combine__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.combine section + section {
+  margin-top: var(--space-2);
+}
+
+.combine__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+}
+
+.combine__duo {
+  display: flex;
+  flex: none;
+}
+
+.combine__names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.combine__badge {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+}
+
+/* Cada veredicto tiene su color, además del texto */
+[data-level='ideal'] {
+  --level: var(--success);
+}
+
+[data-level='buena'] {
+  --level: var(--accent-gold-light);
+}
+
+[data-level='probar'] {
+  --level: var(--accent-purple-soft);
+}
+
+[data-level='evitar'] {
+  --level: var(--danger);
+}
+
+.combine__badge[data-level] {
+  color: var(--level);
+}
+
+.combine__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.combine__verdict {
+  border-color: var(--level);
+  text-align: center;
+}
+
+.combine__verdict h2 {
+  color: var(--level);
+  font-size: var(--fs-lg);
+}
+
+.combine__verdict li {
+  margin-top: var(--space-2);
+}
+
+.combine__meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+}
+
+.combine__meter span {
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--level);
+}
+
+[data-level='buena'] .combine__meter span:nth-child(n + 4),
+[data-level='probar'] .combine__meter span:nth-child(n + 3),
+[data-level='evitar'] .combine__meter span:nth-child(n + 2) {
+  background: var(--bg-elevated);
+}
+
+.combine__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.combine__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.combine__steps p {
+  display: flex;
+  flex-direction: column;
+}
+
+.combine__steps .combine__wait {
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.combine__wait svg {
+  width: 2.75rem;
+  color: var(--accent-gold);
+}
+
+.combine__search {
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.combine__help summary {
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.combine__help li {
+  margin-top: var(--space-2);
+}

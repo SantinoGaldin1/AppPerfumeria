@@ -48,3 +48,53 @@ export function suggestLayering<T>(
   const [base, top] = heavier ? [partner, pick] : [pick, partner]
   return { base, top, shared: sharedAccords(perfumeOf(base), perfumeOf(top)) }
 }
+
+/** De mejor a peor. */
+export type Level = 'ideal' | 'buena' | 'probar' | 'evitar'
+
+export type Rating<T> = Layering<T> & {
+  level: Level
+  families: Family[] // familias en común
+  sameWeight: boolean // no hay una base clara
+  score: number // para ordenar: más alto, mejor
+}
+
+const SWEET: Family[] = ['gourmand', 'ambar']
+const LEVEL_POINTS: Record<Level, number> = { ideal: 3, buena: 2, probar: 1, evitar: 0 }
+
+/**
+ * Qué tan bien se llevan dos perfumes elegidos a mano. El más pesado siempre queda
+ * de base; si pesan lo mismo, queda primero el primero.
+ */
+export function rateLayering<T>(
+  first: T,
+  second: T,
+  perfumeOf: (item: T) => Perfume,
+): Rating<T> {
+  const a = perfumeOf(first)
+  const b = perfumeOf(second)
+  const [base, top] = weight(b) > weight(a) ? [second, first] : [first, second]
+  const shared = sharedAccords(perfumeOf(base), perfumeOf(top))
+  const families = a.familias.filter((family) => b.familias.includes(family))
+  const sameWeight = weight(a) === weight(b)
+  const sweet = [a, b].every((p) => p.familias.some((f) => SWEET.includes(f)))
+
+  let level: Level
+  if (a.intensidad === 'pesado' && b.intensidad === 'pesado')
+    level = sweet ? 'evitar' : 'probar'
+  else if (sameWeight) level = shared.length ? 'buena' : 'probar'
+  else if (shared.length) level = 'ideal'
+  else level = families.length ? 'buena' : 'probar'
+
+  const score = LEVEL_POINTS[level] * 100 + affinity(a, b)
+  return { base, top, shared, families, sameWeight, level, score }
+}
+
+/** Las mejores parejas de la colección (solo las recomendables). */
+export function bestPairs<T>(items: T[], perfumeOf: (item: T) => Perfume, limit = 3) {
+  return items
+    .flatMap((a, i) => items.slice(i + 1).map((b) => rateLayering(a, b, perfumeOf)))
+    .filter((pair) => pair.level === 'ideal' || pair.level === 'buena')
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+}

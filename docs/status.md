@@ -30,7 +30,8 @@
 - Antes de compartir el link: publicar `read-label` con
   20 y 3. Después, paso 10 y APK.
 - El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
-- El tercer botón del "+" está reservado.
+- En `dev`, sin publicar: pantalla "Combinar" (`/combinar`), tercer botón del "+". Los
+  niveles (ideal, buena, para probar, mejor no) están en `src/lib/layering.ts`.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 

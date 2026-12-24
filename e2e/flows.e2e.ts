@@ -47,6 +47,23 @@ test('lo usado hoy queda en el Diario', async ({ page }) => {
   await expect(screen(page).locator('li.card')).toHaveCount(1)
 })
 
+test('en Combinar se busca, se eligen dos y Volver regresa a la lista', async ({
+  page,
+}) => {
+  await enterDemo(page)
+  await page.getByRole('button', { name: 'Abrir acciones rápidas' }).click()
+  await page.getByRole('button', { name: 'Combinar' }).click()
+  // El de Combinar: el de la colección puede seguir en pantalla mientras carga
+  const search = page.locator('.combine__search')
+  await search.fill('khamrah')
+  await expect(page.locator('.combine__row:has(small)')).toHaveCount(1)
+  await page.locator('.combine__row:has(small)').click()
+  await page.locator('.combine__row:has(small)').first().click()
+  await expect(page.locator('.combine__verdict')).toBeVisible()
+  await page.getByRole('link', { name: 'Volver' }).click()
+  await expect(page).toHaveURL(/\/combinar$/)
+})
+
 test('las cuatro pantallas principales abren', async ({ page }) => {
   await enterDemo(page)
   for (const [name, title] of [

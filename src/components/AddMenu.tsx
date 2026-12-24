@@ -1,4 +1,4 @@
-import { Camera, Ellipsis, Heart, Plus } from 'lucide-react'
+import { Camera, Heart, Layers, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { es } from '../i18n/es.ts'
@@ -64,11 +64,17 @@ export function AddMenu() {
             <Heart aria-hidden="true" />
           </span>
         </button>
-        {/* Tercer lugar reservado: todavía sin función */}
-        <button className="add-menu__item" type="button" disabled>
-          {t.soon}
+        <button
+          className="add-menu__item"
+          type="button"
+          onClick={() => {
+            close()
+            void navigate('/combinar')
+          }}
+        >
+          {t.combine}
           <span>
-            <Ellipsis aria-hidden="true" />
+            <Layers aria-hidden="true" />
           </span>
         </button>
       </div>

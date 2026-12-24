@@ -234,6 +234,12 @@ export function TodayPage() {
                       {t.layering.shared} {formatAccords(layering.shared)}
                     </p>
                   )}
+                  <Link
+                    className="button-secondary"
+                    to={`/combinar?a=${layering.base.id}&b=${layering.top.id}`}
+                  >
+                    {t.layering.open}
+                  </Link>
                 </section>
               )}
             </>
