@@ -66,12 +66,19 @@ export type Notices = Awaited<ReturnType<typeof fetchNotices>>
 export const unreadCount = ({ notices, outdated }: Notices) =>
   notices.filter((notice) => !notice.leido).length + (outdated ? 1 : 0)
 
-export async function markRead() {
-  const { error } = await supabase
-    .from('avisos')
-    .update({ leido: true })
-    .eq('leido', false)
+/** Marca como leído un aviso o, sin id, todos. */
+export async function markRead(id?: string) {
+  const request = supabase.from('avisos').update({ leido: true }).eq('leido', false)
+  const { error } = await (id ? request.eq('id', id) : request)
   if (error) throw error
+  cache.refresh()
+}
+
+export async function deleteNotices() {
+  // La base solo deja borrar los propios; el filtro es obligatorio para borrar
+  const { error } = await supabase.from('avisos').delete().not('id', 'is', null)
+  if (error) throw error
+  cache.refresh()
 }
 
 export async function appeal(message: string) {

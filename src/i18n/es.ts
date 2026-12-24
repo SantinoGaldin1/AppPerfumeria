@@ -71,7 +71,12 @@ export const es = {
   notices: {
     title: 'Avisos',
     open: (count: number) => (count ? `Avisos: ${count} sin leer` : 'Avisos'),
-    empty: 'No tenés avisos.',
+    empty: 'No hay avisos para mostrar.',
+    filter: 'Qué avisos ver',
+    filters: { all: 'Todas', unread: 'No leídas', read: 'Leídas' },
+    readAll: 'Marcar todas como leídas',
+    deleteAll: 'Borrar todas',
+    askDelete: '¿Borrar todos los avisos?',
     update: 'Hay una versión nueva de FragApp',
     updateButton: 'Actualizar',
     noCity: 'Cargá tu ciudad para recomendarte según el clima',
