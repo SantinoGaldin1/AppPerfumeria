@@ -5,10 +5,12 @@ import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { DeleteAccount } from '../components/DeleteAccount.tsx'
 import { DemoChip } from '../components/DemoChip.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
+import { NotifySettings } from '../components/NotifySettings.tsx'
 import { ProfileEditor } from '../components/ProfileEditor.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
+import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { cache } from '../lib/cache.ts'
 import { prefersDrawings, setPrefersDrawings } from '../lib/preferences.ts'
 import { signOut } from '../services/auth.ts'
@@ -57,7 +59,7 @@ export function ProfilePage() {
 
   return (
     <main className="screen profile">
-      <h1>{es.nav.profile}</h1>
+      <ScreenTitle title={es.nav.profile} />
       <DemoChip />
 
       <header className="profile__header">
@@ -90,6 +92,8 @@ export function ProfilePage() {
       </ul>
 
       <LocationForm />
+
+      {!demo && <NotifySettings />}
 
       <section className="card">
         <h2>{t.viewTitle}</h2>

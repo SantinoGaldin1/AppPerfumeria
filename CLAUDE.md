@@ -157,6 +157,8 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 **Administrador y demo** (ver `docs/decisions/0009-admin-and-demo.md`): `/admin` solo para quien figure en `administradores`; "Probar sin cuenta" usa datos de ejemplo en el dispositivo. Una función nueva que lea o guarde datos debe andar también en la demo (`src/lib/demo.ts`).
 
+**Avisos** (ver `docs/decisions/0010-notifications.md`): campanita (`/avisos`) con suspensiones, apelaciones, perfumes aprobados y versión nueva; notificación diaria opcional al celular (función `notify`, se publica con `npx supabase functions deploy notify --use-api --no-verify-jwt`).
+
 ## Alcance del MVP
 **Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones, Wishlist y Diario.
 

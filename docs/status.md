@@ -13,7 +13,9 @@
   spam). "Confirm email" sigue apagado hasta tener dominio.
 - Publicado: revisión completa del catálogo, suspender usuarios, aviso en color y
   confirmación al cerrar sesión (migración `20261224180000_admin_review_and_suspend.sql`).
-- Pendiente de decidir: notificaciones push (administrador y recomendación diaria).
+- En `dev`, sin publicar: campanita con avisos y apelaciones, y notificaciones. Falta:
+  aplicar `20261224210000_notices.sql`, `node scripts/vapid.mjs`, publicar `notify` y correr
+  `supabase/admin/schedule-notify.sql`. La función no se probó (no hay Deno local).
 - Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
 - Migraciones que el autor tiene que aplicar tras publicar:
   `npx supabase db push --remote`.

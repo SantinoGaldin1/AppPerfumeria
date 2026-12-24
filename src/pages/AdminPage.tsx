@@ -1,8 +1,10 @@
 import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { AdminAppeals } from '../components/AdminAppeals.tsx'
 import { AdminUsers } from '../components/AdminUsers.tsx'
 import { BackLink } from '../components/BackLink.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
+import { NotifySettings } from '../components/NotifySettings.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
@@ -270,6 +272,12 @@ export function AdminPage() {
       <h1>{t.title}</h1>
       {!summary && <Skeleton />}
       {summary?.failed && <p role="alert">{t.failed}</p>}
+      {data && (
+        <>
+          <NotifySettings admin />
+          <AdminAppeals />
+        </>
+      )}
 
       {data && (
         <>

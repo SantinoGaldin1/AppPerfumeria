@@ -6,6 +6,7 @@ import { Skeleton } from '../components/Skeleton.tsx'
 import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
+import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { isRecent, localDate } from '../lib/diary.ts'
 import { suggestLayering } from '../lib/layering.ts'
 import { formatAccords } from '../lib/perfume.ts'
@@ -89,7 +90,7 @@ export function TodayPage() {
 
   return (
     <main className="screen">
-      <h1>{es.nav.today}</h1>
+      <ScreenTitle title={es.nav.today} />
       <p className="today__date">
         {now.toLocaleDateString('es-AR', {
           weekday: 'long',

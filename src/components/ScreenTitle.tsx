@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
 import { getLocation } from '../services/profile.ts'
 import { getWeather } from '../services/weather/index.ts'
+import { Bell } from './Bell.tsx'
 import { useLoad } from './useLoad.ts'
 
 async function loadWeather() {
@@ -12,7 +13,7 @@ async function loadWeather() {
   return { city: city.name, degrees: Math.round(temperature) }
 }
 
-/** Título centrado, con el clima en un círculo al costado. Tocarlo lleva a Hoy. */
+/** Título centrado: a la izquierda el clima (lleva a Hoy) y a la derecha la campanita. */
 export function ScreenTitle({ title }: { title: string }) {
   const state = useLoad(loadWeather)
   const weather = state?.data
@@ -20,6 +21,7 @@ export function ScreenTitle({ title }: { title: string }) {
   return (
     <header className="screen-title">
       <h1>{title}</h1>
+      <Bell />
       {/* Mientras carga o si falla, no se muestra nada: no es esencial */}
       {state && !state.failed && (
         <Link

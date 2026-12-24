@@ -33,6 +33,9 @@ const WherePage = lazy(() =>
 const AdminPage = lazy(() =>
   import('./pages/AdminPage.tsx').then((m) => ({ default: m.AdminPage })),
 )
+const NoticesPage = lazy(() =>
+  import('./pages/NoticesPage.tsx').then((m) => ({ default: m.NoticesPage })),
+)
 const WishlistPage = lazy(() =>
   import('./pages/WishlistPage.tsx').then((m) => ({ default: m.WishlistPage })),
 )
@@ -65,6 +68,7 @@ function App() {
               <Route path="/diario" element={null} />
               <Route path="/wishlist" element={<WishlistPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/avisos" element={<NoticesPage />} />
               <Route path="/atomizar" element={<WherePage />} />
               <Route path="/perfil" element={null} />
             </Route>
