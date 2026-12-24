@@ -96,6 +96,23 @@ test('en Preguntas frecuentes se busca y se abre una respuesta', async ({ page }
   await expect(page.getByText('No hay un tope en tu colección')).toBeVisible()
 })
 
+test('se puede opinar y corregir un perfume', async ({ page }) => {
+  await enterDemo(page)
+  await tab(page, 'Hoy').click()
+  const name = screen(page).locator('.today__pick > strong')
+  const first = await name.innerText()
+  await screen(page).getByRole('button', { name: 'No era para hoy' }).click()
+  await expect(name).not.toHaveText(first)
+
+  await tab(page, 'Colección').click()
+  await screen(page).locator('.perfume-card').first().click()
+  await page.getByText('¿No coincide con tu perfume?').click()
+  await page.locator('.correction .chip', { hasText: 'Liviano' }).click()
+  await page.getByRole('button', { name: 'Guardar para mí' }).click()
+  await expect(page.getByText('Lo estás viendo con tus datos')).toBeVisible()
+  await expect(page.locator('.detail .intensity')).toContainText('Liviano')
+})
+
 test('las cuatro pantallas principales abren', async ({ page }) => {
   await enterDemo(page)
   for (const [name, title] of [

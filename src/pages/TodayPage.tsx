@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
@@ -12,6 +13,7 @@ import { suggestLayering } from '../lib/layering.ts'
 import { formatAccords } from '../lib/perfume.ts'
 import {
   climateOf,
+  feedbackPoints,
   isNight,
   OCCASIONS,
   rankPerfumes,
@@ -21,7 +23,8 @@ import {
 } from '../lib/recommendation.ts'
 import { layeringSprays, spraysFor, type Presence } from '../lib/sprays.ts'
 import { listCollection } from '../services/collection.ts'
-import { listUses } from '../services/diary.ts'
+import { addUse, listUses } from '../services/diary.ts'
+import { listOpinions, rate } from '../services/feedback.ts'
 import { getLocation } from '../services/profile.ts'
 import { getWeather } from '../services/weather/index.ts'
 
@@ -38,12 +41,13 @@ async function loadWeather() {
 }
 
 async function loadToday() {
-  const [items, weather, uses] = await Promise.all([
+  const [items, weather, uses, opinions] = await Promise.all([
     listCollection(),
     loadWeather(),
     listUses().catch(() => []), // sin Diario igual se recomienda
+    listOpinions().catch(() => []),
   ])
-  return { items, weather, uses }
+  return { items, weather, uses, opinions }
 }
 
 /** Hoy: el perfume recomendado según el clima, la hora y la ocasión. */
@@ -56,7 +60,10 @@ export function TodayPage() {
   const now = new Date()
   // Número de día en la hora local: cambia a medianoche
   const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60_000) / 86_400_000)
-  const { items = [], weather, uses = [] } = state?.data ?? {}
+  const { items = [], weather, uses = [], opinions = [] } = state?.data ?? {}
+  const [message, setMessage] = useState('')
+  const { pathname, search } = useLocation()
+  const navigate = useNavigate()
   const today = localDate(now)
   const recent = new Set(
     uses.filter((use) => isRecent(use.fecha, today)).map((use) => use.perfumes.id),
@@ -70,7 +77,11 @@ export function TodayPage() {
   }
   const ranked = rankPerfumes(
     items,
-    (item) => ({ ...item.perfumes, recentlyUsed: recent.has(item.perfumes.id) }),
+    (item) => ({
+      ...item.perfumes,
+      recentlyUsed: recent.has(item.perfumes.id),
+      feedback: feedbackPoints(opinions, item.perfumes.id, context),
+    }),
     context,
     day,
   )
@@ -87,6 +98,38 @@ export function TodayPage() {
       occasion,
       presence,
     )
+
+  // "Lo usé" desde la notificación: llega como /hoy?usar=<perfume>
+  const toUse = pathname === '/hoy' ? new URLSearchParams(search).get('usar') : null
+  const owned = items.find((item) => item.perfumes.id === toUse)
+  useEffect(() => {
+    if (!owned) return
+    void navigate('/hoy', { replace: true })
+    addUse(owned.perfumes.id).then(
+      () => setMessage(t.used(owned.perfumes.nombre)),
+      () => setMessage(es.auth.errors.generic),
+    )
+  }, [owned, navigate])
+
+  const situation = { ocasion: occasion, clima: climate ?? 'sin_dato' }
+  const opinion =
+    pick &&
+    opinions.find(
+      (o) =>
+        o.perfume_id === pick.perfumes.id &&
+        o.ocasion === situation.ocasion &&
+        o.clima === situation.clima,
+    )
+
+  async function giveOpinion(gusta: boolean) {
+    try {
+      await rate({ perfume_id: pick.perfumes.id, ...situation, gusta })
+      setSkip(0)
+      setMessage(gusta ? t.liked : t.disliked)
+    } catch {
+      setMessage(es.auth.errors.generic)
+    }
+  }
 
   return (
     <main className="screen">
@@ -190,6 +233,27 @@ export function TodayPage() {
                   </button>
                 ))}
               </div>
+              <div className="today__opinion" role="group" aria-label={t.opinionLabel}>
+                <button
+                  type="button"
+                  aria-pressed={opinion?.gusta === true}
+                  onClick={() => giveOpinion(true)}
+                >
+                  <ThumbsUp aria-hidden="true" /> {t.like}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={opinion?.gusta === false}
+                  onClick={() => giveOpinion(false)}
+                >
+                  <ThumbsDown aria-hidden="true" /> {t.dislike}
+                </button>
+              </div>
+              {message && (
+                <p className="today__date" role="status">
+                  {message}
+                </p>
+              )}
               <UseButton perfumeId={pick.perfumes.id} />
               <div className="today__actions">
                 {ranked.length > 1 && (

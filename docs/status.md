@@ -43,9 +43,16 @@
 - Publicado: Preguntas frecuentes (`/preguntas`, textos en `src/i18n/faq.ts`) y "Combinar"
   ágil con cientos de perfumes. Probado con 20/30/40 usuarios simulados sobre una copia local
   de la base, sin errores ni datos cruzados.
-- En `dev`, sin publicar: cartel de límite de IA con cuenta regresiva y `notify` con urgencia
-  alta (hay que publicar la función). Cuota real de Gemini: 500 por día y 15 por minuto.
-  El sonido propio no se puede poner desde la web: se elige en Android.
+- Publicado: cartel de límite de IA con cuenta regresiva y `notify` con urgencia alta.
+  Cuota real de Gemini: 500 por día y 15 por minuto.
+- En pausa hasta que la prueben los amigos del autor: pasar a Capacitor (sin barra de
+  direcciones y con sonido propio). Sonido elegido: "cristal"
+  (`docs-personales/sonidos/fragapp-cristal.wav`, fuera de Git).
+
+- En `dev`, sin publicar: opiniones, correcciones, seguimiento en Administrador y
+  notificación con el nombre del perfume, "Lo usé" y recordatorio. Antes de pasar a `main`:
+  `npx supabase db push --remote` (migración `20261226000000_feedback.sql`) y publicar
+  `notify`.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 

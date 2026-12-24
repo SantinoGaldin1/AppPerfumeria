@@ -12,6 +12,7 @@ import {
   searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
+import { listCorrections } from './feedback.ts'
 import { thumbnail } from './image.ts'
 import { moveOldPhotos, removePhoto, shownPhoto, uploadPhoto } from './photos.ts'
 import { supabase } from './supabase.ts'
@@ -38,14 +39,32 @@ const itemSchema = z.object({
   }),
 })
 
-export type CollectionItem = z.infer<typeof itemSchema>
-export type CatalogPerfume = CollectionItem['perfumes']
+export type CollectionItem = z.infer<typeof itemSchema> & {
+  /** Los datos del catálogo, si la persona los corrigió para sí */
+  original?: Pick<CatalogPerfume, 'intensidad' | 'familias'>
+}
+export type CatalogPerfume = z.infer<typeof itemSchema>['perfumes']
 
 const COLUMNS =
   'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado)'
 
 // ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
 const OWNED = `foto, ${COLUMNS}`
+
+/** Aplica las correcciones propias: así las ven Hoy, Combinar y los filtros. */
+async function withCorrections(items: CollectionItem[]): Promise<CollectionItem[]> {
+  const own = new Map((await listCorrections()).map((c) => [c.perfume_id, c]))
+  return items.map((item) => {
+    const fix = own.get(item.perfumes.id)
+    if (!fix) return item
+    const { intensidad, familias } = item.perfumes
+    return {
+      ...item,
+      original: { intensidad, familias },
+      perfumes: { ...item.perfumes, intensidad: fix.intensidad, familias: fix.familias },
+    }
+  })
+}
 
 export async function listCollection(): Promise<CollectionItem[]> {
   const { data, error } = await supabase
@@ -55,7 +74,7 @@ export async function listCollection(): Promise<CollectionItem[]> {
   if (error) throw error
   const items = z.array(itemSchema).parse(data)
   void moveOldPhotos(items).catch(() => {})
-  return items
+  return withCorrections(items)
 }
 
 export async function getItem(id: string): Promise<CollectionItem | null> {
@@ -65,7 +84,7 @@ export async function getItem(id: string): Promise<CollectionItem | null> {
     .eq('id', id)
     .maybeSingle()
   if (error) throw error
-  return data ? itemSchema.parse(data) : null
+  return data ? (await withCorrections([itemSchema.parse(data)]))[0] : null
 }
 
 /** Catálogo compartido por texto: cada palabra puede estar en la marca o en el nombre. */

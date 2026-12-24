@@ -89,6 +89,8 @@ export function createDemoDb(now = new Date()) {
     perfumes,
     coleccion: [0, 1, 2, 3, 4, 5].map(owned),
     deseados: [6, 7].map(owned),
+    opiniones: [],
+    correcciones: [],
     usos: [1, 0, 3, 0, 5].map((p, i) => ({
       id: `u${i}`,
       perfume_id: `p${p}`,
@@ -136,6 +138,15 @@ export function createDemoDb(now = new Date()) {
         : row
 
     if (method === 'POST' && body) {
+      // "upsert": lo que coincide con las columnas únicas se reemplaza
+      const keys = params.get('on_conflict')?.split(',')
+      if (keys && !Array.isArray(body)) {
+        const item = body as Row
+        const same = (row: Row) =>
+          keys.every((key) => key === 'usuario_id' || row[key] === item[key])
+        tables[table] = [...rows.filter((row) => !same(row)), { ...item }]
+        return [item]
+      }
       const added = (Array.isArray(body) ? body : [body])
         // Como en la base: el mismo perfume no entra dos veces en la colección
         .filter(
