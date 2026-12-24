@@ -74,7 +74,7 @@ self.addEventListener('push', (event) => {
       vibrate: [80, 40, 80],
       data: { url: data.url ?? '/', useUrl: data.useUrl },
       // Botón para anotar el perfume sin buscarlo en la app
-      actions: data.useUrl ? [{ action: 'use', title: '✅ Lo usé' }] : [],
+      actions: data.useUrl ? [{ action: 'use', title: '✅ LO USÉ' }] : [],
     }),
   )
 })
