@@ -155,7 +155,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 **Pantallas y estados sin wireframe** (mismo sistema de diseño): inicio de sesión y registro, carga manual, perfil (ciudad para el clima), detalle de un perfume (ver, editar, eliminar), analizando foto, error, sin candidatos, límite diario de IA alcanzado y colección vacía.
 
-**Administrador y demo** (ver `docs/decisions/0009-admin-and-demo.md`): `/admin` solo para quien figure en `administradores`; "Probar sin cuenta" usa datos de ejemplo en el dispositivo. Una función nueva que lea o guarde datos debe andar también en la demo (`src/lib/demo.ts`).
+**Administrador y demo** (ver `docs/decisions/0009-admin-and-demo.md`): `/admin` solo para quien figure en `administradores`; "Probar sin cuenta" usa datos de ejemplo en el dispositivo y solo aparece en `/login?demo` (enlace del portfolio). Una función nueva que lea o guarde datos debe andar también en la demo (`src/lib/demo.ts`).
 
 **Avisos** (ver `docs/decisions/0010-notifications.md`): campanita (`/avisos`) con suspensiones, apelaciones, perfumes aprobados y versión nueva; notificación diaria opcional al celular (función `notify`, se publica con `npx supabase functions deploy notify --use-api --no-verify-jwt`).
 

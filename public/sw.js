@@ -68,6 +68,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title ?? 'FragApp', {
       body: data.body,
+      // Sin imagen propia Chrome pone la inicial del sitio: una transparente la evita
+      icon: '/icons/blank.png',
       badge: '/icons/badge.png',
       vibrate: [80, 40, 80],
       data: { url: data.url ?? '/' },

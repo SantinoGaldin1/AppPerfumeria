@@ -35,6 +35,9 @@
 - Publicado: README y capturas nuevas, y login sin scroll en celulares bajos.
 - APK generada con PWABuilder (`dev.pages.fragapp`), publicada en Releases de GitHub. La
   clave de firma la guarda el autor fuera del repositorio. Falta probarla en el celular.
+- Publicado: sin recarga al deslizar, demo solo en `/login?demo` y notificación sin la inicial
+  (falta confirmarlo en el celular). En la APK la barra con la dirección sigue apareciendo al
+  abrir; la firma y `assetlinks.json` están bien.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 

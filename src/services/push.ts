@@ -83,6 +83,7 @@ export async function testPush(title: string, body: string) {
   if (!worker || Notification.permission !== 'granted') return false
   await worker.showNotification(title, {
     body,
+    icon: '/icons/blank.png', // si no, Chrome pone la inicial del sitio
     badge: '/icons/badge.png',
   })
   return true
