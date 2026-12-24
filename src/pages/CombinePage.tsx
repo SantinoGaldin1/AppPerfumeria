@@ -1,5 +1,5 @@
 import { ArrowDown, Plus, RefreshCw } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
@@ -48,7 +48,10 @@ export function CombinePage() {
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
   const location = useLocation()
-  const items = state?.data?.items ?? []
+  const data = state?.data
+  const items = useMemo(() => data?.items ?? [], [data])
+  // Compara todas las parejas: con cientos de perfumes, solo cuando cambia la colección
+  const best = useMemo(() => bestPairs(items, perfumeOf), [items])
   // La elección vive en la dirección: al volver desde otra pantalla se conserva
   const picks = ['a', 'b'].map((key) => items.find((i) => i.id === params.get(key)))
   const [first, second] = picks
@@ -92,7 +95,7 @@ export function CombinePage() {
       rating: chosen && rateLayering(chosen, item, perfumeOf),
     }))
     .sort((x, y) => (y.rating?.score ?? 0) - (x.rating?.score ?? 0))
-  const ideas = chosen ? [] : bestPairs(items, perfumeOf)
+  const ideas = chosen ? [] : best
 
   return (
     <main className="screen combine">

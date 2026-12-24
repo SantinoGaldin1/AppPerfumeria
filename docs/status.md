@@ -40,6 +40,10 @@
   abrir; la firma y `assetlinks.json` están bien.
 - Publicado: sin selección de texto, menú al mantener apretado ni recuadro al tocar.
 
+- Publicado: Preguntas frecuentes (`/preguntas`, textos en `src/i18n/faq.ts`) y "Combinar"
+  ágil con cientos de perfumes. Probado con 20/30/40 usuarios simulados sobre una copia local
+  de la base, sin errores ni datos cruzados.
+
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
 1. En `dev`, límites de `read-label` a 20 y 3; commit y push.
