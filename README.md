@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/assets/logo.webp" width="300" alt="FragApp">
+<picture><img src="src/assets/logo.webp" width="300" alt="FragApp"></picture>
 
 ### ¿Qué perfume me pongo hoy?
 
@@ -8,14 +8,15 @@ Sacale una foto a tus frascos y FragApp arma tu colección, elige cuál usar seg
 la ocasión, y te enseña a combinarlos.
 
 [![CI](https://github.com/SantinoGaldin1/AppPerfumeria/actions/workflows/ci.yml/badge.svg)](https://github.com/SantinoGaldin1/AppPerfumeria/actions/workflows/ci.yml)
-![React](https://img.shields.io/badge/React_19-20232a?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-1c1c1c?logo=supabase)
-![PWA](https://img.shields.io/badge/PWA-instalable-6d3fc0)
+<picture><img src="https://img.shields.io/badge/React_19-20232a?logo=react" alt="React"></picture>
+<picture><img src="https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript"></picture>
+<picture><img src="https://img.shields.io/badge/Supabase-1c1c1c?logo=supabase" alt="Supabase"></picture>
+<picture><img src="https://img.shields.io/badge/PWA-instalable-6d3fc0" alt="PWA"></picture>
 
 ## [▶ Probar la demo](https://fragapp.pages.dev/login?demo) · [📱 Descargar para Android](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk)
 
-Tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de tu equipo.
+En ese enlace, tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de tu
+equipo. La app instalada no ofrece la demo.
 
 </div>
 
@@ -114,6 +115,8 @@ flowchart LR
 
 **Android:** [descargá la APK](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk),
 abrila y permití "instalar apps desconocidas" cuando el teléfono lo pida.
+
+Los cambios llegan solos a la app instalada: no hace falta bajar la APK otra vez.
 
 **iPhone (o sin instalar la APK):** abrí [la app](https://fragapp.pages.dev) y elegí
 **"Agregar a pantalla de inicio"**. Queda a pantalla completa, como una app.
