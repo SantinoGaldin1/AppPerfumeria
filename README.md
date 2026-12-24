@@ -13,7 +13,7 @@ la ocasión, y te enseña a combinarlos.
 ![Supabase](https://img.shields.io/badge/Supabase-1c1c1c?logo=supabase)
 ![PWA](https://img.shields.io/badge/PWA-instalable-6d3fc0)
 
-## [▶ Probar la demo](https://fragapp.pages.dev) · [📱 Descargar para Android](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk)
+## [▶ Probar la demo](https://fragapp.pages.dev/login?demo) · [📱 Descargar para Android](https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp.apk)
 
 Tocá **"Probar sin cuenta"**: no hace falta registrarse y los datos no salen de tu equipo.
 

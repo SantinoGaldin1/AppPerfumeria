@@ -5,7 +5,7 @@ async function enterDemo(page: Page) {
   // Sin clima real: las pruebas no dependen de internet
   await page.route('https://api.open-meteo.com/**', (route) => route.abort())
   await page.addInitScript(() => localStorage.setItem('fragapp:bienvenida', '1'))
-  await page.goto('/login')
+  await page.goto('/login?demo')
   await page.locator('.welcome').click() // saltea la animación
   await page.getByRole('button', { name: 'Probar sin cuenta' }).click()
   await expect(page.getByRole('heading', { name: 'Mi colección' })).toBeVisible()
@@ -19,6 +19,12 @@ const screen = (page: Page) => page.locator('.pager__screen:not([inert])')
 
 const tab = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('link', { name })
+
+test('la demo no se ofrece sin su enlace', async ({ page }) => {
+  await page.goto('/login')
+  await expect(page.getByRole('button', { name: 'Continuar con Google' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Probar sin cuenta' })).toHaveCount(0)
+})
 
 test('la demo muestra una colección con perfumes', async ({ page }) => {
   await enterDemo(page)

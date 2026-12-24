@@ -1,5 +1,5 @@
 // Las cuatro pantallas de cuenta. Comparten AuthForm y solo cambian campos y acción.
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
 import { AuthForm, type Field } from '../components/AuthForm.tsx'
 import { GoogleButton } from '../components/GoogleButton.tsx'
@@ -29,6 +29,9 @@ const newPasswordField: Field = {
 
 // Al entrar no hace falta navegar: SessionRoute detecta la sesión y redirige
 export function LoginPage() {
+  // La demo no se ofrece en la app: solo con el enlace del portfolio (/login?demo)
+  const showDemo = new URLSearchParams(useLocation().search).has('demo')
+
   return (
     <AuthForm
       title={t.loginTitle}
@@ -38,9 +41,11 @@ export function LoginPage() {
       extra={
         <>
           <GoogleButton />
-          <button className="button-secondary" type="button" onClick={enterDemo}>
-            {es.demo.enter}
-          </button>
+          {showDemo && (
+            <button className="button-secondary" type="button" onClick={enterDemo}>
+              {es.demo.enter}
+            </button>
+          )}
         </>
       }
       captcha
