@@ -10,6 +10,12 @@ export default {
       return Response.json({ code: 'not_confirmed' }, { status: 400 })
     }
 
+    // Primero sus fotos: no se borran solas con la cuenta
+    const folder = context.userClaims!.id
+    const photos = context.supabaseAdmin.storage.from('fotos')
+    const { data: files } = await photos.list(folder, { limit: 1000 })
+    if (files?.length) await photos.remove(files.map((file) => `${folder}/${file.name}`))
+
     const { error } = await context.supabaseAdmin.auth.admin.deleteUser(
       context.userClaims!.id,
     )

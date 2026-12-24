@@ -1,0 +1,63 @@
+import { expect, test, type Page } from '@playwright/test'
+
+/** Entra a la demo como alguien que ya vio la bienvenida. */
+async function enterDemo(page: Page) {
+  // Sin clima real: las pruebas no dependen de internet
+  await page.route('https://api.open-meteo.com/**', (route) => route.abort())
+  await page.addInitScript(() => localStorage.setItem('fragapp:bienvenida', '1'))
+  await page.goto('/login')
+  await page.locator('.welcome').click() // saltea la animación
+  await page.getByRole('button', { name: 'Probar sin cuenta' }).click()
+  await expect(page.getByRole('heading', { name: 'Mi colección' })).toBeVisible()
+  const splash = page.locator('.welcome')
+  if (await splash.isVisible()) await splash.click()
+  await expect(splash).toBeHidden()
+}
+
+/** La pantalla principal que está a la vista (las otras tres esperan al costado). */
+const screen = (page: Page) => page.locator('.pager__screen:not([inert])')
+
+const tab = (page: Page, name: string) =>
+  page.getByRole('navigation').getByRole('link', { name })
+
+test('la demo muestra una colección con perfumes', async ({ page }) => {
+  await enterDemo(page)
+  await expect(screen(page).locator('.perfume-card')).toHaveCount(6)
+})
+
+test('se pueden agregar varios perfumes de la lista', async ({ page }) => {
+  await enterDemo(page)
+  await tab(page, 'Perfil').click()
+  await tab(page, 'Colección').click()
+  await page.getByRole('button', { name: 'Abrir acciones rápidas' }).click()
+  await page.getByRole('button', { name: 'Sacar foto' }).click()
+  await page.getByRole('link', { name: 'Agregar varios de una vez' }).click()
+
+  await page.locator('.pick input:not(:disabled)').first().check()
+  await page.getByRole('button', { name: 'Agregar 1' }).click()
+  await expect(screen(page).locator('.perfume-card')).toHaveCount(7)
+})
+
+test('lo usado hoy queda en el Diario', async ({ page }) => {
+  await enterDemo(page)
+  await tab(page, 'Hoy').click()
+  await screen(page).getByRole('button', { name: 'Lo uso hoy' }).click()
+  await expect(screen(page).getByText('Anotado para hoy')).toBeVisible()
+  await tab(page, 'Diario').click()
+  await expect(screen(page).locator('li.card')).toHaveCount(1)
+})
+
+test('las cuatro pantallas principales abren', async ({ page }) => {
+  await enterDemo(page)
+  for (const [name, title] of [
+    ['Hoy', 'Hoy'],
+    ['Diario', 'Diario'],
+    ['Perfil', 'Perfil'],
+    ['Colección', 'Mi colección'],
+  ]) {
+    await tab(page, name).click()
+    await expect(
+      screen(page).getByRole('heading', { name: title, level: 1 }),
+    ).toBeVisible()
+  }
+})
