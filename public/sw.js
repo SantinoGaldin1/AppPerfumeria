@@ -72,7 +72,9 @@ self.addEventListener('push', (event) => {
       icon: '/icons/blank.png',
       badge: '/icons/badge.png',
       vibrate: [80, 40, 80],
-      data: { url: data.url ?? '/' },
+      data: { url: data.url ?? '/', useUrl: data.useUrl },
+      // Botón para anotar el perfume sin buscarlo en la app
+      actions: data.useUrl ? [{ action: 'use', title: '✅ Lo usé' }] : [],
     }),
   )
 })
@@ -80,7 +82,9 @@ self.addEventListener('push', (event) => {
 // Al tocarla se abre la app en la pantalla que corresponde
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const url = new URL(event.notification.data.url, location.origin).href
+  const { url: page, useUrl } = event.notification.data
+  const target = event.action === 'use' && useUrl ? useUrl : page
+  const url = new URL(target, location.origin).href
   event.waitUntil(
     self.clients.matchAll({ type: 'window' }).then(async (windows) => {
       const open = windows[0]

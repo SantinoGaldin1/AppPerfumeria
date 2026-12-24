@@ -4,6 +4,7 @@
 //   la recomendación diaria, el resumen del administrador y las suspensiones o apelaciones.
 import { withSupabase } from 'npm:@supabase/server@1'
 import webpush from 'npm:web-push@3'
+import { dailyMessage, GENERIC, type Message } from '../_shared/daily.ts'
 import { isDue, localTime } from '../_shared/due.ts'
 
 const APP_URL = 'https://fragapp.pages.dev'
@@ -79,11 +80,66 @@ export default {
     ])
     const adminIds = new Set(admins.data?.map((row) => row.usuario_id))
 
-    async function send(to: Subscription, title: string, body: string, url: string) {
+    /** La recomendación de esa persona. Si algo falla, el mensaje de siempre. */
+    async function daily(userId: string, local: { date: string; minutes: number }) {
+      try {
+        const own = (table: string, columns: string) =>
+          db.from(table).select(columns).eq('usuario_id', userId)
+        const [items, uses, opinions, corrections, profile] = await Promise.all([
+          own(
+            'coleccion',
+            'agregado_en, perfumes (id, marca, nombre, familias, intensidad)',
+          ),
+          own('usos', 'perfume_id, fecha')
+            .order('fecha', { ascending: false })
+            .limit(500),
+          own('opiniones', 'perfume_id, ocasion, clima, gusta'),
+          own('correcciones', 'perfume_id, intensidad, familias'),
+          db.from('perfiles').select('latitud, longitud').eq('id', userId).maybeSingle(),
+        ])
+        if (items.error) throw items.error
+        return dailyMessage({
+          items: items.data,
+          uses: uses.data ?? [],
+          opinions: opinions.data ?? [],
+          corrections: corrections.data ?? [],
+          weather: await weatherAt(profile.data),
+          local,
+        } as Parameters<typeof dailyMessage>[0])
+      } catch (error) {
+        console.error('daily', error)
+        return GENERIC
+      }
+    }
+
+    async function weatherAt(
+      place: { latitud: number | null; longitud: number | null } | null,
+    ) {
+      if (place?.latitud == null || place.longitud == null) return undefined
+      try {
+        const response = await fetch(
+          'https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code' +
+            `&latitude=${place.latitud}&longitude=${place.longitud}`,
+          { signal: AbortSignal.timeout(5_000) },
+        )
+        const { current } = await response.json()
+        return { temperature: current.temperature_2m, code: current.weather_code }
+      } catch {
+        return undefined // sin clima igual se recomienda
+      }
+    }
+
+    async function send(
+      to: Subscription,
+      title: string,
+      body: string,
+      url: string,
+      useUrl?: string,
+    ) {
       try {
         await webpush.sendNotification(
           { endpoint: to.endpoint, keys: { p256dh: to.p256dh, auth: to.auth } },
-          JSON.stringify({ title, body, url }),
+          JSON.stringify({ title, body, url, useUrl }),
           // urgencia alta: que llegue aunque el celular esté en reposo; si está sin
           // internet, se intenta durante 12 horas
           { TTL: 3600 * 12, urgency: 'high' },
@@ -131,16 +187,10 @@ export default {
           .eq('endpoint', item.endpoint)
       }
 
-      if (
-        isDue(item.minuto, item.ultimo, local) &&
-        (await send(
-          item,
-          '✨ FragApp',
-          'Tu recomendación de perfume te está esperando 🧴',
-          '/hoy',
-        ))
-      ) {
-        await mark('ultimo')
+      if (isDue(item.minuto, item.ultimo, local)) {
+        const message: Message = await daily(item.usuario_id, local)
+        const { title, body, url, useUrl } = message
+        if (await send(item, title, body, url, useUrl)) await mark('ultimo')
       }
 
       const parts = [

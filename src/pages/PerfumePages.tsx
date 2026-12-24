@@ -2,6 +2,7 @@
 import { formatAccords } from '../lib/perfume.ts'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
+import { CorrectionForm } from '../components/CorrectionForm.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
@@ -89,6 +90,7 @@ export function PerfumeDetailPage() {
           </>
         )}
       </dl>
+      <CorrectionForm item={item} />
       {/* Las acciones juntas; "Lo uso hoy" es la principal */}
       <Link className="button-secondary" to="editar">
         {t.edit}
@@ -116,7 +118,8 @@ export function EditPerfumePage() {
       <BackLink to={`/perfume/${item.id}`} />
       <h1>{t.editTitle}</h1>
       <PerfumeForm
-        item={item}
+        // Al editar el catálogo se muestran sus datos, no la corrección propia
+        item={{ ...item, perfumes: { ...item.perfumes, ...item.original } }}
         canEditPerfume={canEditPerfume}
         onSubmit={async (values) => {
           const error = await updateItem(item, values, canEditPerfume)

@@ -43,11 +43,12 @@ puede explicar.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
 | ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar.                                                            |
+| 👍 **Aprende de vos**       | "Me gustó" o "No era para hoy", y podés corregir cómo es cada perfume para vos.                                                   |
 | 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar.                                                   |
 | 🧍 **Dónde atomizar**       | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías.                                                             |
 | 🗓️ **Diario y Wishlist**    | Calendario de uso y lista de los que querés comprar.                                                                              |
 | ✂️ **Quitar fondo**         | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte.                                       |
-| 🔔 **Avisos**               | Campanita y notificación diaria al celular.                                                                                       |
+| 🔔 **Avisos**               | Campanita y notificación diaria que dice qué perfume usar, con un botón "Lo usé".                                                 |
 | ❓ **Preguntas frecuentes** | Con buscador, explica límites, privacidad y cómo usar cada parte.                                                                 |
 | 🛠️ **Administración**       | Catálogo por revisar, usuarios, suspensiones, apelaciones y errores.                                                              |
 
@@ -62,6 +63,7 @@ tienen pruebas automáticas y no gastan cuota.
 | Frío (15 °C o menos)        | Intensidad media o pesada; ámbar, amaderados y gourmand                       |
 | Noche o cita                | Sube la intensidad                                                            |
 | Usado en los últimos 3 días | Baja en el orden, para variar                                                 |
+| Tus opiniones               | En una situación parecida, lo que gustó sube y lo que no, baja                |
 | Al combinar                 | El más pesado de base; mejor si comparten acordes; nunca dos pesados y dulces |
 
 El código está en [`src/lib/`](src/lib/), sin React.

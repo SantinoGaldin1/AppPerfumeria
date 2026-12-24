@@ -1,28 +1,35 @@
 # FragApp: contexto del proyecto
 
 ## Qué es
+
 App de perfumes para portfolio. El usuario fotografía los perfumes de su colección, la IA los identifica y la app recomienda cada día cuál usar según clima y ocasión. Más adelante sugiere combinaciones (layering).
 
 Se construye primero como **web responsive mobile-first** para probar rápido y después se migrará a **app móvil**. El diseño debe respetarse en ambas versiones.
 
 ## Objetivos y restricciones
+
 - Portfolio para conseguir trabajo como programador: código prolijo, README claro, demo desplegada y commits ordenados. Estructura y prácticas profesionales, por si el autor decide vender esta app u otras futuras.
 - **Todo gratuito.** Solo herramientas, APIs y modelos con plan gratuito. No agregar servicios de pago ni dependencias que los requieran.
 - El autor es estudiante. Explicá en español y de forma breve las decisiones importantes, para que pueda entenderlas y defenderlas en entrevistas.
 
 ## Stack
+
 **Decidido:**
+
 - Web responsive, mobile-first, con React + TypeScript + Vite.
 - IA para leer la foto: Gemini API (plan gratuito), llamada siempre desde el backend.
 - Clima: Open-Meteo (gratis, sin API key, requiere atribución, uso no comercial).
 - Base de datos, login y almacenamiento: Supabase (Postgres y Supabase Auth). Verificar los límites actuales del plan gratuito.
 
 **Propuesto (confirmar con el autor antes de implementar):**
+
 - Funciones de backend para llamar a la IA: Supabase Edge Functions (elegido, ver `docs/decisions/0004-ai-label-reading.md`). Claves como secretos de Supabase.
 - Hosting del frontend: Cloudflare Pages (elegido, ver `docs/decisions/0002-hosting-cloudflare-pages.md`).
 
 ## Estructura del repositorio
+
 El proyecto vive en el Escritorio del autor: `Escritorio/Programacion/AppPerfumeria/`, que es la raíz del repositorio (donde se ejecuta Claude Code). No agregar archivos sueltos en la raíz si pueden ir en una carpeta o en `package.json`. Crear el proyecto de Vite dentro de ella, sin crear una carpeta nueva. El nombre del paquete en `package.json` va en minúsculas (`fragapp`), aunque la carpeta se llame `AppPerfumeria`.
+
 ```
 AppPerfumeria/
 ├─ CLAUDE.md
@@ -39,9 +46,11 @@ AppPerfumeria/
    ├─ services/            (ai/, weather/, acceso a la base de datos)
    └─ i18n/es.ts           (textos de la interfaz)
 ```
+
 - Paso 1: lint, formato, CI, README, `.env.example` y tokens. Paso 2: migraciones y RLS. Las pruebas E2E quedan para más adelante.
 
 ## Arquitectura
+
 - **Separar la lógica de la interfaz.** Reglas de negocio y llamadas a servicios van en `src/lib/` y `src/services/`, nunca dentro de los componentes. Así se reutilizan al pasar a app móvil.
 - **Proveedores intercambiables:** IA y clima encapsulados detrás de interfaces en `src/services/ai/` y `src/services/weather/`.
 - **Mobile-first:** ancho máximo ~430 px centrado en escritorio, botones táctiles de al menos 44 px.
@@ -51,6 +60,7 @@ AppPerfumeria/
 - **Claves:** `.env` en `.gitignore` y un `.env.example` con solo los nombres de las variables. Solo la URL y la clave pública (publishable) de Supabase pueden ir en el frontend (variables `VITE_*`), protegidas por RLS. La `service_role` de Supabase, la clave de Gemini y cualquier otro secreto viven solo en el backend, nunca en el frontend ni en el repositorio.
 
 ## Buenas prácticas
+
 - **Nombres:** archivos y carpetas en inglés, sin espacios, tildes ni ñ. Componentes en `PascalCase`, funciones en `camelCase`, carpetas en `kebab-case`.
 - **TypeScript estricto**, sin `any` salvo justificación. Todo dato externo (respuestas de la IA, formularios, APIs) se valida con zod.
 - **Textos de la interfaz** en `src/i18n/es.ts`, no escritos dentro de los componentes.
@@ -67,6 +77,7 @@ AppPerfumeria/
 - **Tarea terminada** = build, lint y tests en verde, README y este archivo actualizados, y commit hecho.
 
 ## Autenticación
+
 - **Supabase Auth** con dos métodos: email y contraseña, y "Continuar con Google". No usar Clerk ni guardar contraseñas propias.
 - Pantallas con el diseño propio de la app: inicio de sesión, registro, recuperar y cambiar contraseña.
 - Sesión con `supabase-js` (persistente, con renovación automática). Rutas protegidas: sin sesión se redirige al inicio de sesión.
@@ -79,12 +90,15 @@ AppPerfumeria/
 - Para la futura app móvil con Google se necesitarán credenciales OAuth propias de Android e iOS.
 
 ## Flujo principal
+
 **Modo normal:**
+
 1. Foto → la IA lee marca, nombre y concentración de la etiqueta.
 2. Se busca en la tabla `perfumes` (marca y nombre normalizados).
 3. Si existe, el usuario confirma y se agrega a su colección.
 
 **Modo "Buscar con IA"** (botón explícito, para perfumes poco conocidos o nacionales):
+
 1. La IA analiza la foto (texto de la etiqueta, idioma, forma del frasco) y propone hasta 3 candidatos con marca, nombre y acordes.
 2. Cada candidato tiene un botón **"Ver fotos de este perfume"** que abre Google Imágenes: `https://www.google.com/search?tbm=isch&q=` + `encodeURIComponent(marca + " " + nombre + " perfume")`
 3. El usuario responde **"Sí, es este"** (se guarda) o **"No"** (se muestra el siguiente candidato).
@@ -95,7 +109,9 @@ AppPerfumeria/
 No mostrar ni guardar imágenes de terceros dentro de la app en el MVP (queda para la versión 2).
 
 ## Base de datos
+
 Tablas y columnas en español, minúsculas, sin tildes. El código (variables y funciones) va en inglés.
+
 - **`perfumes`** (catálogo compartido, crece con lo que cargan los usuarios): `id`, `marca`, `nombre`, `marca_normalizada`, `nombre_normalizado`, `concentracion`, `familias` (lista), `acordes` (lista), `intensidad` (liviano, medio, pesado), `notas` (lista, opcional), `fuente`, `estado`, `creado_por`, `creado_en`, `actualizado_en`. Único por (`marca_normalizada`, `nombre_normalizado`, `concentracion`).
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
@@ -108,7 +124,9 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
 Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de buscar o guardar. Más adelante se podrá agregar una tabla `recomendaciones`.
 
 ## Reglas de negocio
+
 **Uso de la IA (cuota gratuita limitada):**
+
 - La IA lee etiquetas y redacta explicaciones. **La recomendación y el layering salen de reglas propias**, no de la IA.
 - Pedirle salida en JSON con estructura fija y validarla antes de usarla.
 - Cachear: un perfume ya identificado no se vuelve a consultar. Cachear el clima por ciudad y hora.
@@ -116,13 +134,17 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Los datos estimados por la IA se guardan con `fuente = estimado_ia` y `estado = sin_verificar`.
 
 **Recomendación diaria (valores iniciales, ajustables):**
+
 - Entradas: temperatura, lluvia, momento del día y ocasión (diario, trabajo, salida, cita, deporte). Reglas y pruebas en `src/lib/recommendation.ts`.
 - Calor: intensidad liviana, familias cítricas, acuáticas y frescas.
 - Frío: intensidad media o pesada, familias ámbar, amaderadas y gourmand.
 - Noche o cita: subir la intensidad.
 - Lo usado en los 3 días anteriores baja en el orden, para variar.
 
+- Las opiniones y correcciones de cada persona ajustan el orden (ver `docs/decisions/0012-feedback-and-notifications.md`). Las reglas viven en `supabase/functions/_shared/recommend.ts`: las usan la app y `notify`.
+
 **Layering:**
+
 - Trabajar con familias, acordes e intensidad, no con la pirámide completa de notas.
 - Base más pesada abajo y perfume liviano arriba, nunca al revés. Mejor si comparten al menos un acorde.
 - Evitar combinar dos perfumes pesados y dulces. Máximo 2 perfumes por combinación.
@@ -130,9 +152,11 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Pantalla "Dónde atomizar": silueta 3D propia en canvas, sin librerías (`src/lib/body3d.ts`).
 
 ## Diseño
+
 Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfect): `01-coleccion.jpeg` (Mi colección), `02-es-este.jpeg` (¿Es este tu perfume?), `03-hoy.jpeg` (Hoy) y `04-agregar.jpeg` (Agregar perfume).
 
 **Sistema de diseño (valores iniciales; ajustar mirando los wireframes):**
+
 - Solo modo oscuro. Colores: fondo `#0E0A14`, tarjetas `#1A1325`, superficie elevada y bordes suaves `#2A1F3D`, violeta `#6D3FC0` y `#8B5CF6` (suave), dorado `#C9A24B` (acentos, botón principal, ítem activo) y `#E6C77A` (claro), texto `#F5F0E8` y secundario `#A89FB5`.
 - **Tokens** solo en `src/styles/tokens.css`, definidos antes de crear la primera pantalla. Nunca hardcodear hex ni tamaños sueltos en los componentes.
   - Colores: `--bg-primary`, `--bg-card`, `--bg-elevated`, `--border-soft`, `--accent-purple`, `--accent-purple-soft`, `--accent-gold`, `--accent-gold-light`, `--text-primary`, `--text-secondary`.
@@ -144,6 +168,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
+
 - No hay imágenes de catálogo de los perfumes (son de terceros). Mostrar la foto del usuario o un frasco ilustrado propio (`BottleArt.tsx`), con color según la familia; en Perfil se puede elegir ver siempre el dibujo.
 - "Sacar foto" abre una cámara propia con guía del frasco (`CameraButton.tsx`). En "Editar foto" se puede quitar el fondo en el teléfono (`services/cutout.ts`, ver `docs/decisions/0007-background-removal.md`).
 - Bienvenida animada al abrir (`Welcome.tsx`): la primera vez presenta la app y espera "Comenzar"; después dura 2 segundos y se puede saltar. "Quitar fondo" también se ofrece al agregar un perfume.
@@ -160,11 +185,13 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Avisos** (ver `docs/decisions/0010-notifications.md`): campanita (`/avisos`) con suspensiones, apelaciones, perfumes aprobados y versión nueva; notificación diaria opcional al celular (función `notify`, se publica con `npx supabase functions deploy notify --use-api --no-verify-jwt`).
 
 ## Alcance del MVP
+
 **Entra:** registro e inicio de sesión, colección (carga manual y por foto), modo "Buscar con IA" con botón a Google Imágenes, ubicación y clima, recomendación diaria por reglas, combinaciones, Wishlist y Diario.
 
 **Queda para después:** foto del candidato dentro de la app, verificación entre varios usuarios, historial y favoritos, versión móvil.
 
 ## Orden de desarrollo
+
 - [x] 1. Proyecto base desplegado, con README inicial.
 - [x] 2. Base de datos y autenticación (Google, email y contraseña, rutas protegidas y RLS). "Eliminar cuenta" en `supabase/functions/delete-account`.
 - [x] 3. Carga manual de perfumes a la colección.
@@ -177,6 +204,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [ ] 10. Pulido, README con capturas y demo en video corto.
 
 ## Cómo trabajar en este repositorio
+
 - Antes de una tarea grande, **proponé un plan** y esperá confirmación. Tareas chicas, un commit por tarea.
 - Preguntá antes de agregar dependencias nuevas o cambiar el stack.
 - No leas, modifiques ni muestres el contenido de `.env`.
@@ -188,6 +216,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Si cometés un error que el usuario te corrige, proponé agregar a este archivo una línea corta para no repetirlo.
 
 ## Comandos
+
 Requiere Node 24.
 
 - `npm install`: instalar dependencias.

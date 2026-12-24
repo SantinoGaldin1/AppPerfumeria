@@ -96,6 +96,18 @@ export const faq = [
         '¿Cómo elige el perfume del día?',
         'Con reglas fijas, no con IA: con calor prioriza los livianos y frescos; con frío, los intensos; de noche sube la intensidad; y baja los que usaste en los últimos 3 días.',
       ],
+      [
+        '¿Para qué sirven "Me gustó" y "No era para hoy"?',
+        'Para que aprenda de vos: en un día y ocasión parecidos, lo que te gustó sale más y lo que no, menos.',
+      ],
+      [
+        'Mi perfume no es como dice la app',
+        'Abrilo y tocá "¿No coincide con tu perfume?". Cambiás la intensidad y las familias solo para vos.',
+      ],
+      [
+        '¿Qué dice la notificación?',
+        'El perfume recomendado del día, con un botón "Lo usé". Los domingos puede recordarte uno que hace más de un mes que no usás.',
+      ],
       ['¿Cómo pongo mi ciudad?', 'En Perfil, en "Tu ubicación". No usamos el GPS.'],
       [
         '¿Cuántas veces me atomizo?',

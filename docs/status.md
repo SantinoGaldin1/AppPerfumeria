@@ -49,6 +49,11 @@
   direcciones y con sonido propio). Sonido elegido: "cristal"
   (`docs-personales/sonidos/fragapp-cristal.wav`, fuera de Git).
 
+- En `dev`, sin publicar: opiniones, correcciones, seguimiento en Administrador y
+  notificación con el nombre del perfume, "Lo usé" y recordatorio. Antes de pasar a `main`:
+  `npx supabase db push --remote` (migración `20261226000000_feedback.sql`) y publicar
+  `notify`.
+
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
 1. En `dev`, límites de `read-label` a 20 y 3; commit y push.

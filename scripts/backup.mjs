@@ -13,6 +13,8 @@ const TABLES = {
   coleccion: 'select * from public.coleccion',
   deseados: 'select * from public.deseados',
   usos: 'select * from public.usos',
+  opiniones: 'select * from public.opiniones',
+  correcciones: 'select * from public.correcciones',
   administradores: 'select * from public.administradores',
   suspendidos: 'select * from public.suspendidos',
 }

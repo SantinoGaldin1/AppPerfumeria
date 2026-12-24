@@ -15,6 +15,21 @@ export const es = {
   },
   admin: {
     title: 'Administrador',
+    feedback: {
+      opinions: 'Opiniones de las sugerencias',
+      noOpinions: 'Todavía nadie opinó.',
+      summary: (percent: number, total: number) =>
+        `${percent}% de "Me gustó" sobre ${total} opiniones.`,
+      rejected: 'Los que menos convencen',
+      counts: (no: number, yes: number) => `${no} no, ${yes} sí`,
+      corrections: 'Correcciones de usuarios',
+      noCorrections: 'Nadie corrigió perfumes por ahora.',
+      now: 'Catálogo:',
+      proposed: (people: number) =>
+        people === 1 ? '1 persona dice:' : `${people} personas dicen:`,
+      approve: 'Aplicar a todos',
+      dismiss: 'Descartar',
+    },
     attention: 'Para revisar',
     allGood: 'Todo en orden.',
     failed: 'No tenés acceso a este panel o no se pudo cargar.',
@@ -249,7 +264,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas y qué perfume anotaste cada día. Si los cargás, tu nombre y tu foto de perfil.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas, qué perfume anotaste cada día, tus opiniones sobre las sugerencias y tus correcciones de perfumes (el administrador las ve sumadas, sin tu nombre). Si los cargás, tu nombre y tu foto de perfil.',
         },
         {
           heading: 'Para qué los usamos',
@@ -303,6 +318,16 @@ export const es = {
       ],
     },
   },
+  correction: {
+    title: '¿No coincide con tu perfume?',
+    titleDone: 'Lo estás viendo con tus datos',
+    hint: 'Cambiá cómo lo sentís vos. No modifica el catálogo de los demás.',
+    families: 'Elegí de 1 a 4 familias.',
+    save: 'Guardar para mí',
+    saved: 'Guardado. Las recomendaciones ya lo tienen en cuenta.',
+    restore: 'Volver a los datos del catálogo',
+    restored: 'Listo, volvieron los datos del catálogo.',
+  },
   limit: {
     title: 'Llegaste al límite de hoy',
     what: {
@@ -335,6 +360,12 @@ export const es = {
   },
   today: {
     title: 'Recomendación de hoy',
+    opinionLabel: '¿Qué te pareció la sugerencia?',
+    like: 'Me gustó',
+    dislike: 'No era para hoy',
+    liked: 'Anotado: en días así va a salir más.',
+    disliked: 'Anotado: en días así va a salir menos.',
+    used: (name: string) => `Anotaste ${name} en tu Diario.`,
     another: 'Otra sugerencia',
     sprays: (count: number) => `Usá ${times(count)}.`,
     layering: {

@@ -113,3 +113,49 @@ export async function suspendUser(id: string, suspend: boolean) {
   if (error) throw error
   cache.refresh()
 }
+
+const statsSchema = z.object({
+  me_gusto: z.number(),
+  no_era: z.number(),
+  rechazados: z.array(
+    z.object({ marca: z.string(), nombre: z.string(), no: z.number(), si: z.number() }),
+  ),
+})
+
+export async function getOpinionStats() {
+  const { data, error } = await supabase.rpc('admin_opiniones')
+  if (error) throw error
+  return statsSchema.parse(data)
+}
+
+const correctedSchema = z.object({
+  perfume_id: z.string(),
+  marca: z.string(),
+  nombre: z.string(),
+  intensidad_actual: z.string(),
+  familias_actuales: z.array(z.string()),
+  intensidad: z.string(),
+  familias: z.array(z.string()),
+  personas: z.number(),
+})
+
+export async function listCorrected() {
+  const { data, error } = await supabase.rpc('admin_correcciones')
+  if (error) throw error
+  return z.array(correctedSchema).parse(data)
+}
+
+/** Aprobar la pasa al catálogo de todos; si no, solo sale de la lista. */
+export async function resolveCorrection(
+  item: z.infer<typeof correctedSchema>,
+  approve: boolean,
+) {
+  const { error } = await supabase.rpc('admin_resolver_correccion', {
+    p_perfume: item.perfume_id,
+    p_aprobar: approve,
+    p_intensidad: item.intensidad,
+    p_familias: item.familias,
+  })
+  if (error) throw error
+  cache.refresh()
+}

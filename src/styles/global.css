@@ -3796,6 +3796,84 @@ body::before {
   font-size: var(--fs-lg);
 }
 
+/* ---------- Opiniones y correcciones ---------- */
+.today__opinion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.today__opinion button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+
+.today__opinion button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+}
+
+.today__opinion svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.correction summary {
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.correction form,
+.correction__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Las mismas pastillas que en la carga manual, fuera de su formulario */
+.correction .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.correction .chip {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+}
+
+.correction .chip:has(input:checked) {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+}
+
+.correction .chip input {
+  position: absolute;
+  opacity: 0;
+}
+
+.correction .chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent-purple-soft);
+}
+
 /* ---------- Preguntas frecuentes ---------- */
 .faq__lead {
   color: var(--text-secondary);
