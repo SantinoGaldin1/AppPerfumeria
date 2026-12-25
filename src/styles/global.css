@@ -4782,3 +4782,23 @@ body::before {
   min-height: 0;
   object-fit: contain;
 }
+
+/* "Mi frasco" en el detalle */
+.bottle-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.perfume-card__dupe {
+  align-self: center;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-full);
+  color: var(--accent-gold);
+  font-size: var(--fs-xs);
+}
+
+.bottle-details .filter-group > span {
+  width: 100%;
+}

@@ -265,7 +265,7 @@ export const es = {
         },
         {
           heading: 'Qué datos guardamos',
-          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas, qué perfume anotaste cada día, tus opiniones sobre las sugerencias y tus correcciones de perfumes (el administrador las ve sumadas, sin tu nombre). Si los cargás, tu nombre y tu foto de perfil.',
+          body: 'Tu email y tu contraseña (cifrada). Si entrás con Google recibimos tu email, tu nombre y tu foto de perfil; nunca tu contraseña de Google. También los perfumes de tu colección y de tu Wishlist, tus notas, lo que anotes de tu frasco (si es original o dupe y cómo rinde), qué perfume anotaste cada día, tus opiniones sobre las sugerencias y tus correcciones de perfumes (el administrador las ve sumadas, sin tu nombre). Si los cargás, tu nombre y tu foto de perfil.',
         },
         {
           heading: 'Para qué los usamos',
@@ -359,6 +359,18 @@ export const es = {
     seeToday: 'Ver la recomendación de hoy',
     label: (degrees: number, city: string) => `${degrees} grados en ${city}`,
   },
+  bottle: {
+    title: 'Mi frasco',
+    kind: '¿Original o dupe?',
+    original: 'Original',
+    dupe: 'Dupe',
+    dupeOf: '¿De qué perfume es dupe? (opcional)',
+    duration: 'Duración',
+    durations: { corta: 'Corta', media: 'Media', larga: 'Larga' },
+    projection: 'Proyección',
+    projections: { suave: 'Suave', moderada: 'Moderada', fuerte: 'Fuerte' },
+    shortTip: 'Dura poco: llevalo para retocar.',
+  },
   today: {
     title: 'Recomendación de hoy',
     opinionLabel: '¿Qué te pareció la sugerencia?',
@@ -379,8 +391,14 @@ export const es = {
       open: 'Probar otras combinaciones',
     },
     occasionLabel: 'Ocasión',
+    // Cuando se mira el otro momento del día
+    forecast: {
+      dia: (degrees: number) => `Pensado para el día, con ${degrees}°C.`,
+      noche: (degrees: number) => `Pensado para la noche, con ${degrees}°C.`,
+    },
     occasions: {
-      diario: 'Diario',
+      dia: 'Día',
+      noche: 'Noche',
       trabajo: 'Trabajo',
       salida: 'Salida',
       cita: 'Cita',
@@ -408,7 +426,7 @@ export const es = {
     climateWhy: {
       calor: 'Hace calor, así que conviene algo que no sature',
       frio: 'Hace frío y los aromas proyectan menos: viene bien algo con cuerpo',
-      templado: 'El día está templado y casi todo funciona bien',
+      templado: 'El clima está templado y casi todo funciona bien',
     },
     noClimate: 'Sin datos del clima, nos guiamos por la hora y la ocasión',
     familyWhy: {

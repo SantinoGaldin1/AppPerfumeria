@@ -17,6 +17,7 @@ import {
   feedbackPoints,
   isNight,
   OCCASIONS,
+  opinionKey,
   rankPerfumes,
   skyOf,
   suits,
@@ -30,6 +31,14 @@ import { getLocation } from '../services/profile.ts'
 import { getWeather } from '../services/weather/index.ts'
 
 const t = es.today
+
+// "Diario" se elige como Día o Noche; el resto de las ocasiones sigue la hora
+const CHOICES = [
+  'dia',
+  'noche',
+  ...OCCASIONS.filter((name) => name !== 'diario'),
+] as const
+type Choice = 'dia' | 'noche' | Exclude<Occasion, 'diario'>
 
 /** El clima es opcional: si falla, la recomendación sigue funcionando. */
 async function loadWeather() {
@@ -54,7 +63,9 @@ async function loadToday() {
 /** Hoy: el perfume recomendado según el clima, la hora y la ocasión. */
 export function TodayPage() {
   const state = useLoad(loadToday)
-  const [occasion, setOccasion] = useState<Occasion>('diario')
+  const [choice, setChoice] = useState<Choice>(() =>
+    isNight(new Date().getHours()) ? 'noche' : 'dia',
+  )
   const [skip, setSkip] = useState(0) // cuántas veces se pidió otra sugerencia
   const [presence, setPresence] = useState<Presence>('normal')
 
@@ -70,10 +81,16 @@ export function TodayPage() {
     uses.filter((use) => isRecent(use.fecha, today)).map((use) => use.perfumes.id),
   )
   const sky = weather ? skyOf(weather.code) : undefined
+  const nightNow = isNight(now.getHours())
+  const occasion: Occasion = choice === 'dia' || choice === 'noche' ? 'diario' : choice
+  const night = choice === 'noche' || (choice !== 'dia' && nightNow)
+  // Si se pide el otro momento del día, vale el pronóstico y no la temperatura de ahora
+  const forecast =
+    night === nightNow ? undefined : night ? weather?.evening : weather?.max
   const context = {
-    temperature: weather?.temperature,
+    temperature: forecast ?? weather?.temperature,
     rain: sky === 'lluvia' || sky === 'tormenta',
-    night: isNight(now.getHours()),
+    night,
     occasion,
   }
   const ranked = rankPerfumes(
@@ -87,14 +104,18 @@ export function TodayPage() {
     day,
   )
   const pick = ranked[skip % (ranked.length || 1)]
-  const climate = climateOf(weather?.temperature)
+  const climate = climateOf(context.temperature)
   const layering = pick && suggestLayering(pick, ranked, (item) => item.perfumes)
+  const bottle = (item: (typeof items)[number]) => ({
+    ...item.perfumes,
+    proyeccion: item.proyeccion,
+  })
   const family = pick?.perfumes.familias[0]
   const sprays =
     layering &&
     layeringSprays(
-      layering.base.perfumes,
-      layering.top.perfumes,
+      bottle(layering.base),
+      bottle(layering.top),
       climate,
       occasion,
       presence,
@@ -112,7 +133,7 @@ export function TodayPage() {
     )
   }, [owned, navigate])
 
-  const situation = { ocasion: occasion, clima: climate ?? 'sin_dato' }
+  const situation = { ocasion: opinionKey(context), clima: climate ?? 'sin_dato' }
   const opinion =
     pick &&
     opinions.find(
@@ -154,7 +175,7 @@ export function TodayPage() {
                 <strong>{Math.round(weather.temperature)}°C</strong>
               </div>
               <div className="today__sky">
-                <SkyIcon code={weather.code} night={context.night} />
+                <SkyIcon code={weather.code} night={nightNow} />
                 <p>{t.sky[sky]}</p>
                 <small>{t.range(Math.round(weather.min), Math.round(weather.max))}</small>
               </div>
@@ -166,13 +187,13 @@ export function TodayPage() {
           )}
 
           <div className="filters" role="group" aria-label={t.occasionLabel}>
-            {OCCASIONS.map((name) => (
+            {CHOICES.map((name) => (
               <button
                 type="button"
                 key={name}
-                aria-pressed={occasion === name}
+                aria-pressed={choice === name}
                 onClick={() => {
-                  setOccasion(name)
+                  setChoice(name)
                   setSkip(0)
                 }}
               >
@@ -180,6 +201,12 @@ export function TodayPage() {
               </button>
             ))}
           </div>
+
+          {forecast !== undefined && (
+            <p className="today__date" role="status">
+              {t.forecast[night ? 'noche' : 'dia'](Math.round(forecast))}
+            </p>
+          )}
 
           {!pick ? (
             <div className="empty">
@@ -222,12 +249,13 @@ export function TodayPage() {
                   <Droplets aria-hidden="true" />
                   <span>
                     {t.dose}{' '}
-                    <b>
-                      {t.times(spraysFor(pick.perfumes, climate, occasion, presence))}
-                    </b>
+                    <b>{t.times(spraysFor(bottle(pick), climate, occasion, presence))}</b>
                   </span>
                 </p>
               </Link>
+              {pick.duracion === 'corta' && (
+                <p className="today__date">{es.bottle.shortTip}</p>
+              )}
               {/* Tocar el elegido de nuevo vuelve a la cantidad normal */}
               <div className="today__presence" role="group" aria-label={t.presenceLabel}>
                 {(['tranquila', 'presencia'] as const).map((name) => (

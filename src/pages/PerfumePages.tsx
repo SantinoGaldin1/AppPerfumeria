@@ -3,6 +3,7 @@ import { formatAccords } from '../lib/perfume.ts'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
+import { BottleDetails } from '../components/BottleDetails.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { CorrectionForm } from '../components/CorrectionForm.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
@@ -93,6 +94,7 @@ export function PerfumeDetailPage() {
           </>
         )}
       </dl>
+      <BottleDetails item={item} />
       <CorrectionForm item={item} />
       {/* Las acciones juntas; "Lo uso hoy" es la principal */}
       <Link className="button-secondary" to="editar">

@@ -137,3 +137,21 @@ test('las cuatro pantallas principales abren', async ({ page }) => {
     ).toBeVisible()
   }
 })
+
+test('se marca un dupe en Mi frasco y se ve en la colección', async ({ page }) => {
+  await enterDemo(page)
+  await screen(page).locator('.perfume-card').first().click()
+  await page.getByRole('button', { name: 'Dupe', exact: true }).click()
+  await expect(page.getByPlaceholder('¿De qué perfume es dupe? (opcional)')).toBeVisible()
+  await tab(page, 'Colección').click()
+  await expect(screen(page).locator('.perfume-card__dupe')).toHaveCount(1)
+})
+
+test('en Hoy se elige Día o Noche', async ({ page }) => {
+  await enterDemo(page)
+  await tab(page, 'Hoy').click()
+  for (const name of ['Día', 'Noche']) {
+    await screen(page).getByRole('button', { name, exact: true }).click()
+    await expect(screen(page).locator('.today__pick')).toBeVisible()
+  }
+})
