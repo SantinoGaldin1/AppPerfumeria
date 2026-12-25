@@ -72,6 +72,9 @@ export function PerfumeDetailPage() {
         <p className="perfume-card__brand">{perfume.marca}</p>
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
+        {item.dupe_de && (item.es_dupe || item.no_original) && (
+          <p>{es.bottle.reference(item.es_dupe === true, item.dupe_de)}</p>
+        )}
       </header>
       <PhotoButton itemId={item.id} photo={item.foto} />
       <dl className="card detail">

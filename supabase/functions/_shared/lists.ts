@@ -12,6 +12,7 @@ export const FAMILIES = [
   'gourmand',
 ] as const
 export const CONCENTRATIONS = [
+  'Body Splash',
   'Eau de Cologne',
   'Eau de Toilette',
   'Eau de Parfum',

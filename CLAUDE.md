@@ -112,11 +112,11 @@ No mostrar ni guardar imágenes de terceros dentro de la app en el MVP (queda pa
 
 Tablas y columnas en español, minúsculas, sin tildes. El código (variables y funciones) va en inglés.
 
-- **`perfumes`** (catálogo compartido, crece con lo que cargan los usuarios): `id`, `marca`, `nombre`, `marca_normalizada`, `nombre_normalizado`, `concentracion`, `familias` (lista), `acordes` (lista), `intensidad` (liviano, medio, pesado), `notas` (lista, opcional), `fuente`, `estado`, `creado_por`, `creado_en`, `actualizado_en`. Único por (`marca_normalizada`, `nombre_normalizado`, `concentracion`).
+- **`perfumes`** (catálogo compartido, crece con lo que cargan los usuarios): `id`, `marca`, `nombre`, `marca_normalizada`, `nombre_normalizado`, `concentracion` (incluye Body Splash), `publico`, `rechazado`, `familias` (lista), `acordes` (lista), `intensidad` (liviano, medio, pesado), `notas` (lista, opcional), `fuente`, `estado`, `creado_por`, `creado_en`, `actualizado_en`. Único por (`marca_normalizada`, `nombre_normalizado`, `concentracion`).
   - `fuente`: `verificado`, `estimado_ia`, `editado_por_usuario`.
   - `estado`: `sin_verificar`, `confirmado_por_usuario`, `verificado`.
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `foto` (miniatura), `ciudad`, `latitud`, `longitud`.
-- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura de 320 px en Storage, bucket `fotos`; se guarda la ruta), `nota_personal`, `es_dupe`, `dupe_de`, `duracion`, `proyeccion`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
+- **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura de 320 px en Storage, bucket `fotos`; se guarda la ruta), `nota_personal`, `es_dupe`, `no_original`, `dupe_de`, `duracion`, `proyeccion`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
 - **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.
@@ -181,6 +181,8 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 **Pantallas y estados sin wireframe** (mismo sistema de diseño): inicio de sesión y registro, carga manual, perfil (ciudad para el clima), detalle de un perfume (ver, editar, eliminar), analizando foto, error, sin candidatos, límite diario de IA alcanzado y colección vacía.
 
 **Administrador y demo** (ver `docs/decisions/0009-admin-and-demo.md`): `/admin` solo para quien figure en `administradores`; "Probar sin cuenta" usa datos de ejemplo en el dispositivo y solo aparece en `/login?demo` (enlace del portfolio). Una función nueva que lea o guarde datos debe andar también en la demo (`src/lib/demo.ts`).
+
+**Catálogo y reportes** (ver `docs/decisions/0014-catalog-approval-and-reports.md`): un perfume cargado por una persona no es público hasta que el administrador lo aprueba; "Reportar un error" está en Perfil.
 
 **Avisos** (ver `docs/decisions/0010-notifications.md`): campanita (`/avisos`) con suspensiones, apelaciones, perfumes aprobados y versión nueva; notificación diaria opcional al celular (función `notify`, se publica con `npx supabase functions deploy notify --use-api --no-verify-jwt`).
 
