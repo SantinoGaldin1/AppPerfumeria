@@ -6,6 +6,7 @@ import {
   KeyRound,
   LogOut,
   Shield,
+  Sparkles,
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -84,7 +85,10 @@ export function ProfilePage() {
         <h2>{name}</h2>
         <p>{email}</p>
         {favorite && (
-          <p className="profile__tag">{t.style(es.perfume.familyNames[favorite])}</p>
+          <p className="profile__tag">
+            <Sparkles aria-hidden="true" />
+            {t.style(es.perfume.familyNames[favorite])}
+          </p>
         )}
       </header>
 

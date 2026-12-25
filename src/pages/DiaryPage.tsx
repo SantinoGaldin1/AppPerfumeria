@@ -73,7 +73,7 @@ export function DiaryPage() {
 
       {uses && (
         <>
-          <div className="filters" role="group" aria-label={t.views}>
+          <div className="segmented" role="group" aria-label={t.views}>
             {(['history', 'top'] as const).map((name) => (
               <button
                 type="button"

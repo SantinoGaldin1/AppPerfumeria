@@ -161,7 +161,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - **Tokens** solo en `src/styles/tokens.css`, definidos antes de crear la primera pantalla. Nunca hardcodear hex ni tamaños sueltos en los componentes.
   - Colores: `--bg-primary`, `--bg-card`, `--bg-elevated`, `--border-soft`, `--accent-purple`, `--accent-purple-soft`, `--accent-gold`, `--accent-gold-light`, `--text-primary`, `--text-secondary`.
   - Tipografías `--font-title` y `--font-body`, tamaños de texto `--fs-*`, espaciados `--space-*` y radios `--radius-*`.
-- Tipografías (Google Fonts, sin cursivas): **Plus Jakarta Sans** para títulos e **Inter** para textos y botones.
+- Tipografías (Google Fonts, sin cursivas): **DM Serif Display** (`--font-display`) para títulos de pantalla y nombres de perfume, **Plus Jakarta Sans** para subtítulos e **Inter** para textos y botones. El rediseño "brillo" sigue mockups del autor de diciembre de 2026.
 - Títulos de pantalla centrados. Favicon (`public/favicon.png`) y logo (`src/assets/logo.webp`) salen de las referencias del autor.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
 - Un único margen lateral y una única barra de navegación inferior (píldora flotante de vidrio, con la sección activa marcada) en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Sacar foto, Wishlist y Combinar (`/combinar`). Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.

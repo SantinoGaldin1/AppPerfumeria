@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Droplet } from 'lucide-react'
 import { useState } from 'react'
 import { es } from '../i18n/es.ts'
 import { localDate, monthGrid } from '../lib/diary.ts'
@@ -20,6 +20,8 @@ export function Calendar({ selected, marked, onSelect }: Props) {
   const shown = new Date()
   shown.setDate(1)
   shown.setMonth(shown.getMonth() - back)
+  const cells = monthGrid(shown.getFullYear(), shown.getMonth())
+  const count = cells.filter((date) => date && marked.has(date)).length
 
   return (
     <section className="card calendar">
@@ -43,7 +45,7 @@ export function Calendar({ selected, marked, onSelect }: Props) {
             {day}
           </span>
         ))}
-        {monthGrid(shown.getFullYear(), shown.getMonth()).map((date, i) => {
+        {cells.map((date, i) => {
           if (!date) return <i key={i} />
           const day = String(Number(date.slice(8)))
           return (
@@ -63,10 +65,22 @@ export function Calendar({ selected, marked, onSelect }: Props) {
               onClick={() => onSelect(date)}
             >
               {day}
+              {/* Gota si hay algo anotado; un punto en los días que ya pasaron */}
+              {marked.has(date) ? (
+                <Droplet className="calendar__drop" aria-hidden="true" />
+              ) : (
+                date <= today && <i className="calendar__dot" aria-hidden="true" />
+              )}
             </button>
           )
         })}
       </div>
+      {count > 0 && (
+        <p className="calendar__month">
+          {t.month} <b>{t.days(count)}</b>
+          <progress value={count} max={cells.filter(Boolean).length} aria-hidden="true" />
+        </p>
+      )}
     </section>
   )
 }

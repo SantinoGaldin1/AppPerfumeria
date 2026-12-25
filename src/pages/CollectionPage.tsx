@@ -1,4 +1,6 @@
+import { Droplet, Search } from 'lucide-react'
 import { useState } from 'react'
+import { CollectionFilter, type Extra } from '../components/CollectionFilter.tsx'
 import { DemoChip } from '../components/DemoChip.tsx'
 import { EmptyCollection } from '../components/EmptyCollection.tsx'
 import { PerfumeCard } from '../components/PerfumeCard.tsx'
@@ -7,6 +9,7 @@ import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { FAMILIES, matchesSearch, type Family } from '../lib/perfume.ts'
+import { suitsSeason } from '../lib/seasons.ts'
 import { listCollection } from '../services/collection.ts'
 
 const t = es.collection
@@ -18,6 +21,8 @@ export function CollectionPage() {
 
   const [family, setFamily] = useState<Family>()
 
+  const [extra, setExtra] = useState<Extra>({})
+
   const items = state?.data
   // Solo se ofrecen las familias que hay en la colección: ningún filtro queda vacío
   const families = FAMILIES.filter((name) =>
@@ -25,8 +30,13 @@ export function CollectionPage() {
   )
   const visible = items?.filter(
     ({ perfumes }) =>
-      (!family || perfumes.familias.includes(family)) && matchesSearch(perfumes, query),
+      (!family || perfumes.familias.includes(family)) &&
+      (!extra.intensity || perfumes.intensidad === extra.intensity) &&
+      (!extra.season || suitsSeason(perfumes, extra.season)) &&
+      matchesSearch(perfumes, query),
   )
+  if (extra.byName)
+    visible?.sort((a, b) => a.perfumes.nombre.localeCompare(b.perfumes.nombre, 'es'))
 
   return (
     <main className="screen">
@@ -39,14 +49,17 @@ export function CollectionPage() {
 
       {!!items?.length && (
         <>
-          <input
-            className="input"
-            type="search"
-            aria-label={t.search}
-            placeholder={t.search}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
+          <div className="search">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              aria-label={t.search}
+              placeholder={t.search}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <CollectionFilter value={extra} onChange={setExtra} />
+          </div>
           <div className="filters" role="group" aria-label={t.filters}>
             {[undefined, ...families].map((name) => (
               <button
@@ -55,6 +68,7 @@ export function CollectionPage() {
                 aria-pressed={family === name}
                 onClick={() => setFamily(name)}
               >
+                {!name && <Droplet aria-hidden="true" />}
                 {name ? es.perfume.familyNames[name] : t.all}
               </button>
             ))}

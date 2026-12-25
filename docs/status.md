@@ -20,6 +20,9 @@ los amigos del autor.
 
 ## En main
 
+Rediseño "brillo" (2026-12-25): campana y clima nuevos, filtros por estación, intensidad y
+orden (`src/lib/seasons.ts`), tarjeta de Hoy, calendario con gotas y destello en los frascos.
+
 Pasos 1 a 10 y los agregados: Wishlist, Diario, Combinar, catálogo, fotos en Storage, PWA y
 APK, atomizaciones y silueta 3D, Perfil, eliminar cuenta, campanita y notificaciones (con el
 perfume del día, "Lo usé" y recordatorio), administrador, demo en `/login?demo`, preguntas

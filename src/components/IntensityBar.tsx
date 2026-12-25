@@ -12,7 +12,9 @@ export function IntensityBar({ intensity }: { intensity: Intensity }) {
           <span key={name} data-filled={index <= level || undefined} />
         ))}
       </span>
-      {es.perfume.intensityNames[intensity]}
+      <span className="intensity__label">
+        {es.perfume.intensity}: <b>{es.perfume.intensityNames[intensity]}</b>
+      </span>
     </span>
   )
 }

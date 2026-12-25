@@ -14,6 +14,7 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
         photo={prefersDrawings() ? null : item.foto}
         family={perfume.familias[0]}
         seed={perfume.marca}
+        glow
       />
       <span className="perfume-card__brand">{perfume.marca}</span>
       <span className="perfume-card__name">{perfume.nombre}</span>
