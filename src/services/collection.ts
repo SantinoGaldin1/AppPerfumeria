@@ -25,6 +25,7 @@ const DUPLICATE = '23505' // código de PostgreSQL para "ya existe"
 // "Mi frasco": solo de la colección de cada persona. La Wishlist no lo tiene
 const bottleShape = {
   es_dupe: z.boolean().nullable().default(null),
+  no_original: z.boolean().nullable().default(null),
   dupe_de: z.string().nullable().default(null),
   duracion: z.enum(DURATIONS).nullable().default(null),
   proyeccion: z.enum(PROJECTIONS).nullable().default(null),
@@ -61,7 +62,7 @@ const COLUMNS =
   'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado)'
 
 // ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
-const OWNED = `foto, es_dupe, dupe_de, duracion, proyeccion, ${COLUMNS}`
+const OWNED = `foto, es_dupe, no_original, dupe_de, duracion, proyeccion, ${COLUMNS}`
 
 /** Aplica las correcciones propias: así las ven Hoy, Combinar y los filtros. */
 async function withCorrections(items: CollectionItem[]): Promise<CollectionItem[]> {
@@ -191,6 +192,14 @@ async function findOrCreatePerfume(
   const found = await find()
   if (found.error) throw found.error
   if (found.data) return found.data.id
+
+  // Puede que otra persona lo haya cargado y todavía no sea público
+  const hidden = await supabase.rpc('perfume_existente', {
+    p_marca: perfume.marca_normalizada,
+    p_nombre: perfume.nombre_normalizado,
+    p_concentracion: perfume.concentracion,
+  })
+  if (typeof hidden.data === 'string') return hidden.data
 
   const created = await supabase.from('perfumes').insert(perfume).select('id').single()
   if (!created.error) return created.data.id

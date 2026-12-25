@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { es } from '../i18n/es.ts'
-import { DURATIONS, PROJECTIONS } from '../lib/perfume.ts'
+import { bottleKind, DURATIONS, PROJECTIONS } from '../lib/perfume.ts'
 import { saveBottle, type Bottle, type CollectionItem } from '../services/collection.ts'
 
 const t = es.bottle
@@ -46,19 +46,26 @@ export function BottleDetails({ item }: { item: CollectionItem }) {
       {group(
         t.kind,
         [
-          [false, t.original],
-          [true, t.dupe],
+          ['original', t.original],
+          ['dupe', t.dupe],
+          ['no_original', t.notOriginal],
         ] as const,
-        item.es_dupe,
-        (es_dupe) => save({ es_dupe }),
+        bottleKind(item),
+        (kind) =>
+          save({
+            es_dupe: kind && kind === 'dupe',
+            no_original: kind && kind === 'no_original',
+          }),
       )}
-      {item.es_dupe && (
+      {(item.es_dupe || item.no_original) && (
         <input
           className="input"
           aria-label={t.dupeOf}
           placeholder={t.dupeOf}
           maxLength={80}
           defaultValue={item.dupe_de ?? ''}
+          // "Listo" en el teclado del celular guarda igual que tocar afuera
+          onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
           onBlur={(event) => {
             const dupe_de = event.target.value.trim() || null
             if (dupe_de !== item.dupe_de) void save({ dupe_de })

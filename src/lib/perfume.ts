@@ -106,3 +106,13 @@ export function matchesSearch(
 export const DURATIONS = ['corta', 'media', 'larga'] as const
 export const PROJECTIONS = ['suave', 'moderada', 'fuerte'] as const
 export type Projection = (typeof PROJECTIONS)[number]
+
+/** Qué frasco es. null si la persona no lo dijo. */
+export function bottleKind(bottle: {
+  es_dupe?: boolean | null
+  no_original?: boolean | null
+}) {
+  if (bottle.no_original) return 'no_original'
+  if (bottle.es_dupe) return 'dupe'
+  return bottle.es_dupe === false ? 'original' : null
+}

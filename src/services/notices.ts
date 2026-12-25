@@ -14,6 +14,8 @@ const noticeSchema = z.object({
     'apelacion_rechazada',
     'apelacion_nueva',
     'perfume_aprobado',
+    'perfume_pendiente',
+    'reporte_nuevo',
   ]),
   datos: z.object({ perfume: z.string().optional() }),
   leido: z.boolean(),
