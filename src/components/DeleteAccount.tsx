@@ -38,7 +38,7 @@ export function DeleteAccount() {
       >
         {t.open}
       </button>
-      <dialog className="sheet" ref={dialog} aria-labelledby="delete-title">
+      <dialog className="sheet dialog" ref={dialog} aria-labelledby="delete-title">
         <form className="sheet__body" onSubmit={handleSubmit}>
           <h2 id="delete-title">{t.title}</h2>
           <p>{t.warning}</p>

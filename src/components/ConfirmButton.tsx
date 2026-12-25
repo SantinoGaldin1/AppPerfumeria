@@ -32,7 +32,7 @@ export function ConfirmButton(props: Props) {
       {/* Fuera del menú que lo contiene, para no heredar sus estilos */}
       {createPortal(
         <dialog
-          className="sheet"
+          className="sheet dialog"
           ref={dialog}
           aria-labelledby={title}
           onClick={(event) => event.target === dialog.current && close()}

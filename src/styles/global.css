@@ -4745,3 +4745,40 @@ body::before {
     font-size: var(--fs-xs);
   }
 }
+
+/* Confirmaciones: al centro, no pegadas abajo */
+.sheet.dialog {
+  width: calc(100% - 2 * var(--space-4));
+  max-width: calc(var(--app-max-width) - 2 * var(--space-4));
+  margin: auto;
+  padding: var(--space-4) var(--space-3);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--space-4);
+}
+
+/* Sin campanita ni clima, el título baja a la misma altura que en las demás pantallas */
+.screen > h1:first-child {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+
+/* Tarjetas de la colección un poco más chicas: foto más baja y menos aire */
+.grid {
+  gap: var(--space-2);
+}
+
+.grid .perfume-card {
+  gap: var(--space-1);
+}
+
+.grid .perfume-card .glow,
+.grid .perfume-card [data-family] {
+  aspect-ratio: 4 / 3;
+}
+
+.grid .perfume-card .glow .perfume-photo {
+  aspect-ratio: auto;
+  min-height: 0;
+  object-fit: contain;
+}

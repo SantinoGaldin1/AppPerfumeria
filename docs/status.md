@@ -4,14 +4,17 @@
 
 ## Sigue
 
-### Para hacer el 2026-12-26 (pedido del autor)
+### Pendiente (pedido del autor): cambios 1 y 3, a definir antes de programar
 
 1. **Original o dupe.** Al agregar un perfume (y al editarlo), marcar si es original o copia,
    con campos de duración y proyección. Se guarda solo en la colección de cada persona
    (`coleccion`, migración nueva), nunca en el catálogo compartido. Ajusta recomendación y
    atomizaciones (`_shared/recommend.ts`, `lib/sprays.ts`), y debe andar en la demo y en
    `notify`.
-2. **Tarjetas de la colección más chicas.**
+2. ~~Tarjetas de la colección más chicas.~~ Hecho el 2026-12-25, junto con arreglos de uso:
+   aviso de apelación ya leído sin botón, panel de administrador sin carteles vacíos, trazo
+   amarillo en el detalle, confirmaciones propias al centro, título bajo la isla dinámica y
+   "Agregar foto" en la carga manual.
 3. **Hoy: momento del día.** Cambiar la etiqueta "Diario" por "Día" y sumar "Noche" o
    "Ahora", para que a las 3 de la mañana con frío no recomiende lo que no va a las 10 con
    calor. Idea: "Ahora" usa el clima actual y "Día" el pronóstico del día. El valor guardado
