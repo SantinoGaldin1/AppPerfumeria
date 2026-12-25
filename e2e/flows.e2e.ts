@@ -84,6 +84,7 @@ test('se comporta como app: sin selección de texto ni menú del navegador', asy
   )
   expect(blocked).toBe(true)
   await expect(page.getByRole('searchbox').first()).toHaveCSS('user-select', 'text')
+  await expect(page.locator('html')).toHaveCSS('touch-action', 'pan-x pan-y')
 })
 
 test('en Preguntas frecuentes se busca y se abre una respuesta', async ({ page }) => {
