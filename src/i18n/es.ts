@@ -609,6 +609,7 @@ export const es = {
       order: 'Orden',
       recent: 'Más nuevos',
       byName: 'Por nombre',
+      byIntensity: 'Por intensidad',
       done: 'Listo',
       clear: 'Limpiar filtros',
     },

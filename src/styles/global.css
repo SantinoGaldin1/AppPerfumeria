@@ -4209,19 +4209,8 @@ body::before {
 
 /* ---------- Estilo "brillo" (diciembre 2026) ---------- */
 
-/* Títulos de pantalla y nombres en serif */
-.screen h1,
-.perfume-card__name,
-.today__name,
-.profile__header h2,
-.profile__stats strong,
-.calendar__head h2,
-.diary h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-}
-
-/* Encabezado: clima a la izquierda, título al medio, campana a la derecha */
+/* Encabezado: clima a la izquierda, título al medio, campana a la derecha. Los dos
+   costados miden igual, así el título queda centrado y con aire */
 .screen-title {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -4230,10 +4219,11 @@ body::before {
 }
 
 .screen-title h1 {
-  font-size: min(var(--fs-xl), 6.4vw);
+  font-size: min(var(--fs-xl), 6vw);
   white-space: nowrap;
 }
 
+/* Solo el dibujo del cielo y los grados: la ciudad se ve en Hoy */
 .screen-title .weather {
   position: static;
   justify-self: start;
@@ -4241,7 +4231,6 @@ body::before {
   align-items: center;
   gap: var(--space-1);
   width: auto;
-  max-width: 100%;
   height: 44px;
   padding: 0 var(--space-2);
   border: 1px solid var(--border-soft);
@@ -4252,32 +4241,11 @@ body::before {
   white-space: nowrap;
 }
 
-.screen-title .weather span:last-child::before {
-  content: '·';
-  margin-right: var(--space-1);
-}
-
-.weather__city {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .weather .sky-icon {
   flex: none;
   width: 1rem;
   height: 1rem;
   color: var(--accent-gold);
-}
-
-/* En celulares angostos solo el dibujo y los grados */
-@media (max-width: 374px) {
-  .weather__city {
-    display: none;
-  }
-
-  .screen-title .weather span:last-child::before {
-    content: none;
-  }
 }
 
 .screen-title .bell {
@@ -4771,29 +4739,7 @@ body::before {
   color: var(--accent-gold);
 }
 
-/* La ciudad entera: si hace falta, el título se corre un poco */
-.screen-title {
-  grid-template-columns: minmax(max-content, 1fr) auto minmax(44px, 1fr);
-}
-
-.screen-title h1 {
-  font-size: min(var(--fs-xl), 5.8vw);
-}
-
-.screen-title .weather {
-  max-width: 9rem;
-  font-size: 0.7rem;
-}
-
-.screen-title .weather__city {
-  max-width: 5rem;
-}
-
 @media (max-width: 374px) {
-  .screen-title {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-
   .diary .calendar__month,
   .screen p.today__dose {
     font-size: var(--fs-xs);

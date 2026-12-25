@@ -6,14 +6,17 @@ import { SEASONS, type Season } from '../lib/seasons.ts'
 
 const t = es.collection.filter
 
-export type Extra = { season?: Season; intensity?: Intensity; byName?: boolean }
+const ORDERS = ['recent', 'byName', 'byIntensity'] as const
+type Order = (typeof ORDERS)[number]
+
+export type Extra = { season?: Season; intensity?: Intensity; order?: Order }
 
 type Props = { value: Extra; onChange: (value: Extra) => void }
 
 /** El botón de filtros del buscador: estación, intensidad y orden. */
 export function CollectionFilter({ value, onChange }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const active = !!(value.season || value.intensity || value.byName)
+  const active = !!(value.season || value.intensity || value.order)
 
   // Tocar la opción elegida la saca
   const group = <T,>(
@@ -73,10 +76,12 @@ export function CollectionFilter({ value, onChange }: Props) {
           )}
           {group(
             t.order,
-            [false, true] as const,
-            !!value.byName,
-            (byName) => (byName ? t.byName : t.recent),
-            (byName) => onChange({ ...value, byName }),
+            ORDERS,
+            value.order ?? 'recent',
+            (order) => t[order],
+            // "Más nuevos" es el orden normal: no cuenta como filtro
+            (order) =>
+              onChange({ ...value, order: order === 'recent' ? undefined : order }),
           )}
           <button
             type="button"
