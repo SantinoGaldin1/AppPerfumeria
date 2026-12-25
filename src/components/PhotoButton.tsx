@@ -19,26 +19,29 @@ export function PhotoButton({ itemId, photo }: Props) {
   }
 
   return (
-    <div className="photo-actions">
-      <CameraButton className="button-secondary" onPhoto={setSource}>
-        <Camera aria-hidden="true" />
-        {es.photo.take}
-      </CameraButton>
-      <label className="button-secondary photo__button">
-        <Image aria-hidden="true" />
-        {photo ? es.perfume.changePhoto : es.perfume.addPhoto}
-        <input type="file" accept="image/*" onChange={handleChange} />
-      </label>
-      {photo && (
-        <button
-          className="button-secondary"
-          type="button"
-          onClick={async () => setSource(await (await fetch(photo)).blob())}
-        >
-          <Crop aria-hidden="true" />
-          {es.perfume.editPhoto}
-        </button>
-      )}
+    <>
+      <div className="photo-actions">
+        <CameraButton className="button-secondary" onPhoto={setSource}>
+          <Camera aria-hidden="true" />
+          {es.photo.take}
+        </CameraButton>
+        <label className="button-secondary photo__button">
+          <Image aria-hidden="true" />
+          {photo ? es.perfume.changePhoto : es.perfume.addPhoto}
+          <input type="file" accept="image/*" onChange={handleChange} />
+        </label>
+        {photo && (
+          <button
+            className="button-secondary"
+            type="button"
+            onClick={async () => setSource(await (await fetch(photo)).blob())}
+          >
+            <Crop aria-hidden="true" />
+            {es.perfume.editPhoto}
+          </button>
+        )}
+      </div>
+      {/* Fuera de la fila de botones: sus estilos achicaban el trazo amarillo */}
       {source && (
         <PhotoEditor
           cutout
@@ -47,6 +50,6 @@ export function PhotoButton({ itemId, photo }: Props) {
           onClose={() => setSource(undefined)}
         />
       )}
-    </div>
+    </>
   )
 }

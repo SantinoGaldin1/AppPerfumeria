@@ -231,7 +231,7 @@ export function NoticesPage() {
             onRead={() => run(() => markRead(notice.id))}
           >
             {notice.datos.perfume && <p>{notice.datos.perfume}</p>}
-            {notice.tipo === 'apelacion_nueva' && (
+            {notice.tipo === 'apelacion_nueva' && !notice.leido && (
               <Link className="button-secondary" to="/admin">
                 {es.admin.title}
               </Link>

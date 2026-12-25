@@ -209,53 +209,49 @@ function ReviewList({ pending, total }: { pending: Pending[]; total: number }) {
         </h2>
         <ChevronDown aria-hidden="true" />
       </summary>
-      {pending.length === 0 ? (
-        <p>{t.nothingToReview}</p>
-      ) : (
-        <>
+      <>
+        <input
+          className="input"
+          type="search"
+          aria-label={es.collection.search}
+          placeholder={es.collection.search}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <label className="review__all">
           <input
-            className="input"
-            type="search"
-            aria-label={es.collection.search}
-            placeholder={es.collection.search}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            type="checkbox"
+            checked={allChosen}
+            onChange={() =>
+              setChosen(allChosen ? [] : found.map((perfume) => perfume.id))
+            }
           />
-          <label className="review__all">
-            <input
-              type="checkbox"
-              checked={allChosen}
-              onChange={() =>
-                setChosen(allChosen ? [] : found.map((perfume) => perfume.id))
-              }
+          {t.selectVisible}
+        </label>
+        {found.length === 0 && <p>{es.collection.noResults}</p>}
+        <ul className="admin__scroll">
+          {found.map((perfume) => (
+            <Review
+              key={perfume.id}
+              perfume={perfume}
+              checked={chosen.includes(perfume.id)}
+              onCheck={() => toggle(perfume.id)}
             />
-            {t.selectVisible}
-          </label>
-          {found.length === 0 && <p>{es.collection.noResults}</p>}
-          <ul className="admin__scroll">
-            {found.map((perfume) => (
-              <Review
-                key={perfume.id}
-                perfume={perfume}
-                checked={chosen.includes(perfume.id)}
-                onCheck={() => toggle(perfume.id)}
-              />
-            ))}
-          </ul>
-          {selected.length > 0 && (
-            <button
-              className="button-primary review__bulk"
-              type="button"
-              disabled={busy}
-              onClick={approveSelected}
-            >
-              {t.approveMany(selected.length)}
-            </button>
-          )}
-          {failed && <p role="alert">{es.auth.errors.generic}</p>}
-          {total > pending.length && <p>{t.batch(pending.length)}</p>}
-        </>
-      )}
+          ))}
+        </ul>
+        {selected.length > 0 && (
+          <button
+            className="button-primary review__bulk"
+            type="button"
+            disabled={busy}
+            onClick={approveSelected}
+          >
+            {t.approveMany(selected.length)}
+          </button>
+        )}
+        {failed && <p role="alert">{es.auth.errors.generic}</p>}
+        {total > pending.length && <p>{t.batch(pending.length)}</p>}
+      </>
     </details>
   )
 }
@@ -283,16 +279,17 @@ export function AdminPage() {
 
       {data && (
         <>
-          {/* Con algo pendiente la tarjeta se pone en color para que no se pase */}
-          <section className={alerts.length ? 'card admin__alert' : 'card'}>
-            <h2>{t.attention}</h2>
-            {alerts.length === 0 && <p>{t.allGood}</p>}
-            <ul>
-              {alerts.map((alert) => (
-                <li key={alert}>⚠ {t.alerts[alert]}</li>
-              ))}
-            </ul>
-          </section>
+          {/* Solo aparece, en color, cuando hay algo que atender */}
+          {alerts.length > 0 && (
+            <section className="card admin__alert">
+              <h2>{t.attention}</h2>
+              <ul>
+                {alerts.map((alert) => (
+                  <li key={alert}>⚠ {t.alerts[alert]}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <ul className="profile__stats">
             {[
@@ -333,7 +330,7 @@ export function AdminPage() {
             <p>{t.pauseNote}</p>
           </section>
 
-          {pending && <ReviewList pending={pending} total={data.sin_revisar} />}
+          {!!pending?.length && <ReviewList pending={pending} total={data.sin_revisar} />}
 
           <AdminFeedback />
 

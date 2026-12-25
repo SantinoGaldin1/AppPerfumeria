@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { Image } from 'lucide-react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { NameSearch } from '../components/NameSearch.tsx'
+import { PhotoEditor } from '../components/PhotoEditor.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PhotoPicker } from '../components/PhotoPicker.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
@@ -56,10 +58,19 @@ export function AddPerfumePage() {
   const [photo, setPhoto] = useState('')
   // Se guarda la última foto para buscar con IA sin tener que sacarla de nuevo
   const [file, setFile] = useState<File>()
+  // En la carga manual: la foto elegida que se está encuadrando (no usa la IA)
+  const [picked, setPicked] = useState<Blob>()
+
+  function pickPhoto(event: ChangeEvent<HTMLInputElement>) {
+    setPicked(event.target.files?.[0])
+    event.target.value = ''
+  }
   // Cada paso empieza desde arriba: en el celular la pantalla podía quedar scrolleada
   const screen = useRef<HTMLElement>(null)
   useEffect(() => {
-    screen.current?.scrollIntoView()
+    // Sin scrollIntoView: eso metía el título debajo de la isla dinámica
+    screen.current?.parentElement?.scrollTo(0, 0)
+    window.scrollTo(0, 0)
   }, [step.name])
 
   // La Wishlist no guarda foto: ahí no se ofrece quitar el fondo
@@ -248,6 +259,21 @@ export function AddPerfumePage() {
               <PhotosLink marca={step.reading.marca} nombre={step.reading.nombre} />
             </>
           )}
+          {!file && !wish && (
+            <label className="button-secondary photo__button">
+              <Image aria-hidden="true" />
+              {photo ? es.perfume.changePhoto : es.perfume.addPhoto}
+              <input type="file" accept="image/*" onChange={pickPhoto} />
+            </label>
+          )}
+          {picked && (
+            <PhotoEditor
+              cutout
+              source={picked}
+              onSave={async (edited) => setPhoto(edited)}
+              onClose={() => setPicked(undefined)}
+            />
+          )}
           <PerfumeForm
             canEditPerfume
             owned={owned}
@@ -268,9 +294,11 @@ export function AddPerfumePage() {
               {t.notThis}
             </button>
           )}
-          <button className="link-button" type="button" onClick={restart}>
-            {t.retry}
-          </button>
+          {file && (
+            <button className="link-button" type="button" onClick={restart}>
+              {t.retry}
+            </button>
+          )}
         </>
       )}
     </main>

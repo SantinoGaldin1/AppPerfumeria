@@ -1,7 +1,9 @@
 // Ver y editar un perfume.
 import { formatAccords } from '../lib/perfume.ts'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
+import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { CorrectionForm } from '../components/CorrectionForm.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
@@ -46,17 +48,18 @@ function useItem() {
 export function PerfumeDetailPage() {
   const { item, fallback } = useItem()
   const navigate = useNavigate()
+  const [failed, setFailed] = useState(false)
   if (!item) return fallback
 
   const perfume = item.perfumes
 
   async function handleRemove() {
-    if (!window.confirm(t.confirmRemove)) return
+    setFailed(false)
     try {
       await removeItem(item!.id)
       await navigate('/')
     } catch {
-      window.alert(es.auth.errors.generic)
+      setFailed(true)
     }
   }
 
@@ -96,9 +99,19 @@ export function PerfumeDetailPage() {
         {t.edit}
       </Link>
       <UseButton perfumeId={perfume.id} />
-      <button className="button-secondary" type="button" onClick={handleRemove}>
+      <ConfirmButton
+        className="button-secondary"
+        question={t.confirmRemove}
+        confirm={t.remove}
+        onConfirm={handleRemove}
+      >
         {t.remove}
-      </button>
+      </ConfirmButton>
+      {failed && (
+        <p className="auth__error" role="alert">
+          {es.auth.errors.generic}
+        </p>
+      )}
     </main>
   )
 }

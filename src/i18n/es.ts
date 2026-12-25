@@ -31,7 +31,6 @@ export const es = {
       dismiss: 'Descartar',
     },
     attention: 'Para revisar',
-    allGood: 'Todo en orden.',
     failed: 'No tenés acceso a este panel o no se pudo cargar.',
     alerts: {
       lecturas: 'Las lecturas de IA de hoy están cerca del tope.',
@@ -52,7 +51,6 @@ export const es = {
     pauseNote: 'Supabase pausa el proyecto gratuito si pasa una semana sin uso.',
     popular: 'Los más guardados',
     review: 'Catálogo por revisar',
-    nothingToReview: 'No hay nada para revisar.',
     savedBy: (count: number, concentration: string) =>
       `${concentration ? `${concentration} · ` : ''}Lo tienen ${count}`,
     approve: 'Aprobar',

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PhotosLink } from '../components/PhotosLink.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
@@ -81,7 +82,10 @@ export function WishlistPage() {
         className="sheet"
         ref={sheet}
         aria-labelledby="sheet-title"
-        onClose={() => setSelected(undefined)}
+        // El "close" de la confirmación de adentro también llega acá: se ignora
+        onClose={(event) =>
+          event.target === event.currentTarget && setSelected(undefined)
+        }
         // Tocar fuera del contenido (el fondo) también cierra
         onClick={(event) => event.target === sheet.current && sheet.current.close()}
       >
@@ -101,18 +105,15 @@ export function WishlistPage() {
             >
               {t.bought}
             </button>
-            <button
+            <ConfirmButton
               className="link-button"
-              type="button"
               disabled={busy}
-              onClick={() => {
-                if (window.confirm(t.confirmRemove)) {
-                  void run(() => removeWish(selected.id))
-                }
-              }}
+              question={t.confirmRemove}
+              confirm={t.remove}
+              onConfirm={() => void run(() => removeWish(selected.id))}
             >
               {t.remove}
-            </button>
+            </ConfirmButton>
             {error && (
               <p className="auth__error" role="alert">
                 {error}
