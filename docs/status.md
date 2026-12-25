@@ -4,54 +4,31 @@
 
 ## Sigue
 
-- En `main`: pasos 1 a 9 y los agregados (Wishlist, Diario con calendario, catálogo, fotos,
-  PWA, atomizaciones, silueta 3D, Perfil, eliminar cuenta).
-- Publicado el 2026-12-24: bienvenida animada, estilo de vidrio, barra flotante, "Quitar
-  fondo" al agregar y plantillas de correo (`supabase/templates/`, se pegan a mano en el
-  panel). Falta probarlo en un celular.
-- El autor configuró SMTP propio con Gmail; la recuperación de contraseña funciona (llega a
-  spam). "Confirm email" sigue apagado hasta tener dominio.
-- Publicado: revisión completa del catálogo, suspender usuarios, aviso en color y
-  confirmación al cerrar sesión (migración `20261224180000_admin_review_and_suspend.sql`).
-- Publicado: campanita con avisos y apelaciones, y notificaciones al celular (migración
-  aplicada, claves cargadas, `notify` publicada y tarea `fragapp-notify` programada). Falta
-  comprobar que llegue una notificación real.
-- Publicado: avisos rediseñados con filtros y borrado, hora con minutos y push de
-  apelaciones (migración `20261224230000_notify_minutes.sql` y función `notify`). Falta ver
-  una notificación llegar al celular.
-- Publicado: agregar varios, registro de errores, CAPTCHA activo, transiciones, fotos en
-  Storage, pruebas e2e y `npm run backup`. Falta: `npx supabase db push --remote` y publicar
-  `delete-account`. Sigue la APK; dominio y clima comercial se pagan, quedan para si se vende.
-- Recorte y cámara propia ya publicados (`docs/decisions/0007-background-removal.md`).
-- Migraciones que el autor tiene que aplicar tras publicar:
-  `npx supabase db push --remote`.
-- Cuenta de prueba: registrar `santugaldin8+demo@gmail.com` y correr
-  `npx supabase db query --remote -f supabase/demo/demo-account.sql`.
-- Antes de compartir el link: publicar `read-label` con
-  20 y 3. Después, paso 10 y APK.
-- El archivo principal sigue en ~610 kB; alojar las tipografías requiere una dependencia.
-- Publicado: pantalla "Combinar" (`/combinar`), tercer botón del "+".
-- Aplicada la migración de Storage y publicada `delete-account`.
-- Publicado: README y capturas nuevas, y login sin scroll en celulares bajos.
-- APK generada con PWABuilder (`dev.pages.fragapp`), publicada en Releases de GitHub. La
-  clave de firma la guarda el autor fuera del repositorio. Falta probarla en el celular.
-- Publicado: sin recarga al deslizar, demo solo en `/login?demo` y notificación sin la inicial
-  (falta confirmarlo en el celular). En la APK la barra con la dirección sigue apareciendo al
-  abrir; la firma y `assetlinks.json` están bien.
-- Publicado: sin selección de texto, menú al mantener apretado ni recuadro al tocar.
+Cierre del 2026-12-24: la app está publicada (web y APK v1.0.0) y lista para que la prueben
+los amigos del autor.
 
-- Publicado: Preguntas frecuentes (`/preguntas`, textos en `src/i18n/faq.ts`) y "Combinar"
-  ágil con cientos de perfumes. Probado con 20/30/40 usuarios simulados sobre una copia local
-  de la base, sin errores ni datos cruzados.
-- Publicado: cartel de límite de IA con cuenta regresiva y `notify` con urgencia alta.
-  Cuota real de Gemini: 500 por día y 15 por minuto.
-- En pausa hasta que la prueben los amigos del autor: pasar a Capacitor (sin barra de
-  direcciones y con sonido propio). Sonido elegido: "cristal"
-  (`docs-personales/sonidos/fragapp-cristal.wav`, fuera de Git).
+- **Próximo:** enviar la encuesta (`docs-personales/encuesta/crear-encuesta.gs`, se pega en
+  script.google.com) y decidir cambios con las respuestas. Mirar en Administrador las
+  opiniones, correcciones y errores.
+- **En pausa hasta tener comentarios:** pasar a Capacitor (sin barra de direcciones y con
+  sonido propio "cristal", en `docs-personales/sonidos/`).
+- **Sin resolver:** en la APK asoma la barra con la dirección al abrir; la firma y
+  `assetlinks.json` están bien.
+- **Sin probar:** en un iPhone real.
+- **Más adelante:** dominio propio, confirmar el email al registrarse y clima comercial (se
+  pagan; solo si se vende).
 
-- Publicado: opiniones, correcciones, seguimiento en Administrador y notificación con el
-  perfume del día, "Lo usé" y recordatorio (migración y `notify` aplicadas). Falta ver esa
-  notificación en un celular.
+## En main
+
+Pasos 1 a 10 y los agregados: Wishlist, Diario, Combinar, catálogo, fotos en Storage, PWA y
+APK, atomizaciones y silueta 3D, Perfil, eliminar cuenta, campanita y notificaciones (con el
+perfume del día, "Lo usé" y recordatorio), administrador, demo en `/login?demo`, preguntas
+frecuentes, opiniones y correcciones, cartel de límite de IA, videos de uso e instalación.
+
+- Límites de `read-label`: 20 lecturas y 3 búsquedas. Cuota real de Gemini: 500 por día y
+  15 por minuto.
+- Las migraciones de `supabase/migrations/` están todas aplicadas.
+- La clave de firma de la APK la guarda el autor fuera del repositorio.
 
 ## Cómo se publica (pedido del autor: PR solo si lo pide)
 
