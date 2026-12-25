@@ -4206,3 +4206,596 @@ body::before {
 .combine__help li {
   margin-top: var(--space-2);
 }
+
+/* ---------- Estilo "brillo" (diciembre 2026) ---------- */
+
+/* Títulos de pantalla y nombres en serif */
+.screen h1,
+.perfume-card__name,
+.today__name,
+.profile__header h2,
+.profile__stats strong,
+.calendar__head h2,
+.diary h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Encabezado: clima a la izquierda, título al medio, campana a la derecha */
+.screen-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-2);
+  padding-inline: 0;
+}
+
+.screen-title h1 {
+  font-size: min(var(--fs-xl), 6.4vw);
+  white-space: nowrap;
+}
+
+.screen-title .weather {
+  position: static;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
+  color: var(--accent-gold-light);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.screen-title .weather span:last-child::before {
+  content: '·';
+  margin-right: var(--space-1);
+}
+
+.weather__city {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weather .sky-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent-gold);
+}
+
+/* En celulares angostos solo el dibujo y los grados */
+@media (max-width: 374px) {
+  .weather__city {
+    display: none;
+  }
+
+  .screen-title .weather span:last-child::before {
+    content: none;
+  }
+}
+
+.screen-title .bell {
+  position: relative;
+  inset: auto;
+  justify-self: end;
+  border: 0;
+  background: none;
+  color: var(--accent-gold);
+}
+
+.screen-title .bell span {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 0.55rem;
+  min-width: 0;
+  height: 0.55rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold-light);
+  box-shadow: 0 0 0.5rem var(--accent-gold);
+}
+
+/* Intensidad: barras y pastilla */
+.intensity__label {
+  padding: 0.15rem var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
+  color: var(--accent-gold);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.intensity__label b {
+  color: var(--accent-gold-light);
+}
+
+@media (max-width: 374px) {
+  .perfume-card .intensity__label {
+    font-size: 0.65rem;
+  }
+}
+
+/* Buscador con filtros */
+.search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-elevated) 45%, transparent);
+}
+
+.search:focus-within {
+  border-color: var(--accent-purple-soft);
+}
+
+.search > svg {
+  flex: none;
+  width: 1.2rem;
+  color: var(--accent-gold);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.search__filter {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.search__filter svg {
+  width: 1.2rem;
+}
+
+.search__filter[data-active] {
+  color: var(--accent-gold);
+}
+
+.search__filter[data-active]::after {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold-light);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.filter-group h3 {
+  width: 100%;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.filter-group button {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+/* Lo elegido, en dorado lleno */
+.filters button,
+.filter-group button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.filters button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.filters button[aria-pressed='true'],
+.filter-group button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+/* Colección: el frasco suelto con su destello */
+.grid .perfume-card,
+.profile .card,
+.today__weather {
+  border-color: color-mix(in srgb, var(--accent-purple-soft) 26%, transparent);
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in srgb, var(--accent-purple) 22%, var(--bg-card)),
+    var(--bg-card) 70%
+  );
+}
+
+.glow {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--family-color, var(--accent-purple-soft)) 40%, transparent),
+    transparent
+  );
+}
+
+.glow__light {
+  position: absolute;
+  inset: 14%;
+  z-index: -1;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  filter: blur(22px) saturate(2.4) brightness(1.3);
+  opacity: 0.75;
+}
+
+.glow .perfume-photo {
+  background: none;
+}
+
+.grid .perfume-card .glow {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.grid .perfume-card .glow .perfume-photo,
+.grid .perfume-card .glow .perfume-art {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hoy */
+.today__pick {
+  border-width: 1.5px;
+  border-color: var(--accent-gold);
+  background:
+    radial-gradient(
+      90% 60% at 50% 30%,
+      color-mix(in srgb, var(--accent-purple) 35%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--accent-gold) 16%, var(--bg-card)),
+      var(--bg-card) 60%
+    );
+  box-shadow:
+    0 0 1.75rem color-mix(in srgb, var(--accent-gold) 34%, transparent),
+    inset 0 0 1.5rem color-mix(in srgb, var(--accent-gold) 10%, transparent);
+}
+
+.screen h2.today__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent-gold) 16%, transparent);
+  color: var(--accent-gold);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.today__badge svg,
+.today__dose svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.today__pick .glow {
+  width: 9rem;
+  height: 9rem;
+}
+
+.today__pick .glow .perfume-photo {
+  width: 100%;
+  height: 100%;
+}
+
+.today__brand {
+  color: var(--accent-gold);
+  font-size: var(--fs-sm);
+}
+
+.today__name {
+  margin-top: calc(-1 * var(--space-2));
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+
+.screen p.today__dose {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--accent-gold) 14%, transparent);
+  color: var(--accent-gold);
+  font-size: var(--fs-sm);
+}
+
+.today__dose b {
+  color: var(--accent-gold-light);
+}
+
+.today__sky {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.today__sky .sky-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--accent-gold-light);
+  filter: drop-shadow(0 0 0.5rem var(--accent-gold));
+}
+
+.today__sky .sky-icon[data-sky='lluvia'],
+.today__sky .sky-icon[data-sky='tormenta'],
+.today__sky .sky-icon[data-sky='nieve'] {
+  color: var(--family-acuatica);
+  filter: drop-shadow(0 0 0.5rem var(--family-acuatica));
+}
+
+.today__presence button,
+.today__opinion button {
+  color: var(--text-primary);
+}
+
+/* Diario */
+.segmented {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+}
+
+.segmented button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.diary .card.calendar {
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--accent-purple) 20%, var(--bg-card)),
+        var(--bg-card) 75%
+      )
+      padding-box,
+    linear-gradient(
+        150deg,
+        var(--accent-gold),
+        color-mix(in srgb, var(--accent-gold) 15%, transparent) 45%,
+        var(--accent-gold)
+      )
+      border-box;
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent-gold) 18%, transparent);
+}
+
+.calendar__grid > span {
+  color: var(--accent-gold);
+}
+
+.calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.calendar__day--used,
+.calendar__day--today,
+.calendar__day[aria-pressed='true'] {
+  border-color: transparent;
+  background: none;
+  color: var(--text-primary);
+}
+
+.calendar__day[aria-pressed='true'] {
+  border-color: var(--accent-purple-soft);
+  background: color-mix(in srgb, var(--accent-purple) 30%, transparent);
+}
+
+.calendar__day--today,
+.calendar__day--today[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--accent-gold) 45%, transparent);
+  background: var(--accent-gold);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--accent-gold) 60%, transparent);
+  color: var(--bg-primary);
+  font-weight: 700;
+}
+
+.calendar__drop {
+  width: 0.65rem;
+  height: 0.65rem;
+  fill: var(--accent-gold-light);
+  color: var(--accent-gold-light);
+}
+
+.calendar__day--today .calendar__drop {
+  fill: var(--bg-primary);
+  color: var(--bg-primary);
+}
+
+.calendar__dot {
+  width: 0.3rem;
+  height: 0.3rem;
+  margin: 0.17rem 0;
+  border-radius: var(--radius-full);
+  background: var(--border-soft);
+}
+
+.calendar__day--today .calendar__dot {
+  display: none;
+}
+
+.diary .calendar__month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.calendar__month b {
+  color: var(--text-primary);
+}
+
+.calendar__month progress {
+  width: 3.5rem;
+  height: 0.3rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--border-soft);
+  appearance: none;
+}
+
+.calendar__month progress::-webkit-progress-bar {
+  border-radius: var(--radius-full);
+  background: var(--border-soft);
+}
+
+.calendar__month progress::-webkit-progress-value {
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+}
+
+/* Perfil */
+.profile__header .profile__avatar {
+  width: 6.5rem;
+  height: 6.5rem;
+  box-shadow:
+    0 0 0 0.35rem color-mix(in srgb, var(--accent-gold) 20%, transparent),
+    0 0 2rem color-mix(in srgb, var(--accent-gold) 40%, transparent);
+}
+
+.profile__header .profile__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-color: color-mix(in srgb, var(--accent-gold) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+}
+
+.profile__tag svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.profile__stats a.card {
+  border-top-color: color-mix(in srgb, var(--accent-gold) 55%, transparent);
+}
+
+.location .location__current {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.location__current svg {
+  flex: none;
+  width: 1.2rem;
+  color: var(--accent-gold);
+}
+
+/* La ciudad entera: si hace falta, el título se corre un poco */
+.screen-title {
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(44px, 1fr);
+}
+
+.screen-title h1 {
+  font-size: min(var(--fs-xl), 5.8vw);
+}
+
+.screen-title .weather {
+  max-width: 9rem;
+  font-size: 0.7rem;
+}
+
+.screen-title .weather__city {
+  max-width: 5rem;
+}
+
+@media (max-width: 374px) {
+  .screen-title {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .diary .calendar__month,
+  .screen p.today__dose {
+    font-size: var(--fs-xs);
+  }
+}

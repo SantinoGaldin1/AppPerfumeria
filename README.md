@@ -54,6 +54,7 @@ puede explicar.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
 | ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar.                                                            |
+| 🔎 **Buscar y filtrar**     | Por marca, nombre, familia, estación e intensidad.                                                                                |
 | 👍 **Aprende de vos**       | "Me gustó" o "No era para hoy", y podés corregir cómo es cada perfume para vos.                                                   |
 | 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar.                                                   |
 | 🧍 **Dónde atomizar**       | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías.                                                             |

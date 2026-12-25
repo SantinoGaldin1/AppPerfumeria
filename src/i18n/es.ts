@@ -371,6 +371,8 @@ export const es = {
     used: (name: string) => `Anotaste ${name} en tu Diario.`,
     another: 'Otra sugerencia',
     sprays: (count: number) => `Usá ${times(count)}.`,
+    dose: 'Dosis recomendada:',
+    times: (count: number) => times(count),
     layering: {
       title: 'Combinación sugerida',
       text: (baseSprays: number, base: string, topSprays: number, top: string) =>
@@ -504,6 +506,8 @@ export const es = {
     drawings: 'Frascos dibujados',
   },
   diary: {
+    month: 'Días anotados este mes:',
+    days: (count: number) => (count === 1 ? '1 día' : `${count} días`),
     use: 'Lo uso hoy',
     used: 'Anotado para hoy ✓',
     top: 'Más usados',
@@ -592,6 +596,22 @@ export const es = {
   },
   collection: {
     filters: 'Filtrar por familia',
+    filter: {
+      open: 'Más filtros',
+      title: 'Filtrar y ordenar',
+      season: 'Estación',
+      seasons: {
+        verano: 'Verano',
+        otono: 'Otoño',
+        invierno: 'Invierno',
+        primavera: 'Primavera',
+      },
+      order: 'Orden',
+      recent: 'Más nuevos',
+      byName: 'Por nombre',
+      done: 'Listo',
+      clear: 'Limpiar filtros',
+    },
     all: 'Todos',
     title: 'Mi colección',
     emptyTitle: 'Armá tu colección',

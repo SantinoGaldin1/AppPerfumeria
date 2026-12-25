@@ -99,7 +99,7 @@ test('en Preguntas frecuentes se busca y se abre una respuesta', async ({ page }
 test('se puede opinar y corregir un perfume', async ({ page }) => {
   await enterDemo(page)
   await tab(page, 'Hoy').click()
-  const name = screen(page).locator('.today__pick > strong')
+  const name = screen(page).locator('.today__name')
   const first = await name.innerText()
   await screen(page).getByRole('button', { name: 'No era para hoy' }).click()
   await expect(name).not.toHaveText(first)

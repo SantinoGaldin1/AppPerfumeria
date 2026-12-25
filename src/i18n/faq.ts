@@ -108,6 +108,10 @@ export const faq = [
         '¿Qué dice la notificación?',
         'El perfume recomendado del día (si tenés alguno cargado), con un botón "Lo usé". Los domingos puede recordarte uno que hace más de un mes que no usás.',
       ],
+      [
+        '¿Cómo filtro mi colección?',
+        'En el buscador tocá el ícono de filtros: por estación, por intensidad y el orden.',
+      ],
       ['¿Cómo pongo mi ciudad?', 'En Perfil, en "Tu ubicación". No usamos el GPS.'],
       [
         '¿Cuántas veces me atomizo?',

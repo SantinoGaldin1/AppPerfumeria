@@ -1,8 +1,9 @@
-import { ThumbsDown, ThumbsUp } from 'lucide-react'
+import { Droplets, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
+import { SkyIcon } from '../components/SkyIcon.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
@@ -152,7 +153,8 @@ export function TodayPage() {
                 <span>{weather.city.split(',')[0]}</span>
                 <strong>{Math.round(weather.temperature)}°C</strong>
               </div>
-              <div>
+              <div className="today__sky">
+                <SkyIcon code={weather.code} night={context.night} />
                 <p>{t.sky[sky]}</p>
                 <small>{t.range(Math.round(weather.min), Math.round(weather.max))}</small>
               </div>
@@ -189,7 +191,6 @@ export function TodayPage() {
             </div>
           ) : (
             <>
-              <h2 className="today__label">{t.title}</h2>
               {!suits(pick.perfumes, context) && (
                 <p className="today__date" role="status">
                   {t.noMatch}
@@ -200,24 +201,31 @@ export function TodayPage() {
                 to={`/perfume/${pick.id}`}
                 aria-live="polite"
               >
+                <h2 className="today__badge">
+                  <Sparkles aria-hidden="true" /> {t.title}
+                </h2>
                 <PerfumeArt
                   photo={pick.foto}
                   family={pick.perfumes.familias[0]}
                   seed={pick.perfumes.marca}
+                  glow
                 />
-                <strong>
-                  {pick.perfumes.marca} – {pick.perfumes.nombre}
-                </strong>
+                <span className="today__brand">{pick.perfumes.marca}</span>
+                <strong className="today__name">{pick.perfumes.nombre}</strong>
                 <p>
                   {t.reason(
                     climate ? t.climateWhy[climate] : t.noClimate,
                     family ? t.familyWhy[family] : '',
                   )}
                 </p>
-                <p>
-                  <strong>
-                    {t.sprays(spraysFor(pick.perfumes, climate, occasion, presence))}
-                  </strong>
+                <p className="today__dose">
+                  <Droplets aria-hidden="true" />
+                  <span>
+                    {t.dose}{' '}
+                    <b>
+                      {t.times(spraysFor(pick.perfumes, climate, occasion, presence))}
+                    </b>
+                  </span>
                 </p>
               </Link>
               {/* Tocar el elegido de nuevo vuelve a la cantidad normal */}

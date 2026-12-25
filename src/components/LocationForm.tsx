@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { es } from '../i18n/es.ts'
 import { getLocation, saveLocation } from '../services/profile.ts'
@@ -40,7 +41,12 @@ export function LocationForm() {
   return (
     <section className="card location">
       <h2>{t.title}</h2>
-      {state && <p role="status">{current ? current.name : t.none}</p>}
+      {state && (
+        <p role="status" className="location__current">
+          <MapPin aria-hidden="true" />
+          {current ? current.name : t.none}
+        </p>
+      )}
       <form onSubmit={search}>
         <input
           className="input"
