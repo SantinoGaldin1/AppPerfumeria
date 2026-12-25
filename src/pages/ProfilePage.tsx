@@ -16,7 +16,6 @@ import { DemoChip } from '../components/DemoChip.tsx'
 import { LocationForm } from '../components/LocationForm.tsx'
 import { NotifySettings } from '../components/NotifySettings.tsx'
 import { ProfileEditor } from '../components/ProfileEditor.tsx'
-import { ReportForm } from '../components/ReportForm.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
@@ -149,8 +148,6 @@ export function ProfilePage() {
           <span>{es.auth.signOut}</span>
         </ConfirmButton>
       </nav>
-
-      <ReportForm />
 
       {!demo && <DeleteAccount />}
     </main>

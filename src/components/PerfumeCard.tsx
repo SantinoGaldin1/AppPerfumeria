@@ -17,11 +17,7 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
         seed={perfume.marca}
         glow
       />
-      {(item.es_dupe || item.no_original) && (
-        <span className="perfume-card__dupe">
-          {item.es_dupe ? es.bottle.dupe : es.bottle.notOriginal}
-        </span>
-      )}
+      {item.es_dupe && <span className="perfume-card__dupe">{es.bottle.dupe}</span>}
       <span className="perfume-card__brand">{perfume.marca}</span>
       <span className="perfume-card__name">{perfume.nombre}</span>
       <IntensityBar intensity={perfume.intensidad} />

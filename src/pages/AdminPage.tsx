@@ -1,11 +1,8 @@
 import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { AdminAppeals } from '../components/AdminAppeals.tsx'
-import { AdminCatalog } from '../components/AdminCatalog.tsx'
 import { AdminErrors } from '../components/AdminErrors.tsx'
 import { AdminFeedback } from '../components/AdminFeedback.tsx'
-import { AdminPerfumeFields } from '../components/AdminPerfumeFields.tsx'
-import { AdminReports } from '../components/AdminReports.tsx'
 import { AdminUsers } from '../components/AdminUsers.tsx'
 import { BackLink } from '../components/BackLink.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
@@ -15,13 +12,12 @@ import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { adminAlerts, AI_CAPS, DB_LIMIT_BYTES } from '../lib/admin.ts'
-import { matchesSearch, perfumeSchema } from '../lib/perfume.ts'
+import { FAMILIES, INTENSITIES, matchesSearch, perfumeSchema } from '../lib/perfume.ts'
 import {
   approvePerfumes,
   deletePerfume,
   getSummary,
   listPending,
-  rejectPerfume,
   type Pending,
 } from '../services/admin.ts'
 
@@ -100,27 +96,61 @@ function Review({ perfume, checked, onCheck }: ReviewProps) {
           <em>{t.savedBy(perfume.usos, perfume.concentracion)}</em>
         </summary>
         <form className="admin__review" onSubmit={approve}>
-          <AdminPerfumeFields perfume={perfume} />
+          <input
+            className="input"
+            name="marca"
+            aria-label={es.perfume.brand}
+            defaultValue={perfume.marca}
+            maxLength={80}
+          />
+          <input
+            className="input"
+            name="nombre"
+            aria-label={es.perfume.name}
+            defaultValue={perfume.nombre}
+            maxLength={80}
+          />
+          <fieldset className="chips">
+            <legend>{es.perfume.families}</legend>
+            {FAMILIES.map((family) => (
+              <label className="chip" key={family}>
+                <input
+                  type="checkbox"
+                  name="familias"
+                  value={family}
+                  defaultChecked={perfume.familias.includes(family)}
+                />
+                {es.perfume.familyNames[family]}
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="chips">
+            <legend>{es.perfume.intensity}</legend>
+            {INTENSITIES.map((intensity) => (
+              <label className="chip" key={intensity}>
+                <input
+                  type="radio"
+                  name="intensidad"
+                  value={intensity}
+                  defaultChecked={perfume.intensidad === intensity}
+                />
+                {es.perfume.intensityNames[intensity]}
+              </label>
+            ))}
+          </fieldset>
+          <input
+            className="input"
+            name="acordes"
+            aria-label={es.perfume.accords}
+            placeholder={es.perfume.accords}
+            defaultValue={perfume.acordes.join(', ')}
+          />
           {perfume.autor && <small>{t.loadedBy(perfume.autor)}</small>}
           <PhotosLink marca={perfume.marca} nombre={perfume.nombre} />
           <div className="admin__actions">
             <button className="button-primary" type="submit" disabled={busy}>
               {t.approve}
             </button>
-            <ConfirmButton
-              className="button-secondary"
-              disabled={busy}
-              question={t.confirmReject}
-              confirm={t.reject}
-              onConfirm={() =>
-                run(async () => {
-                  await rejectPerfume(perfume.id)
-                  return t.rejected
-                })
-              }
-            >
-              {t.reject}
-            </ConfirmButton>
             <ConfirmButton
               className="button-secondary"
               disabled={busy}
@@ -301,10 +331,6 @@ export function AdminPage() {
           </section>
 
           {!!pending?.length && <ReviewList pending={pending} total={data.sin_revisar} />}
-
-          <AdminCatalog />
-
-          <AdminReports />
 
           <AdminFeedback />
 

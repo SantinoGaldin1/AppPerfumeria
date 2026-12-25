@@ -68,9 +68,7 @@ export default {
     const count = async (table: string, filter: [string, string, unknown]) => {
       let query = db.from(table).select('*', { count: 'exact', head: true })
       query = query.filter(...(filter as [string, string, string]))
-      if (table === 'perfumes') {
-        query = query.not('creado_por', 'is', null).eq('rechazado', false)
-      }
+      if (table === 'perfumes') query = query.not('creado_por', 'is', null)
       return (await query).count ?? 0
     }
     const [pending, appeals, admins, subscriptions] = await Promise.all([

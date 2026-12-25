@@ -142,9 +142,7 @@ test('se marca un dupe en Mi frasco y se ve en la colección', async ({ page }) 
   await enterDemo(page)
   await screen(page).locator('.perfume-card').first().click()
   await page.getByRole('button', { name: 'Dupe', exact: true }).click()
-  await expect(
-    page.getByPlaceholder('¿A qué perfume hace referencia? (opcional)'),
-  ).toBeVisible()
+  await expect(page.getByPlaceholder('¿De qué perfume es dupe? (opcional)')).toBeVisible()
   await tab(page, 'Colección').click()
   await expect(screen(page).locator('.perfume-card__dupe')).toHaveCount(1)
 })

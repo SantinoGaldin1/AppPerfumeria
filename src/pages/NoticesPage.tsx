@@ -70,12 +70,7 @@ const LOOK = {
   apelacion_rechazada: { icon: CircleX, tone: 'red' },
   apelacion_nueva: { icon: Inbox, tone: 'gold' },
   perfume_aprobado: { icon: BadgeCheck, tone: 'purple' },
-  perfume_pendiente: { icon: Inbox, tone: 'gold' },
-  reporte_nuevo: { icon: Inbox, tone: 'red' },
 } as const
-
-// Los que se resuelven en el panel de administrador
-const FOR_ADMIN = ['apelacion_nueva', 'perfume_pendiente', 'reporte_nuevo']
 
 type ItemProps = {
   icon: LucideIcon
@@ -236,7 +231,7 @@ export function NoticesPage() {
             onRead={() => run(() => markRead(notice.id))}
           >
             {notice.datos.perfume && <p>{notice.datos.perfume}</p>}
-            {FOR_ADMIN.includes(notice.tipo) && !notice.leido && (
+            {notice.tipo === 'apelacion_nueva' && !notice.leido && (
               <Link className="button-secondary" to="/admin">
                 {es.admin.title}
               </Link>

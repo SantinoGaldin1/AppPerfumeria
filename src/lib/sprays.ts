@@ -37,8 +37,6 @@ function usual(perfume: Perfume, climate: Climate | undefined, occasion: Occasio
   if (perfume.familias.some((family) => VOLATILE.includes(family))) sprays += 0.5
   if (perfume.concentracion === 'Parfum') sprays -= 0.75
   if (/Toilette|Cologne/.test(perfume.concentracion)) sprays += 0.5
-  // El body splash es el más suave de todos
-  if (perfume.concentracion === 'Body Splash') sprays += 1
   // Con frío proyecta menos; con calor, un pesado satura y un liviano se va antes
   if (climate === 'frio') sprays += 0.5
   if (climate === 'calor') sprays += perfume.intensidad === 'pesado' ? -1 : 0.5

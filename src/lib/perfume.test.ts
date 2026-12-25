@@ -8,7 +8,6 @@ import {
   stripBrand,
   parseAccords,
   perfumeSchema,
-  bottleKind,
 } from './perfume.ts'
 
 const valid = {
@@ -84,14 +83,5 @@ describe('matchesSearch', () => {
     expect(matchesSearch(perfume, 'seduction BANDERAS')).toBe(true)
     expect(matchesSearch(perfume, 'banderas blue')).toBe(false)
     expect(matchesSearch(perfume, '  ')).toBe(true)
-  })
-})
-
-describe('bottleKind', () => {
-  it('distingue original, dupe, no original y sin respuesta', () => {
-    expect(bottleKind({ es_dupe: false })).toBe('original')
-    expect(bottleKind({ es_dupe: true })).toBe('dupe')
-    expect(bottleKind({ es_dupe: false, no_original: true })).toBe('no_original')
-    expect(bottleKind({})).toBeNull()
   })
 })
