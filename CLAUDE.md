@@ -201,7 +201,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - [x] 7. Clima con Open-Meteo.
 - [x] 8. Recomendación diaria por reglas.
 - [x] 9. Layering (reglas en `src/lib/layering.ts`).
-- [ ] 10. Pulido, README con capturas y demo en video corto.
+- [x] 10. Pulido, README con capturas y demo en video corto.
 
 ## Cómo trabajar en este repositorio
 
