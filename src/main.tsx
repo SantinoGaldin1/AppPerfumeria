@@ -21,6 +21,9 @@ document.addEventListener('contextmenu', (event) => {
   if (!(event.target as Element).closest?.('input, textarea')) event.preventDefault()
 })
 
+// Safari en iPhone ignora lo que dice la página sobre el zoom: hay que frenar el gesto
+document.addEventListener('gesturestart', (event) => event.preventDefault())
+
 // StrictMode solo actúa en desarrollo: avisa sobre usos problemáticos de React.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

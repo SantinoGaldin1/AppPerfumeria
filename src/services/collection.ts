@@ -110,6 +110,8 @@ export async function searchCatalog(query: string, limit = 8): Promise<CatalogPe
     .select(
       'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado',
     )
+    // Lo pendiente de aprobar no se ofrece, ni siquiera a quien lo cargó
+    .eq('publico', true)
   for (const word of words) {
     request = request.or(
       `marca_normalizada.ilike.%${word}%,nombre_normalizado.ilike.%${word}%`,
@@ -142,6 +144,7 @@ export async function findInCatalog(reading: {
           field === 'marca' ? 'marca_normalizada' : 'nombre_normalizado',
           normalize(reading[field]),
         )
+        .eq('publico', true)
         .limit(200),
     ),
   )

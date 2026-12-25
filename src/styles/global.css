@@ -802,6 +802,8 @@ fieldset {
    el navegador no lo toma del body */
 html {
   overscroll-behavior-y: none;
+  /* Sin zoom con dos dedos: se puede deslizar, no agrandar */
+  touch-action: pan-x pan-y;
   /* Como en una app: el texto no se selecciona y no hay recuadro azul al tocar */
   user-select: none;
   -webkit-touch-callout: none;
@@ -1069,7 +1071,7 @@ textarea {
   flex: 0 0 100%;
   overflow: hidden auto;
   overscroll-behavior-y: contain;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   padding: var(--space-3);
   padding-top: calc(var(--space-3) + env(safe-area-inset-top));
 }

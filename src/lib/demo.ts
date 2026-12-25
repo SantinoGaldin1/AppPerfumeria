@@ -76,6 +76,7 @@ export function createDemoDb(now = new Date()) {
       intensidad,
       acordes,
       creado_por: null,
+      publico: true,
       estado: 'verificado',
     }),
   )
