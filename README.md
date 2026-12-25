@@ -22,11 +22,11 @@ equipo. La app instalada no ofrece la demo.
 
 <div align="center">
 
-|                                          Bienvenida                                           |                                                Tu colección                                                |                                        Recomendación del día                                         |                                            Combinar                                            |
-| :-------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
-|     <img src="docs/screenshots/bienvenida.jpg" width="200" alt="Pantalla de bienvenida">      | <img src="docs/screenshots/coleccion.jpg" width="200" alt="Colección de perfumes con filtros por familia"> |      <img src="docs/screenshots/hoy.jpg" width="200" alt="Perfume recomendado según el clima">       | <img src="docs/screenshots/combinar.jpg" width="200" alt="Resultado de combinar dos perfumes"> |
-|                                      **Dónde atomizar**                                       |                                                 **Diario**                                                 |                                           **Carga rápida**                                           |                                           **Perfil**                                           |
-| <img src="docs/screenshots/atomizar.jpg" width="200" alt="Silueta 3D con las zonas marcadas"> |        <img src="docs/screenshots/diario.jpg" width="200" alt="Calendario con los perfumes usados">        | <img src="docs/screenshots/agregar-varios.jpg" width="200" alt="Agregar varios perfumes de una vez"> |       <img src="docs/screenshots/perfil.jpg" width="200" alt="Perfil con estadísticas">        |
+|                                          Bienvenida                                           |                                                Tu colección                                                |                                               Recomendación del día                                                |                                            Combinar                                            |
+| :-------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
+|     <img src="docs/screenshots/bienvenida.jpg" width="200" alt="Pantalla de bienvenida">      | <img src="docs/screenshots/coleccion.jpg" width="200" alt="Colección de perfumes con filtros por familia"> |             <img src="docs/screenshots/hoy.jpg" width="200" alt="Perfume recomendado según el clima">              | <img src="docs/screenshots/combinar.jpg" width="200" alt="Resultado de combinar dos perfumes"> |
+|                                      **Dónde atomizar**                                       |                                                 **Diario**                                                 |                                                   **Mi frasco**                                                    |                                           **Perfil**                                           |
+| <img src="docs/screenshots/atomizar.jpg" width="200" alt="Silueta 3D con las zonas marcadas"> |        <img src="docs/screenshots/diario.jpg" width="200" alt="Calendario con los perfumes usados">        | <img src="docs/screenshots/mi-frasco.jpg" width="200" alt="Original o dupe, duración y proyección de cada frasco"> |       <img src="docs/screenshots/perfil.jpg" width="200" alt="Perfil con estadísticas">        |
 
 </div>
 
@@ -53,7 +53,8 @@ puede explicar.
 |                             |                                                                                                                                   |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
-| ☀️ **Recomendación diaria** | Según temperatura, lluvia, hora y ocasión, con cuántas veces atomizar.                                                            |
+| ☀️ **Recomendación diaria** | Para el día o la noche y según la ocasión, el clima y la lluvia, con cuántas veces atomizar.                                      |
+| 🧴 **Mi frasco**            | Original o dupe, duración y proyección de tu frasco; ajusta la dosis y avisa si hay que retocar.                                  |
 | 🔎 **Buscar y filtrar**     | Por marca, nombre, familia, estación e intensidad.                                                                                |
 | 👍 **Aprende de vos**       | "Me gustó" o "No era para hoy", y podés corregir cómo es cada perfume para vos.                                                   |
 | 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar.                                                   |
@@ -73,6 +74,7 @@ tienen pruebas automáticas y no gastan cuota.
 | --------------------------- | ----------------------------------------------------------------------------- |
 | Calor (24 °C o más)         | Intensidad liviana; cítricos, acuáticos y frescos                             |
 | Frío (15 °C o menos)        | Intensidad media o pesada; ámbar, amaderados y gourmand                       |
+| Proyección de tu frasco     | Si proyecta poco suma una atomización; si proyecta mucho resta una            |
 | Noche o cita                | Sube la intensidad                                                            |
 | Usado en los últimos 3 días | Baja en el orden, para variar                                                 |
 | Tus opiniones               | En una situación parecida, lo que gustó sube y lo que no, baja                |

@@ -5,8 +5,7 @@
 ## Sigue
 
 Hecho el 2026-12-25: "Mi frasco" (original o dupe, duración y proyección) y Día o Noche en
-Hoy (`docs/decisions/0013-bottle-details-and-moment.md`). Falta volver a publicar `notify`
-para que la notificación use las opiniones de la noche.
+Hoy (`docs/decisions/0013-bottle-details-and-moment.md`). `notify` publicada.
 
 Cierre del 2026-12-24/25: la app está publicada (web y APK v1.0.0) y lista para que la prueben
 los amigos del autor.
