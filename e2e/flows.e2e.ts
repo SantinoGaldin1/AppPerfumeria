@@ -36,7 +36,7 @@ test('se pueden agregar varios perfumes de la lista', async ({ page }) => {
   await tab(page, 'Perfil').click()
   await tab(page, 'Colección').click()
   await page.getByRole('button', { name: 'Abrir acciones rápidas' }).click()
-  await page.getByRole('button', { name: 'Sacar foto' }).click()
+  await page.getByRole('button', { name: 'Agregar', exact: true }).click()
   await page.getByRole('link', { name: 'Agregar varios de una vez' }).click()
 
   await page.locator('.pick input:not(:disabled)').first().check()
@@ -149,11 +149,19 @@ test('se marca un dupe en Mi frasco y se ve en la colección', async ({ page }) 
   await expect(screen(page).locator('.perfume-card__dupe')).toHaveCount(1)
 })
 
-test('en Hoy se elige Día o Noche', async ({ page }) => {
+test('en Hoy se elige Ahora o Noche, y de noche solo Ahora', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 26, 12))
   await enterDemo(page)
   await tab(page, 'Hoy').click()
-  for (const name of ['Día', 'Noche']) {
+  for (const name of ['Noche', 'Ahora']) {
     await screen(page).getByRole('button', { name, exact: true }).click()
     await expect(screen(page).locator('.today__pick')).toBeVisible()
   }
+
+  await page.clock.setFixedTime(new Date(2026, 11, 26, 23))
+  await tab(page, 'Colección').click()
+  await page.reload()
+  await tab(page, 'Hoy').click()
+  await expect(screen(page).getByRole('button', { name: 'Ahora' })).toBeVisible()
+  await expect(screen(page).getByRole('button', { name: 'Noche' })).toHaveCount(0)
 })

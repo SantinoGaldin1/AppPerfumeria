@@ -789,6 +789,15 @@ fieldset {
   gap: var(--space-2);
 }
 
+/* Sin barras de scroll, como en una app: se sigue pudiendo deslizar */
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
 /* Deslizar hacia abajo no recarga la página, como en una app. Tiene que ir en html:
    el navegador no lo toma del body */
 html {

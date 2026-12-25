@@ -1,9 +1,12 @@
 import { es } from '../i18n/es.ts'
-import { FAMILIES, INTENSITIES } from '../lib/perfume.ts'
+import { CONCENTRATIONS, FAMILIES, INTENSITIES } from '../lib/perfume.ts'
 import type { Pending } from '../services/admin.ts'
 
 type Props = {
-  perfume: Pick<Pending, 'marca' | 'nombre' | 'familias' | 'acordes' | 'intensidad'>
+  perfume: Pick<
+    Pending,
+    'marca' | 'nombre' | 'concentracion' | 'familias' | 'acordes' | 'intensidad'
+  >
 }
 
 /** Los campos de un perfume que el administrador puede corregir. */
@@ -24,6 +27,17 @@ export function AdminPerfumeFields({ perfume }: Props) {
         defaultValue={perfume.nombre}
         maxLength={80}
       />
+      <select
+        className="input"
+        name="concentracion"
+        aria-label={es.perfume.concentration}
+        defaultValue={perfume.concentracion}
+      >
+        <option value="">{es.perfume.unknownConcentration}</option>
+        {CONCENTRATIONS.map((value) => (
+          <option key={value}>{value}</option>
+        ))}
+      </select>
       <fieldset className="chips">
         <legend>{es.perfume.families}</legend>
         {FAMILIES.map((family) => (

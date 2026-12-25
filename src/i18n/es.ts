@@ -413,12 +413,9 @@ export const es = {
     },
     occasionLabel: 'Ocasión',
     // Cuando se mira el otro momento del día
-    forecast: {
-      dia: (degrees: number) => `Pensado para el día, con ${degrees}°C.`,
-      noche: (degrees: number) => `Pensado para la noche, con ${degrees}°C.`,
-    },
+    forecast: (degrees: number) => `Pensado para la noche, con ${degrees}°C.`,
     occasions: {
-      dia: 'Día',
+      ahora: 'Ahora',
       noche: 'Noche',
       trabajo: 'Trabajo',
       salida: 'Salida',
@@ -522,7 +519,7 @@ export const es = {
   addMenu: {
     open: 'Abrir acciones rápidas',
     close: 'Cerrar acciones rápidas',
-    photo: 'Sacar foto',
+    photo: 'Agregar',
     wishlist: 'Wishlist',
     combine: 'Combinar',
   },
