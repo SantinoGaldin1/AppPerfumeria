@@ -30,6 +30,17 @@ equipo. La app instalada no ofrece la demo.
 
 </div>
 
+## Videos
+
+<div align="center">
+
+|                                                                                       Cómo usar la app                                                                                        |                                                                                                  Instalarla en iPhone                                                                                                   |
+| :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <a href="https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp-como-usar.mp4"><img src="docs/videos/como-usar.jpg" width="220" alt="Video: cómo usar FragApp"></a> | <a href="https://github.com/SantinoGaldin1/AppPerfumeria/releases/latest/download/FragApp-instalar-iphone.mp4"><img src="docs/videos/instalar-iphone.jpg" width="220" alt="Video: cómo instalar FragApp en iPhone"></a> |
+|                                                                                      Menos de un minuto                                                                                       |                                                                                                       33 segundos                                                                                                       |
+
+</div>
+
 ## El problema
 
 Con varios perfumes en el estante se termina usando siempre el mismo, o uno pesado un día de
@@ -175,7 +186,7 @@ docs/       decisiones técnicas, capturas y wireframes
 - [x] Clima, recomendación diaria y combinaciones
 - [x] Notificaciones, administrador y modo demo
 - [x] App para Android (APK)
-- [ ] Video de la demo
+- [x] Videos de uso e instalación
 
 ## Créditos
 
