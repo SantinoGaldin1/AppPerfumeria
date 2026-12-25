@@ -4,6 +4,13 @@
 
 ## Sigue
 
+Hecho el 2026-12-25, a pedido del autor: aprobación del catálogo, edición del catálogo,
+"Body Splash", "No original", "Reportar un error", avisos al administrador y arreglo de la
+grilla que corría la pantalla (`docs/decisions/0014-catalog-approval-and-reports.md`).
+
+**Antes de pasar a `main`:** aplicar la migración `20261228000000` y publicar `read-label`
+y `notify`. La app nueva no funciona sin la migración.
+
 Hecho el 2026-12-25: "Mi frasco" (original o dupe, duración y proyección) y Día o Noche en
 Hoy (`docs/decisions/0013-bottle-details-and-moment.md`). `notify` publicada.
 

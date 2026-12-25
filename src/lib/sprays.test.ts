@@ -63,3 +63,20 @@ it('la proyección del frasco suma o resta una, sin salirse de los límites', ()
     ),
   ).toBeLessThanOrEqual(12)
 })
+
+describe('body splash', () => {
+  const base = { intensidad: 'medio' as const, familias: [] }
+  it('pide una atomización más que un Eau de Parfum', () => {
+    const splash = spraysFor(
+      { ...base, concentracion: 'Body Splash' },
+      undefined,
+      'diario',
+    )
+    const parfum = spraysFor(
+      { ...base, concentracion: 'Eau de Parfum' },
+      undefined,
+      'diario',
+    )
+    expect(splash).toBe(parfum + 1)
+  })
+})

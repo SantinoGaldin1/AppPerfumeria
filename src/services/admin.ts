@@ -1,7 +1,13 @@
 // Panel de administrador. Quién puede usarlo lo decide la base (ver la migración admin).
 import { z } from 'zod'
 import { cache } from '../lib/cache.ts'
-import { FAMILIES, INTENSITIES, normalize, type PerfumeValues } from '../lib/perfume.ts'
+import {
+  FAMILIES,
+  INTENSITIES,
+  normalize,
+  searchWords,
+  type PerfumeValues,
+} from '../lib/perfume.ts'
 import { supabase } from './supabase.ts'
 
 const summarySchema = z.object({
@@ -158,4 +164,54 @@ export async function resolveCorrection(
   })
   if (error) throw error
   cache.refresh()
+}
+
+/** Rechazar no borra: quien lo cargó lo conserva, pero no entra al catálogo. */
+export async function rejectPerfume(id: string) {
+  const { error } = await supabase.rpc('admin_rechazar', { p_id: id })
+  if (error) throw error
+  cache.refresh()
+}
+
+const catalogSchema = z.object({
+  id: z.string(),
+  marca: z.string(),
+  nombre: z.string(),
+  concentracion: z.string(),
+  familias: z.array(z.enum(FAMILIES)),
+  acordes: z.array(z.string()),
+  intensidad: z.enum(INTENSITIES),
+  publico: z.boolean(),
+})
+export type CatalogEntry = z.infer<typeof catalogSchema>
+
+/** Hasta 20 perfumes del catálogo entero, incluidos los que no son públicos. */
+export async function searchAllPerfumes(query: string) {
+  const words = searchWords(query)
+  if (!words.length) return []
+  const { data, error } = await supabase.rpc('admin_catalogo', { p_buscar: words })
+  if (error) throw error
+  return z.array(catalogSchema).parse(data)
+}
+
+/** false si ya hay otro perfume con esa marca, nombre y concentración. */
+export async function editPerfume(
+  id: string,
+  { marca, nombre, concentracion, familias, acordes, intensidad }: PerfumeValues,
+) {
+  const { error } = await supabase.rpc('admin_editar', {
+    p_id: id,
+    p_marca: marca,
+    p_nombre: nombre,
+    p_marca_normalizada: normalize(marca),
+    p_nombre_normalizado: normalize(nombre),
+    p_concentracion: concentracion,
+    p_familias: familias,
+    p_acordes: acordes,
+    p_intensidad: intensidad,
+  })
+  if (error?.code === '23505') return false
+  if (error) throw error
+  cache.refresh()
+  return true
 }
