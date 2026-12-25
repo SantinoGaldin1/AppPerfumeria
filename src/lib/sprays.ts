@@ -1,12 +1,18 @@
 // Cuántas atomizaciones usar. Los guías suelen recomendar menos; estos valores se fijaron
 // para que el perfume se sienta bien y se ajustan acá sin tocar la interfaz.
 import type { Climate, Occasion } from './recommendation.ts'
-import type { Family, Intensity } from './perfume.ts'
+import type { Family, Intensity, Projection } from './perfume.ts'
 
 /** "tranquila" y "presencia" los elige el usuario con los botones de Hoy. */
 export type Presence = 'tranquila' | 'normal' | 'presencia'
 
-type Perfume = { intensidad: Intensity; familias: Family[]; concentracion: string }
+type Perfume = {
+  intensidad: Intensity
+  familias: Family[]
+  concentracion: string
+  /** Lo que la persona anotó de su frasco */
+  proyeccion?: Projection | null
+}
 
 const MIN = 5
 const MAX = 9
@@ -14,6 +20,8 @@ const MAX_NIGHT_OUT = 12 // solo en una salida en la que se pide presencia
 
 // Se evaporan rápido: hace falta un poco más
 const VOLATILE: Family[] = ['citrica', 'acuatica', 'fresca']
+// Si su frasco proyecta poco, una más; si proyecta mucho, una menos
+const BY_PROJECTION: Record<Projection, number> = { suave: 1, moderada: 0, fuerte: -1 }
 const BY_INTENSITY: Record<Intensity, number> = { liviano: 1, medio: 0, pesado: -0.5 }
 const BY_OCCASION: Record<Occasion, number> = {
   diario: 0,
@@ -35,15 +43,27 @@ function usual(perfume: Perfume, climate: Climate | undefined, occasion: Occasio
   return Math.min(MAX - 1, Math.max(MIN + 1, Math.round(sprays)))
 }
 
-/**
- * "presencia" recorre parte del camino hasta el máximo y "tranquila" hasta el mínimo.
- * Cuánto depende del clima y del perfume, y siempre cambia al menos una.
- */
 export function spraysFor(
   perfume: Perfume,
   climate: Climate | undefined,
   occasion: Occasion,
   presence: Presence = 'normal',
+): number {
+  const max = occasion === 'salida' && presence === 'presencia' ? MAX_NIGHT_OUT : MAX
+  const shift = perfume.proyeccion ? BY_PROJECTION[perfume.proyeccion] : 0
+  const sprays = byPresence(perfume, climate, occasion, presence) + shift
+  return Math.min(max, Math.max(MIN, sprays))
+}
+
+/**
+ * "presencia" recorre parte del camino hasta el máximo y "tranquila" hasta el mínimo.
+ * Cuánto depende del clima y del perfume, y siempre cambia al menos una.
+ */
+function byPresence(
+  perfume: Perfume,
+  climate: Climate | undefined,
+  occasion: Occasion,
+  presence: Presence,
 ): number {
   const normal = usual(perfume, climate, occasion)
   if (presence === 'normal') return normal

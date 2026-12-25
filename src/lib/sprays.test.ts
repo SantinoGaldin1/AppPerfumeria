@@ -48,3 +48,18 @@ describe('atomizaciones', () => {
     expect(base).toBeGreaterThan(top)
   })
 })
+
+it('la proyección del frasco suma o resta una, sin salirse de los límites', () => {
+  const perfume = { intensidad: 'medio', familias: [], concentracion: '' } as const
+  const count = (proyeccion: 'suave' | 'moderada' | 'fuerte') =>
+    spraysFor({ ...perfume, familias: [], proyeccion }, 'templado', 'diario')
+  expect([count('suave'), count('moderada'), count('fuerte')]).toEqual([8, 7, 6])
+  expect(
+    spraysFor(
+      { ...perfume, familias: [], proyeccion: 'suave' },
+      'frio',
+      'salida',
+      'presencia',
+    ),
+  ).toBeLessThanOrEqual(12)
+})

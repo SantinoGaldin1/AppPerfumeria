@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  feedbackPoints,
   climateOf,
   isNight,
   rankPerfumes,
@@ -80,4 +81,11 @@ describe('recomendación', () => {
     ])
     expect([isNight(19), isNight(3), isNight(12)]).toEqual([true, true, false])
   })
+})
+
+it('las opiniones de la noche no se mezclan con las del día', () => {
+  const day = { rain: false, night: false, occasion: 'diario' as const }
+  const opinions = [{ perfume_id: 'a', ocasion: 'noche', clima: 'sin_dato', gusta: true }]
+  expect(feedbackPoints(opinions, 'a', day)).toBe(0)
+  expect(feedbackPoints(opinions, 'a', { ...day, night: true })).toBeGreaterThan(0)
 })

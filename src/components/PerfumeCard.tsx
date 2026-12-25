@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { es } from '../i18n/es.ts'
 import { prefersDrawings } from '../lib/preferences.ts'
 import type { CollectionItem } from '../services/collection.ts'
 import { IntensityBar } from './IntensityBar.tsx'
@@ -16,6 +17,7 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
         seed={perfume.marca}
         glow
       />
+      {item.es_dupe && <span className="perfume-card__dupe">{es.bottle.dupe}</span>}
       <span className="perfume-card__brand">{perfume.marca}</span>
       <span className="perfume-card__name">{perfume.nombre}</span>
       <IntensityBar intensity={perfume.intensidad} />

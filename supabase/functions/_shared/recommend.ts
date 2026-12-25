@@ -142,6 +142,10 @@ export type Opinion = {
   gusta: boolean
 }
 
+/** Con qué nombre se guarda una opinión: el día a día de noche va aparte. */
+export const opinionKey = (context: Context) =>
+  context.occasion === 'diario' && context.night ? 'noche' : context.occasion
+
 /**
  * Cuánto cambia un perfume según lo que la persona opinó en una situación igual: la misma
  * ocasión y el mismo clima. Lo que no gustó pesa el doble que lo que gustó.
@@ -156,7 +160,7 @@ export function feedbackPoints(
     .filter(
       (o) =>
         o.perfume_id === perfumeId &&
-        o.ocasion === context.occasion &&
+        o.ocasion === opinionKey(context) &&
         o.clima === climate,
     )
     .reduce((sum, o) => sum + (o.gusta ? 1.5 : -3), 0)

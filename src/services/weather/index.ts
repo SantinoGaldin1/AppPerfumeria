@@ -19,6 +19,7 @@ const citiesSchema = z.object({
 })
 const forecastSchema = z.object({
   current: z.object({ temperature_2m: z.number(), weather_code: z.number() }),
+  hourly: z.object({ temperature_2m: z.array(z.number()).min(24) }),
   daily: z.object({
     temperature_2m_min: z.array(z.number()).min(1),
     temperature_2m_max: z.array(z.number()).min(1),
@@ -29,6 +30,7 @@ const weatherSchema = z.object({
   code: z.number(), // código WMO del estado del cielo
   min: z.number(),
   max: z.number(),
+  evening: z.number(), // a las 21, para recomendar la noche desde temprano
 })
 export type Weather = z.infer<typeof weatherSchema>
 
@@ -63,17 +65,19 @@ export async function getWeather(city: City): Promise<Weather> {
     latitude: String(city.latitude),
     longitude: String(city.longitude),
     current: 'temperature_2m,weather_code',
+    hourly: 'temperature_2m',
     daily: 'temperature_2m_min,temperature_2m_max',
     timezone: 'auto',
     forecast_days: '1',
   })
   const data = await getJson(`https://api.open-meteo.com/v1/forecast?${params}`)
-  const { current, daily } = forecastSchema.parse(data)
+  const { current, hourly, daily } = forecastSchema.parse(data)
   const weather = {
     temperature: current.temperature_2m,
     code: current.weather_code,
     min: daily.temperature_2m_min[0]!,
     max: daily.temperature_2m_max[0]!,
+    evening: hourly.temperature_2m[21]!,
   }
   localStorage.setItem(key, `${hour}|${JSON.stringify(weather)}`)
   return weather

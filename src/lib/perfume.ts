@@ -101,3 +101,8 @@ export function matchesSearch(
   const text = normalize(`${perfume.marca} ${perfume.nombre}`)
   return searchWords(query).every((word) => text.includes(word))
 }
+
+/** Cómo rinde el frasco de cada persona (ver "Mi frasco"). */
+export const DURATIONS = ['corta', 'media', 'larga'] as const
+export const PROJECTIONS = ['suave', 'moderada', 'fuerte'] as const
+export type Projection = (typeof PROJECTIONS)[number]

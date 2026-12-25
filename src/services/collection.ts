@@ -5,10 +5,12 @@ import { z } from 'zod'
 import { cache } from '../lib/cache.ts'
 import { es } from '../i18n/es.ts'
 import {
+  DURATIONS,
   FAMILIES,
   INTENSITIES,
   isSamePerfume,
   normalize,
+  PROJECTIONS,
   searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
@@ -20,8 +22,18 @@ import { supabase } from './supabase.ts'
 const { errors } = es.perfume
 const DUPLICATE = '23505' // código de PostgreSQL para "ya existe"
 
+// "Mi frasco": solo de la colección de cada persona. La Wishlist no lo tiene
+const bottleShape = {
+  es_dupe: z.boolean().nullable().default(null),
+  dupe_de: z.string().nullable().default(null),
+  duracion: z.enum(DURATIONS).nullable().default(null),
+  proyeccion: z.enum(PROJECTIONS).nullable().default(null),
+}
+export type Bottle = z.infer<z.ZodObject<typeof bottleShape>>
+
 // Lo que devuelve la base también es un dato externo: se valida
 const itemSchema = z.object({
+  ...bottleShape,
   id: z.string(),
   nota_personal: z.string().nullable(),
   // Miniatura propia (ruta en Storage o incrustada); la Wishlist no tiene
@@ -49,7 +61,7 @@ const COLUMNS =
   'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado)'
 
 // ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
-const OWNED = `foto, ${COLUMNS}`
+const OWNED = `foto, es_dupe, dupe_de, duracion, proyeccion, ${COLUMNS}`
 
 /** Aplica las correcciones propias: así las ven Hoy, Combinar y los filtros. */
 async function withCorrections(items: CollectionItem[]): Promise<CollectionItem[]> {
@@ -237,6 +249,12 @@ export async function addToList(
       : errors.duplicateInWishlist
   }
   throw error
+}
+
+export async function saveBottle(itemId: string, change: Partial<Bottle>) {
+  const { error } = await supabase.from('coleccion').update(change).eq('id', itemId)
+  if (error) throw error
+  cache.refresh()
 }
 
 /** photo: la miniatura ya encuadrada, como data URL. */

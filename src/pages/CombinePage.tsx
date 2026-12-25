@@ -236,7 +236,12 @@ type ResultProps = { rating: Rating<CollectionItem>; degrees?: number }
 /** El veredicto, el porqué y los pasos para ponérselos. */
 function Result({ rating, degrees }: ResultProps) {
   const { base, top, level, shared, families, sameWeight } = rating
-  const sprays = layeringSprays(base.perfumes, top.perfumes, climateOf(degrees), 'diario')
+  const sprays = layeringSprays(
+    { ...base.perfumes, proyeccion: base.proyeccion },
+    { ...top.perfumes, proyeccion: top.proyeccion },
+    climateOf(degrees),
+    'diario',
+  )
   const reasons = [
     sameWeight
       ? t.why.sameWeight
