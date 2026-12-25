@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { es } from '../i18n/es.ts'
-import { CONCENTRATIONS, perfumeSchema } from '../lib/perfume.ts'
+import { perfumeSchema } from '../lib/perfume.ts'
 import { editPerfume, searchAllPerfumes, type CatalogEntry } from '../services/admin.ts'
 import { AdminPerfumeFields } from './AdminPerfumeFields.tsx'
 import { useLoad } from './useLoad.ts'
@@ -49,17 +49,6 @@ function Entry({ perfume }: { perfume: CatalogEntry }) {
         </summary>
         <form className="admin__review" onSubmit={save}>
           <AdminPerfumeFields perfume={perfume} />
-          <select
-            className="input"
-            name="concentracion"
-            aria-label={es.perfume.concentration}
-            defaultValue={perfume.concentracion}
-          >
-            <option value="">{es.perfume.unknownConcentration}</option>
-            {CONCENTRATIONS.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
           <button className="button-primary" type="submit" disabled={busy}>
             {es.perfume.save}
           </button>

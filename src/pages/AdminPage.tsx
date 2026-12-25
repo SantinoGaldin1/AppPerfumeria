@@ -19,6 +19,7 @@ import { matchesSearch, perfumeSchema } from '../lib/perfume.ts'
 import {
   approvePerfumes,
   deletePerfume,
+  editPerfume,
   getSummary,
   listPending,
   rejectPerfume,
@@ -63,11 +64,17 @@ function Review({ perfume, checked, onCheck }: ReviewProps) {
     const parsed = perfumeSchema.safeParse({
       ...Object.fromEntries(form),
       familias: form.getAll('familias'),
-      concentracion: '',
       nota_personal: '',
     })
     if (!parsed.success) return setMessage(parsed.error.issues[0].message)
     void run(async () => {
+      // La concentración se guarda aparte: aprobar no la cambia
+      if (
+        parsed.data.concentracion !== perfume.concentracion &&
+        !(await editPerfume(perfume.id, parsed.data))
+      ) {
+        return es.perfume.errors.duplicateInCatalog
+      }
       await approvePerfumes([{ id: perfume.id, ...parsed.data }])
       return t.approved
     })

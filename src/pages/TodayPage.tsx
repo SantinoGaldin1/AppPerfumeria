@@ -32,13 +32,13 @@ import { getWeather } from '../services/weather/index.ts'
 
 const t = es.today
 
-// "Diario" se elige como Día o Noche; el resto de las ocasiones sigue la hora
+// "Diario" se elige como Ahora (clima y hora actuales) o Noche, para adelantarse
 const CHOICES = [
-  'dia',
+  'ahora',
   'noche',
   ...OCCASIONS.filter((name) => name !== 'diario'),
 ] as const
-type Choice = 'dia' | 'noche' | Exclude<Occasion, 'diario'>
+type Choice = 'ahora' | 'noche' | Exclude<Occasion, 'diario'>
 
 /** El clima es opcional: si falla, la recomendación sigue funcionando. */
 async function loadWeather() {
@@ -63,9 +63,7 @@ async function loadToday() {
 /** Hoy: el perfume recomendado según el clima, la hora y la ocasión. */
 export function TodayPage() {
   const state = useLoad(loadToday)
-  const [choice, setChoice] = useState<Choice>(() =>
-    isNight(new Date().getHours()) ? 'noche' : 'dia',
-  )
+  const [picked, setChoice] = useState<Choice>('ahora')
   const [skip, setSkip] = useState(0) // cuántas veces se pidió otra sugerencia
   const [presence, setPresence] = useState<Presence>('normal')
 
@@ -82,11 +80,12 @@ export function TodayPage() {
   )
   const sky = weather ? skyOf(weather.code) : undefined
   const nightNow = isNight(now.getHours())
-  const occasion: Occasion = choice === 'dia' || choice === 'noche' ? 'diario' : choice
-  const night = choice === 'noche' || (choice !== 'dia' && nightNow)
-  // Si se pide el otro momento del día, vale el pronóstico y no la temperatura de ahora
-  const forecast =
-    night === nightNow ? undefined : night ? weather?.evening : weather?.max
+  // De noche, "Noche" sería lo mismo que "Ahora": no se muestra
+  const choice = picked === 'noche' && nightNow ? 'ahora' : picked
+  const occasion: Occasion = choice === 'ahora' || choice === 'noche' ? 'diario' : choice
+  const night = choice === 'noche' || nightNow
+  // Pidiendo la noche desde el día, vale el pronóstico y no la temperatura de ahora
+  const forecast = night && !nightNow ? weather?.evening : undefined
   const context = {
     temperature: forecast ?? weather?.temperature,
     rain: sky === 'lluvia' || sky === 'tormenta',
@@ -187,7 +186,7 @@ export function TodayPage() {
           )}
 
           <div className="filters" role="group" aria-label={t.occasionLabel}>
-            {CHOICES.map((name) => (
+            {CHOICES.filter((name) => name !== 'noche' || !nightNow).map((name) => (
               <button
                 type="button"
                 key={name}
@@ -204,7 +203,7 @@ export function TodayPage() {
 
           {forecast !== undefined && (
             <p className="today__date" role="status">
-              {t.forecast[night ? 'noche' : 'dia'](Math.round(forecast))}
+              {t.forecast(Math.round(forecast))}
             </p>
           )}
 

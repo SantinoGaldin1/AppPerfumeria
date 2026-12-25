@@ -150,7 +150,8 @@ export function ProfilePage() {
         </ConfirmButton>
       </nav>
 
-      <ReportForm />
+      {/* El administrador es quien los recibe */}
+      {admin === false && <ReportForm />}
 
       {!demo && <DeleteAccount />}
     </main>

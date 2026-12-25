@@ -164,7 +164,7 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 - Tipografías (Google Fonts, sin cursivas): **Plus Jakarta Sans** para títulos e **Inter** para textos y botones. No usar serif (pedido del autor). El rediseño "brillo" sigue mockups suyos de diciembre de 2026.
 - Títulos de pantalla centrados. Favicon (`public/favicon.png`) y logo (`src/assets/logo.webp`) salen de las referencias del autor.
 - Tarjetas con radio de 16 a 20 px, botones totalmente redondeados, líneas doradas de 1 px, iconos de línea de un solo set (por ejemplo Lucide).
-- Un único margen lateral y una única barra de navegación inferior (píldora flotante de vidrio, con la sección activa marcada) en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Sacar foto, Wishlist y Combinar (`/combinar`). Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
+- Un único margen lateral y una única barra de navegación inferior (píldora flotante de vidrio, con la sección activa marcada) en todas las pantallas: Colección, Hoy, botón central dorado "+", Diario y Perfil. El "+" abre en abanico: Agregar, Wishlist y Combinar (`/combinar`). Entre las cuatro pantallas principales se cambia deslizando el dedo. Los wireframes son inconsistentes entre sí en márgenes e iconos: unificarlos.
 - Si un mockup nuevo adjuntado en el chat difiere de `docs/wireframes/`, priorizar el nuevo, manteniendo la barra unificada y el ancho mobile-first.
 
 **Decisiones sobre los wireframes:**
