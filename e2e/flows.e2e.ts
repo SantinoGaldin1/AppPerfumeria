@@ -113,6 +113,16 @@ test('se puede opinar y corregir un perfume', async ({ page }) => {
   await expect(page.locator('.detail .intensity')).toContainText('Liviano')
 })
 
+test('la colección se puede ordenar por intensidad', async ({ page }) => {
+  await enterDemo(page)
+  await screen(page).getByRole('button', { name: 'Más filtros' }).click()
+  await page.getByRole('button', { name: 'Por intensidad' }).click()
+  await page.getByRole('button', { name: 'Listo' }).click()
+  const labels = screen(page).locator('.perfume-card .intensity__label b')
+  await expect(labels.first()).toHaveText('Liviano')
+  await expect(labels.last()).toHaveText('Pesado')
+})
+
 test('las cuatro pantallas principales abren', async ({ page }) => {
   await enterDemo(page)
   for (const [name, title] of [

@@ -12,7 +12,7 @@ async function loadWeather() {
   const city = await getLocation()
   if (!city) return null
   const { temperature, code } = await getWeather(city)
-  return { city: city.name.split(',')[0], degrees: Math.round(temperature), code }
+  return { city: city.name, degrees: Math.round(temperature), code }
 }
 
 /** Título centrado: a la izquierda el clima (lleva a Hoy) y a la derecha la campanita. */
@@ -36,7 +36,6 @@ export function ScreenTitle({ title }: { title: string }) {
           {weather ? (
             <>
               <SkyIcon code={weather.code} night={isNight(new Date().getHours())} />
-              <span className="weather__city">{weather.city}</span>
               <span>{weather.degrees}°C</span>
             </>
           ) : (

@@ -8,7 +8,7 @@ import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
-import { FAMILIES, matchesSearch, type Family } from '../lib/perfume.ts'
+import { FAMILIES, INTENSITIES, matchesSearch, type Family } from '../lib/perfume.ts'
 import { suitsSeason } from '../lib/seasons.ts'
 import { listCollection } from '../services/collection.ts'
 
@@ -35,8 +35,15 @@ export function CollectionPage() {
       (!extra.season || suitsSeason(perfumes, extra.season)) &&
       matchesSearch(perfumes, query),
   )
-  if (extra.byName)
-    visible?.sort((a, b) => a.perfumes.nombre.localeCompare(b.perfumes.nombre, 'es'))
+  if (extra.order)
+    visible?.sort(
+      (a, b) =>
+        // Por intensidad: de liviano a pesado, y por nombre dentro de cada una
+        (extra.order === 'byIntensity'
+          ? INTENSITIES.indexOf(a.perfumes.intensidad) -
+            INTENSITIES.indexOf(b.perfumes.intensidad)
+          : 0) || a.perfumes.nombre.localeCompare(b.perfumes.nombre, 'es'),
+    )
 
   return (
     <main className="screen">
