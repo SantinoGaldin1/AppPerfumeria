@@ -4,7 +4,20 @@
 
 ## Sigue
 
-Cierre del 2026-12-24: la app está publicada (web y APK v1.0.0) y lista para que la prueben
+### Para hacer el 2026-12-26 (pedido del autor)
+
+1. **Original o dupe.** Al agregar un perfume (y al editarlo), marcar si es original o copia,
+   con campos de duración y proyección. Se guarda solo en la colección de cada persona
+   (`coleccion`, migración nueva), nunca en el catálogo compartido. Ajusta recomendación y
+   atomizaciones (`_shared/recommend.ts`, `lib/sprays.ts`), y debe andar en la demo y en
+   `notify`.
+2. **Tarjetas de la colección más chicas.**
+3. **Hoy: momento del día.** Cambiar la etiqueta "Diario" por "Día" y sumar "Noche" o
+   "Ahora", para que a las 3 de la mañana con frío no recomiende lo que no va a las 10 con
+   calor. Idea: "Ahora" usa el clima actual y "Día" el pronóstico del día. El valor guardado
+   `diario` no cambia (lo usa la tabla `opiniones`).
+
+Cierre del 2026-12-24/25: la app está publicada (web y APK v1.0.0) y lista para que la prueben
 los amigos del autor.
 
 - **Próximo:** enviar la encuesta (`docs-personales/encuesta/crear-encuesta.gs`, se pega en
