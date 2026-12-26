@@ -17,8 +17,8 @@ import {
 const MODEL = 'gemini-3.5-flash-lite'
 // Máximos por usuario y por día, para cuidar la cuota gratuita.
 const MODES = {
-  label: { limit: 20, counter: 'registrar_lectura' },
-  search: { limit: 3, counter: 'registrar_busqueda' },
+  label: { limit: 50, counter: 'registrar_lectura' },
+  search: { limit: 15, counter: 'registrar_busqueda' },
   fill: { limit: 15, counter: 'registrar_completado' },
 } as const
 const MAX_IMAGE_CHARS = 2_000_000 // ~1,5 MB en base64
