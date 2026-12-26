@@ -4,11 +4,13 @@ import { FunctionsHttpError } from '@supabase/supabase-js'
 import { z } from 'zod'
 import { es } from '../../i18n/es.ts'
 import {
+  colorField,
   CONCENTRATIONS,
   FAMILIES,
   INTENSITIES,
   normalize,
   perfumeSchema,
+  shapeField,
   stripBrand,
   type PerfumeValues,
 } from '../../lib/perfume.ts'
@@ -25,6 +27,8 @@ const perfumeFields = {
   familias: z.array(z.enum(FAMILIES)),
   acordes: z.array(z.string()),
   intensidad: z.enum(INTENSITIES),
+  forma: shapeField.default(''),
+  color: colorField.default(''),
 }
 const photoFields = {
   // Si el backend no los manda, se muestra la foto tal cual
@@ -50,7 +54,7 @@ type Result<T> = { data: T; photo: string } | { error: string }
 const { errors } = es.photo
 
 /** Llama a la función de backend y traduce sus errores a mensajes. */
-async function invoke(body: { mode: 'label' | 'search' | 'name' | 'multi' }) {
+async function invoke(body: { mode: 'label' | 'search' | 'name' | 'multi' | 'fill' }) {
   const { data, error } = await supabase.functions.invoke('read-label', { body })
   if (!error) return { data: data as unknown }
 
@@ -58,6 +62,9 @@ async function invoke(body: { mode: 'label' | 'search' | 'name' | 'multi' }) {
     error instanceof FunctionsHttpError
       ? await error.context.json().catch(() => null)
       : null
+  if (detail?.code === 'daily_limit' && body.mode === 'fill') {
+    return { error: errors.fillLimit }
+  }
   if (detail?.code === 'daily_limit') {
     const photo = body.mode === 'label' || body.mode === 'multi'
     announceLimit(photo ? 'photo' : 'search')
@@ -161,4 +168,34 @@ export async function readShelf(
   if (!result.success) return { error: errors.generic }
   const found = toCandidates(result.data.perfumes)
   return found.length ? { data: found } : { error: errors.noneFound }
+}
+
+const fillSchema = z.object({
+  encontrado: z.boolean(),
+  familias: z.array(z.enum(FAMILIES)),
+  acordes: z.array(z.string()),
+  intensidad: z.enum(INTENSITIES),
+  forma: shapeField.default(''),
+  color: colorField.default(''),
+})
+type Filled = Omit<z.infer<typeof fillSchema>, 'encontrado'>
+const byPerfume = new Map<string, Filled>()
+
+/** "Completar con IA": los datos de un perfume a partir de su marca y nombre. */
+export async function completePerfume(
+  marca: string,
+  nombre: string,
+): Promise<{ data: Filled } | { error: string }> {
+  const key = normalize(`${marca} ${nombre}`)
+  const known = byPerfume.get(key)
+  if (known) return { data: known }
+
+  const response = await invoke({ mode: 'fill', marca, nombre } as { mode: 'fill' })
+  if ('error' in response) return { error: response.error! }
+  const result = fillSchema.safeParse(response.data)
+  if (!result.success) return { error: errors.generic }
+  const { encontrado, ...data } = result.data
+  if (!encontrado) return { error: errors.unknownPerfume }
+  byPerfume.set(key, data)
+  return { data }
 }

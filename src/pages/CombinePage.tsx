@@ -7,8 +7,9 @@ import { PerfumeArt } from '../components/PerfumeArt.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
+import { prefersDrawings } from '../lib/preferences.ts'
 import { bestPairs, rateLayering, type Rating } from '../lib/layering.ts'
-import { formatAccords, matchesSearch } from '../lib/perfume.ts'
+import { formatAccords, matchesSearch, lookOf, photoOf } from '../lib/perfume.ts'
 import { climateOf } from '../lib/recommendation.ts'
 import { layeringSprays } from '../lib/sprays.ts'
 import { listCollection, type CollectionItem } from '../services/collection.ts'
@@ -33,9 +34,10 @@ async function loadCombine() {
 function Art({ item }: { item: CollectionItem }) {
   return (
     <PerfumeArt
-      photo={item.foto}
+      photo={photoOf(item, prefersDrawings())}
       family={item.perfumes.familias[0]}
       seed={item.perfumes.marca}
+      {...lookOf(item)}
     />
   )
 }

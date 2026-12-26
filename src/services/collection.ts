@@ -11,6 +11,8 @@ import {
   isSamePerfume,
   normalize,
   PROJECTIONS,
+  colorField,
+  shapeField,
   searchWords,
   type PerfumeValues,
 } from '../lib/perfume.ts'
@@ -29,6 +31,11 @@ const bottleShape = {
   dupe_de: z.string().nullable().default(null),
   duracion: z.enum(DURATIONS).nullable().default(null),
   proyeccion: z.enum(PROJECTIONS).nullable().default(null),
+  // Dibujo elegido para este frasco; vacío usa el del catálogo
+  forma: shapeField.nullable().default(null),
+  color: colorField.nullable().default(null),
+  // true: el dibujo en vez de su foto; null sigue la preferencia de Perfil
+  ver_dibujo: z.boolean().nullable().default(null),
 }
 export type Bottle = z.infer<z.ZodObject<typeof bottleShape>>
 
@@ -49,6 +56,8 @@ const itemSchema = z.object({
     intensidad: z.enum(INTENSITIES),
     creado_por: z.string().nullable(),
     estado: z.string(),
+    forma: shapeField.default(''),
+    color: colorField.default(''),
   }),
 })
 
@@ -59,10 +68,10 @@ export type CollectionItem = z.infer<typeof itemSchema> & {
 export type CatalogPerfume = z.infer<typeof itemSchema>['perfumes']
 
 const COLUMNS =
-  'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado)'
+  'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado, forma, color)'
 
 // ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
-const OWNED = `foto, es_dupe, no_original, dupe_de, duracion, proyeccion, ${COLUMNS}`
+const OWNED = `foto, es_dupe, no_original, dupe_de, duracion, proyeccion, forma, color, ver_dibujo, ${COLUMNS}`
 
 /** Aplica las correcciones propias: así las ven Hoy, Combinar y los filtros. */
 async function withCorrections(items: CollectionItem[]): Promise<CollectionItem[]> {
@@ -108,7 +117,7 @@ export async function searchCatalog(query: string, limit = 8): Promise<CatalogPe
   let request = supabase
     .from('perfumes')
     .select(
-      'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado',
+      'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado, forma, color',
     )
     // Lo pendiente de aprobar no se ofrece, ni siquiera a quien lo cargó
     .eq('publico', true)
@@ -138,7 +147,7 @@ export async function findInCatalog(reading: {
       supabase
         .from('perfumes')
         .select(
-          'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado',
+          'id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado, forma, color',
         )
         .eq(
           field === 'marca' ? 'marca_normalizada' : 'nombre_normalizado',
@@ -171,6 +180,9 @@ function toPerfume(values: PerfumeValues) {
     intensidad,
     marca_normalizada: normalize(values.marca),
     nombre_normalizado: normalize(values.nombre),
+    // Vacío no se manda: al editar no tiene que borrar el dibujo guardado
+    ...(values.forma && { forma: values.forma }),
+    ...(values.color && { color: values.color }),
   }
 }
 
@@ -226,6 +238,7 @@ export async function addPerfume(
   source: Source,
   list: List = 'coleccion',
   photo = '',
+  drawing: boolean | null = null,
 ): Promise<string | null> {
   let perfumeId: string
   try {
@@ -234,7 +247,12 @@ export async function addPerfume(
     if (isSuspended(error)) return errors.suspended
     throw error
   }
-  return addToList(perfumeId, values.nota_personal, list, photo)
+  const { forma, color } = values
+  return addToList(perfumeId, values.nota_personal, list, photo, {
+    forma,
+    color,
+    ver_dibujo: drawing,
+  })
 }
 
 /** Suma a una lista un perfume que ya está en el catálogo. */
@@ -243,6 +261,7 @@ export async function addToList(
   note = '',
   list: List = 'coleccion',
   photo = '',
+  look: { forma?: string; color?: string; ver_dibujo?: boolean | null } = {},
 ): Promise<string | null> {
   // Si no se puede achicar, se guarda sin foto: no vale perder el perfume por eso
   const small =
@@ -252,6 +271,11 @@ export async function addToList(
     perfume_id: perfumeId,
     nota_personal: note || null,
     ...(foto && { foto }),
+    // La Wishlist no guarda dibujo propio: usa el del catálogo
+    ...(list === 'coleccion' && look.forma && { forma: look.forma }),
+    ...(list === 'coleccion' && look.color && { color: look.color }),
+    ...(list === 'coleccion' &&
+      look.ver_dibujo != null && { ver_dibujo: look.ver_dibujo }),
   })
   if (!error) return null
   await removePhoto(foto) // no quedó guardada: el archivo sobra

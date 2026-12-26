@@ -184,6 +184,8 @@ Wireframes en `docs/wireframes/`, generados con IA (guía visual, no pixel-perfe
 
 **Catálogo y reportes** (ver `docs/decisions/0014-catalog-approval-and-reports.md`): un perfume cargado por una persona no es público hasta que el administrador lo aprueba; "Reportar un error" está en Perfil.
 
+**Carga manual y dibujos** (ver `docs/decisions/0015-manual-entry-and-bottles.md`): "Completar con IA" tiene su límite (15 por día); las formas y colores de frasco están en `_shared/lists.ts`.
+
 **Avisos** (ver `docs/decisions/0010-notifications.md`): campanita (`/avisos`) con suspensiones, apelaciones, perfumes aprobados y versión nueva; notificación diaria opcional al celular (función `notify`, se publica con `npx supabase functions deploy notify --use-api --no-verify-jwt`).
 
 ## Alcance del MVP

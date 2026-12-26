@@ -19,3 +19,46 @@ export const CONCENTRATIONS = [
   'Parfum',
 ] as const
 export const INTENSITIES = ['liviano', 'medio', 'pesado'] as const
+
+// Dibujos de frasco (src/components/BottleArt.tsx). El nombre describe la silueta: con
+// eso la IA elige el más parecido
+export const BOTTLE_SHAPES = [
+  'rectangular',
+  'conico_curvo',
+  'redondo',
+  'torre',
+  'cilindro',
+  'body_splash',
+  'cuadrado',
+  'ancho_bajo',
+  'ovalado',
+  'corazon',
+  'hexagonal',
+  'diamante',
+  'petaca',
+  'trapecio',
+  'trapecio_invertido',
+  'campana',
+  'botella_cuello',
+  'manzana',
+  'estrella',
+  'curvas',
+  'arco',
+  'gota',
+  'reloj_arena',
+  'facetado',
+] as const
+export const BOTTLE_COLORS = [
+  'dorado',
+  'ambar',
+  'naranja',
+  'rojo',
+  'rosa',
+  'violeta',
+  'azul',
+  'celeste',
+  'verde',
+  'marron',
+  'negro',
+  'transparente',
+] as const

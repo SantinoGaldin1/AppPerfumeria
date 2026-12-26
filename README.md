@@ -54,6 +54,7 @@ puede explicar.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
 | ☀️ **Recomendación diaria** | Para el día o la noche y según la ocasión, el clima y la lluvia, con cuántas veces atomizar.                                      |
+| ✍️ **Carga manual**          | Completar con IA, sugerencias del catálogo, acordes para tocar y 24 formas de frasco para elegir.                                 |
 | 🧴 **Mi frasco**            | Original, dupe o no original, duración y proyección de tu frasco; ajusta la dosis y avisa si hay que retocar.                                  |
 | 🔎 **Buscar y filtrar**     | Por marca, nombre, familia, estación e intensidad.                                                                                |
 | 👍 **Aprende de vos**       | "Me gustó" o "No era para hoy", y podés corregir cómo es cada perfume para vos.                                                   |

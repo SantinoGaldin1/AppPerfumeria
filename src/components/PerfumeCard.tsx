@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
+import { lookOf, photoOf } from '../lib/perfume.ts'
 import { prefersDrawings } from '../lib/preferences.ts'
 import type { CollectionItem } from '../services/collection.ts'
 import { IntensityBar } from './IntensityBar.tsx'
@@ -12,9 +13,10 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
   return (
     <Link className="card perfume-card" to={`/perfume/${item.id}`}>
       <PerfumeArt
-        photo={prefersDrawings() ? null : item.foto}
+        photo={photoOf(item, prefersDrawings())}
         family={perfume.familias[0]}
         seed={perfume.marca}
+        {...lookOf(item)}
         glow
       />
       {(item.es_dupe || item.no_original) && (

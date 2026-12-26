@@ -166,3 +166,19 @@ test('en Hoy se elige Ahora o Noche, y de noche solo Ahora', async ({ page }) =>
   await expect(screen(page).getByRole('button', { name: 'Ahora' })).toBeVisible()
   await expect(screen(page).getByRole('button', { name: 'Noche' })).toHaveCount(0)
 })
+
+test('en la carga manual se eligen acordes y dibujo tocando', async ({ page }) => {
+  await enterDemo(page)
+  await page.getByRole('button', { name: 'Abrir acciones rápidas' }).click()
+  await page.getByRole('button', { name: 'Agregar', exact: true }).click()
+  await page.getByRole('button', { name: /manual/i }).click()
+
+  await page.getByRole('button', { name: 'vainilla', exact: true }).click()
+  await expect(page.locator('input[name=acordes]')).toHaveValue('vainilla')
+  await page.locator('.look summary').click()
+  await page.getByRole('button', { name: 'Corazón' }).click()
+  await expect(page.getByRole('button', { name: 'Corazón' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
