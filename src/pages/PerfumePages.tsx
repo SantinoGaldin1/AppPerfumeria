@@ -1,11 +1,12 @@
 // Ver y editar un perfume.
-import { formatAccords } from '../lib/perfume.ts'
+import { formatAccords, lookOf } from '../lib/perfume.ts'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
 import { BottleDetails } from '../components/BottleDetails.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
 import { CorrectionForm } from '../components/CorrectionForm.tsx'
+import { LookPicker } from '../components/LookPicker.tsx'
 import { IntensityBar } from '../components/IntensityBar.tsx'
 import { PerfumeForm } from '../components/PerfumeForm.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
@@ -15,7 +16,7 @@ import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
-import { getItem, removeItem, updateItem } from '../services/collection.ts'
+import { getItem, removeItem, saveBottle, updateItem } from '../services/collection.ts'
 
 const t = es.perfume
 
@@ -68,7 +69,12 @@ export function PerfumeDetailPage() {
     <main className="screen">
       <BackLink to="/" />
       <header className="detail__header">
-        <PerfumeArt photo={item.foto} family={perfume.familias[0]} seed={perfume.marca} />
+        <PerfumeArt
+          photo={item.foto}
+          family={perfume.familias[0]}
+          seed={perfume.marca}
+          {...lookOf(item)}
+        />
         <p className="perfume-card__brand">{perfume.marca}</p>
         <h1>{perfume.nombre}</h1>
         <p>{perfume.concentracion}</p>
@@ -98,6 +104,18 @@ export function PerfumeDetailPage() {
         )}
       </dl>
       <BottleDetails item={item} />
+      <LookPicker
+        seed={perfume.marca}
+        family={perfume.familias[0]}
+        value={{ forma: item.forma ?? '', color: item.color ?? '' }}
+        onChange={(look) => {
+          setFailed(false)
+          saveBottle(item.id, {
+            forma: (look.forma || null) as typeof item.forma,
+            color: (look.color || null) as typeof item.color,
+          }).catch(() => setFailed(true))
+        }}
+      />
       <CorrectionForm item={item} />
       {/* Las acciones juntas; "Lo uso hoy" es la principal */}
       <Link className="button-secondary" to="editar">

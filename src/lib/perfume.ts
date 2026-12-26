@@ -1,6 +1,8 @@
 // Reglas de los perfumes: listas cerradas, normalización y validación. Sin React ni red.
 import { z } from 'zod'
 import {
+  BOTTLE_COLORS,
+  BOTTLE_SHAPES,
   CONCENTRATIONS,
   FAMILIES,
   INTENSITIES,
@@ -8,7 +10,59 @@ import {
 import { es } from '../i18n/es.ts'
 
 // La recomendación diaria se va a basar en estas listas, por eso son cerradas
-export { CONCENTRATIONS, FAMILIES, INTENSITIES }
+export { BOTTLE_COLORS, BOTTLE_SHAPES, CONCENTRATIONS, FAMILIES, INTENSITIES }
+
+export type BottleShape = (typeof BOTTLE_SHAPES)[number]
+export type BottleColor = (typeof BOTTLE_COLORS)[number]
+/** Vacío = automático. Un valor desconocido también, para no romper la pantalla. */
+export const shapeField = z.enum(['', ...BOTTLE_SHAPES]).catch('')
+export const colorField = z.enum(['', ...BOTTLE_COLORS]).catch('')
+
+/** Acordes más comunes, para elegirlos tocando en vez de escribir. */
+export const COMMON_ACCORDS = [
+  'vainilla',
+  'cítrico',
+  'floral',
+  'frutal',
+  'dulce',
+  'amaderado',
+  'fresco',
+  'especiado',
+  'ámbar',
+  'almizcle',
+  'cuero',
+  'tabaco',
+  'café',
+  'coco',
+  'caramelo',
+  'chocolate',
+  'rosa',
+  'jazmín',
+  'lavanda',
+  'bergamota',
+  'pachulí',
+  'oud',
+  'marino',
+  'aromático',
+]
+
+/** Agrega o saca un acorde del texto separado por comas. */
+export function toggleAccord(text: string, accord: string) {
+  const accords = parseAccords(text)
+  const next = accords.includes(accord)
+    ? accords.filter((other) => other !== accord)
+    : [...accords, accord]
+  return next.join(', ')
+}
+
+type Look = { forma?: string | null; color?: string | null }
+/** Cómo se dibuja un frasco: manda lo que eligió la persona y si no, lo del catálogo. */
+export function lookOf(item: Look & { perfumes: Look }) {
+  return {
+    shape: item.forma || item.perfumes.forma || undefined,
+    color: item.color || item.perfumes.color || undefined,
+  }
+}
 
 export type Family = (typeof FAMILIES)[number]
 export type Intensity = (typeof INTENSITIES)[number]
@@ -41,6 +95,8 @@ export const perfumeSchema = z.object({
   acordes: z.string().max(300, errors.tooLong).transform(parseAccords),
   intensidad: z.enum(INTENSITIES, errors.missingIntensity),
   nota_personal: z.string().trim().max(500, errors.tooLong),
+  forma: shapeField.default(''),
+  color: colorField.default(''),
 })
 
 export type PerfumeValues = z.infer<typeof perfumeSchema>

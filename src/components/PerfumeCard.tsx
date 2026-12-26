@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { es } from '../i18n/es.ts'
+import { lookOf } from '../lib/perfume.ts'
 import { prefersDrawings } from '../lib/preferences.ts'
 import type { CollectionItem } from '../services/collection.ts'
 import { IntensityBar } from './IntensityBar.tsx'
@@ -15,6 +16,7 @@ export function PerfumeCard({ item }: { item: CollectionItem }) {
         photo={prefersDrawings() ? null : item.foto}
         family={perfume.familias[0]}
         seed={perfume.marca}
+        {...lookOf(item)}
         glow
       />
       {(item.es_dupe || item.no_original) && (

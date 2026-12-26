@@ -219,7 +219,14 @@ export function AddPerfumePage() {
           onRotate={rotate}
           onEdit={editPhoto}
           onYes={async (index) => {
-            const error = await addToList(step.found[index].id, '', list, photo)
+            // Lo que la IA vio en la foto sirve de dibujo para este frasco
+            const error = await addToList(
+              step.found[index].id,
+              '',
+              list,
+              photo,
+              step.reading,
+            )
             if (!error) await navigate(after)
             return error
           }}

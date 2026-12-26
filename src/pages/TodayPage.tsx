@@ -11,7 +11,7 @@ import { es } from '../i18n/es.ts'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { isRecent, localDate } from '../lib/diary.ts'
 import { suggestLayering } from '../lib/layering.ts'
-import { formatAccords } from '../lib/perfume.ts'
+import { formatAccords, lookOf } from '../lib/perfume.ts'
 import {
   climateOf,
   feedbackPoints,
@@ -234,6 +234,7 @@ export function TodayPage() {
                   photo={pick.foto}
                   family={pick.perfumes.familias[0]}
                   seed={pick.perfumes.marca}
+                  {...lookOf(pick)}
                   glow
                 />
                 <span className="today__brand">{pick.perfumes.marca}</span>
@@ -312,12 +313,14 @@ export function TodayPage() {
                       photo={layering.base.foto}
                       family={layering.base.perfumes.familias[0]}
                       seed={layering.base.perfumes.marca}
+                      {...lookOf(layering.base)}
                     />
                     +
                     <PerfumeArt
                       photo={layering.top.foto}
                       family={layering.top.perfumes.familias[0]}
                       seed={layering.top.perfumes.marca}
+                      {...lookOf(layering.top)}
                     />
                   </div>
                   <p>

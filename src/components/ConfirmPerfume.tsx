@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { es } from '../i18n/es.ts'
 import type { CatalogPerfume } from '../services/collection.ts'
-import { BottleIllustration } from './BottleIllustration.tsx'
 import { IntensityBar } from './IntensityBar.tsx'
+import { PerfumeArt } from './PerfumeArt.tsx'
 import { PhotosLink } from './PhotosLink.tsx'
 import { ResultPhoto } from './ResultPhoto.tsx'
 
@@ -12,6 +12,8 @@ type Candidate = Pick<
   CatalogPerfume,
   'marca' | 'nombre' | 'concentracion' | 'familias' | 'acordes' | 'intensidad'
 > & {
+  forma?: string
+  color?: string
   /** Aviso sobre este candidato, por ejemplo que ya está en la colección */
   notice?: string
 }
@@ -81,9 +83,12 @@ export function ConfirmPerfume(props: Props) {
             : perfume.familias.map((family) => es.perfume.familyNames[family])
           return (
             <li className="card confirm__card" key={index}>
-              <span data-family={perfume.familias[0]}>
-                <BottleIllustration />
-              </span>
+              <PerfumeArt
+                family={perfume.familias[0]}
+                seed={perfume.marca}
+                shape={perfume.forma}
+                color={perfume.color || undefined}
+              />
               <span className="perfume-card__brand">{perfume.marca}</span>
               <h3>{perfume.nombre}</h3>
               {perfume.concentracion && <p>{perfume.concentracion}</p>}

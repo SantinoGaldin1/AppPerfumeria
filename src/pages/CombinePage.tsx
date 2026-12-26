@@ -8,7 +8,7 @@ import { Skeleton } from '../components/Skeleton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { es } from '../i18n/es.ts'
 import { bestPairs, rateLayering, type Rating } from '../lib/layering.ts'
-import { formatAccords, matchesSearch } from '../lib/perfume.ts'
+import { formatAccords, matchesSearch, lookOf } from '../lib/perfume.ts'
 import { climateOf } from '../lib/recommendation.ts'
 import { layeringSprays } from '../lib/sprays.ts'
 import { listCollection, type CollectionItem } from '../services/collection.ts'
@@ -36,6 +36,7 @@ function Art({ item }: { item: CollectionItem }) {
       photo={item.foto}
       family={item.perfumes.familias[0]}
       seed={item.perfumes.marca}
+      {...lookOf(item)}
     />
   )
 }

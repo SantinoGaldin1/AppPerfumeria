@@ -4,6 +4,7 @@ import { es } from '../i18n/es.ts'
 import { matchesSearch } from '../lib/perfume.ts'
 import { listCollection } from '../services/collection.ts'
 import { addUse } from '../services/diary.ts'
+import { lookOf } from '../lib/perfume.ts'
 import { PerfumeArt } from './PerfumeArt.tsx'
 import { useLoad } from './useLoad.ts'
 
@@ -25,6 +26,7 @@ export function RecordSheet({ date, label, used }: Props) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [query, setQuery] = useState('')
+  const looks = new Map(items?.map((item) => [item.perfumes.id, lookOf(item)]))
   const visible = items?.filter(({ perfumes }) => matchesSearch(perfumes, query))
   const close = () => sheet.current?.close()
 
@@ -97,6 +99,7 @@ export function RecordSheet({ date, label, used }: Props) {
                     photo={foto}
                     family={perfumes.familias[0]}
                     seed={perfumes.marca}
+                    {...looks.get(perfumes.id)}
                   />
                   <span className="diary__name">
                     <small>{perfumes.marca}</small>

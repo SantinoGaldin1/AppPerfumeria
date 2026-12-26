@@ -9,6 +9,8 @@ import {
   parseAccords,
   perfumeSchema,
   bottleKind,
+  lookOf,
+  toggleAccord,
 } from './perfume.ts'
 
 const valid = {
@@ -93,5 +95,20 @@ describe('bottleKind', () => {
     expect(bottleKind({ es_dupe: true })).toBe('dupe')
     expect(bottleKind({ es_dupe: false, no_original: true })).toBe('no_original')
     expect(bottleKind({})).toBeNull()
+  })
+})
+
+describe('dibujo del frasco y acordes', () => {
+  it('manda la elección propia sobre la del catálogo', () => {
+    const perfumes = { forma: 'torre', color: 'rojo' }
+    expect(lookOf({ perfumes })).toEqual({ shape: 'torre', color: 'rojo' })
+    expect(lookOf({ forma: 'gota', color: null, perfumes })).toEqual({
+      shape: 'gota',
+      color: 'rojo',
+    })
+  })
+  it('agrega y saca un acorde', () => {
+    expect(toggleAccord('cuero', 'vainilla')).toBe('cuero, vainilla')
+    expect(toggleAccord('cuero, vainilla', 'cuero')).toBe('vainilla')
   })
 })

@@ -28,6 +28,20 @@
   --family-ambar: #e09a3e;
   --family-gourmand: #b98ae0;
 
+  /* Colores elegibles para el dibujo del frasco */
+  --bottle-dorado: #d9b45a;
+  --bottle-ambar: #c97f2b;
+  --bottle-naranja: #ef8a3d;
+  --bottle-rojo: #c93a45;
+  --bottle-rosa: #e98cad;
+  --bottle-violeta: #9d6fe0;
+  --bottle-azul: #3f6fd1;
+  --bottle-celeste: #6cc3e0;
+  --bottle-verde: #5fb88a;
+  --bottle-marron: #8a5a3c;
+  --bottle-negro: #4a4553;
+  --bottle-transparente: #cfd3dc;
+
   /* Tipografías */
   --font-title: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;

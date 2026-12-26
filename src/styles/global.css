@@ -384,6 +384,59 @@ button.perfume-card {
   --family-color: var(--family-gourmand);
 }
 
+/* El color elegido para el frasco le gana al de la familia (por eso va después) */
+[data-color='dorado'] {
+  --family-color: var(--bottle-dorado);
+}
+
+[data-color='ambar'] {
+  --family-color: var(--bottle-ambar);
+}
+
+[data-color='naranja'] {
+  --family-color: var(--bottle-naranja);
+}
+
+[data-color='rojo'] {
+  --family-color: var(--bottle-rojo);
+}
+
+[data-color='rosa'] {
+  --family-color: var(--bottle-rosa);
+}
+
+[data-color='violeta'] {
+  --family-color: var(--bottle-violeta);
+}
+
+[data-color='azul'] {
+  --family-color: var(--bottle-azul);
+}
+
+[data-color='celeste'] {
+  --family-color: var(--bottle-celeste);
+}
+
+[data-color='verde'] {
+  --family-color: var(--bottle-verde);
+}
+
+[data-color='marron'] {
+  --family-color: var(--bottle-marron);
+}
+
+[data-color='negro'] {
+  --family-color: var(--bottle-negro);
+}
+
+[data-color='transparente'] {
+  --family-color: var(--bottle-transparente);
+}
+
+[data-color] .bottle {
+  color: var(--family-color);
+}
+
 .intensity {
   display: inline-flex;
   flex-direction: column;
@@ -4838,4 +4891,84 @@ body::before {
 
 .report__form {
   padding-top: var(--space-3);
+}
+
+/* ---------- Elegir dibujo del frasco, acordes y sugerencias ---------- */
+
+.look {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.look summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.look summary .perfume-art .bottle-art {
+  height: 3.5rem;
+}
+
+.look__shapes,
+.look__colors,
+.accords__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.look__shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+}
+
+.look button,
+.accords__options button {
+  min-height: 44px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.look__shapes button {
+  padding: var(--space-1);
+}
+
+.look__shapes .perfume-art .bottle-art {
+  height: 3.5rem;
+}
+
+.look__colors button {
+  width: 44px;
+  border-radius: var(--radius-full);
+  background: var(--family-color, var(--bg-elevated));
+}
+
+.look__auto {
+  padding: 0 var(--space-3);
+}
+
+.look button[aria-pressed='true'],
+.accords__options button[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  outline: 2px solid var(--accent-gold);
+}
+
+.accords,
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.accords__options button {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
 }
