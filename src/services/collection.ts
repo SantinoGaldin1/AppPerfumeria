@@ -34,6 +34,8 @@ const bottleShape = {
   // Dibujo elegido para este frasco; vacío usa el del catálogo
   forma: shapeField.nullable().default(null),
   color: colorField.nullable().default(null),
+  // true: el dibujo en vez de su foto; null sigue la preferencia de Perfil
+  ver_dibujo: z.boolean().nullable().default(null),
 }
 export type Bottle = z.infer<z.ZodObject<typeof bottleShape>>
 
@@ -69,7 +71,7 @@ const COLUMNS =
   'id, nota_personal, perfumes (id, marca, nombre, concentracion, familias, acordes, intensidad, creado_por, estado, forma, color)'
 
 // ponytail: la miniatura viaja con la lista; con cientos de perfumes, pasar a Storage
-const OWNED = `foto, es_dupe, no_original, dupe_de, duracion, proyeccion, forma, color, ${COLUMNS}`
+const OWNED = `foto, es_dupe, no_original, dupe_de, duracion, proyeccion, forma, color, ver_dibujo, ${COLUMNS}`
 
 /** Aplica las correcciones propias: así las ven Hoy, Combinar y los filtros. */
 async function withCorrections(items: CollectionItem[]): Promise<CollectionItem[]> {
@@ -236,6 +238,7 @@ export async function addPerfume(
   source: Source,
   list: List = 'coleccion',
   photo = '',
+  drawing: boolean | null = null,
 ): Promise<string | null> {
   let perfumeId: string
   try {
@@ -244,7 +247,12 @@ export async function addPerfume(
     if (isSuspended(error)) return errors.suspended
     throw error
   }
-  return addToList(perfumeId, values.nota_personal, list, photo, values)
+  const { forma, color } = values
+  return addToList(perfumeId, values.nota_personal, list, photo, {
+    forma,
+    color,
+    ver_dibujo: drawing,
+  })
 }
 
 /** Suma a una lista un perfume que ya está en el catálogo. */
@@ -253,7 +261,7 @@ export async function addToList(
   note = '',
   list: List = 'coleccion',
   photo = '',
-  look: { forma?: string; color?: string } = {},
+  look: { forma?: string; color?: string; ver_dibujo?: boolean | null } = {},
 ): Promise<string | null> {
   // Si no se puede achicar, se guarda sin foto: no vale perder el perfume por eso
   const small =
@@ -266,6 +274,8 @@ export async function addToList(
     // La Wishlist no guarda dibujo propio: usa el del catálogo
     ...(list === 'coleccion' && look.forma && { forma: look.forma }),
     ...(list === 'coleccion' && look.color && { color: look.color }),
+    ...(list === 'coleccion' &&
+      look.ver_dibujo != null && { ver_dibujo: look.ver_dibujo }),
   })
   if (!error) return null
   await removePhoto(foto) // no quedó guardada: el archivo sobra

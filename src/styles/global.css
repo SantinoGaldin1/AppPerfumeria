@@ -4972,3 +4972,10 @@ body::before {
   border-radius: var(--radius-full);
   font-size: var(--fs-sm);
 }
+
+.art-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+}

@@ -379,6 +379,9 @@ export const es = {
   },
   look: {
     title: 'Dibujo del frasco',
+    choose: 'Para este perfume ver',
+    photo: 'Mi foto',
+    drawing: 'Dibujo',
     shape: 'Forma',
     color: 'Color',
     auto: 'Automático',

@@ -7,7 +7,9 @@ alter table public.perfumes
 -- Lo que cada persona eligió para su frasco
 alter table public.coleccion
   add column forma text check (char_length(forma) <= 30),
-  add column color text check (char_length(color) <= 30);
+  add column color text check (char_length(color) <= 30),
+  -- true: dibujo en vez de su foto. Vacío: lo que diga la preferencia general
+  add column ver_dibujo boolean;
 
 create table public.completados_ia (
   usuario_id uuid not null references auth.users (id) on delete cascade,

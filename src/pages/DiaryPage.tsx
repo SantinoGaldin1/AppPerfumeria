@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Calendar } from '../components/Calendar.tsx'
 import { FamilyFilter } from '../components/FamilyFilter.tsx'
-import { lookOf } from '../lib/perfume.ts'
+import { lookOf, photoOf } from '../lib/perfume.ts'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
 import { RecordSheet } from '../components/RecordSheet.tsx'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
@@ -43,7 +43,9 @@ export function DiaryPage() {
 
   const uses = state?.data
   const ofDay = uses?.filter((use) => use.fecha === selected) ?? []
-  const photos = new Map(items?.map((item) => [item.perfumes.id, item.foto]))
+  const photos = new Map(
+    items?.map((item) => [item.perfumes.id, photoOf(item, prefersDrawings())]),
+  )
   const looks = new Map(items?.map((item) => [item.perfumes.id, lookOf(item)]))
   const families = FAMILIES.filter((family) =>
     uses?.some((use) => use.perfumes.familias.includes(family)),
@@ -55,7 +57,7 @@ export function DiaryPage() {
   const entry = (use: Use, extra: ReactNode, key: string) => (
     <li className="card" key={key}>
       <PerfumeArt
-        photo={prefersDrawings() ? null : photos.get(use.perfumes.id)}
+        photo={photos.get(use.perfumes.id)}
         family={use.perfumes.familias[0]}
         seed={use.perfumes.marca}
         {...looks.get(use.perfumes.id)}

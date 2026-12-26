@@ -11,7 +11,8 @@ import { es } from '../i18n/es.ts'
 import { ScreenTitle } from '../components/ScreenTitle.tsx'
 import { isRecent, localDate } from '../lib/diary.ts'
 import { suggestLayering } from '../lib/layering.ts'
-import { formatAccords, lookOf } from '../lib/perfume.ts'
+import { prefersDrawings } from '../lib/preferences.ts'
+import { formatAccords, lookOf, photoOf } from '../lib/perfume.ts'
 import {
   climateOf,
   feedbackPoints,
@@ -231,7 +232,7 @@ export function TodayPage() {
                   <Sparkles aria-hidden="true" /> {t.title}
                 </h2>
                 <PerfumeArt
-                  photo={pick.foto}
+                  photo={photoOf(pick, prefersDrawings())}
                   family={pick.perfumes.familias[0]}
                   seed={pick.perfumes.marca}
                   {...lookOf(pick)}
@@ -310,14 +311,14 @@ export function TodayPage() {
                   <h2>{t.layering.title}</h2>
                   <div className="today__pair" aria-hidden="true">
                     <PerfumeArt
-                      photo={layering.base.foto}
+                      photo={photoOf(layering.base, prefersDrawings())}
                       family={layering.base.perfumes.familias[0]}
                       seed={layering.base.perfumes.marca}
                       {...lookOf(layering.base)}
                     />
                     +
                     <PerfumeArt
-                      photo={layering.top.foto}
+                      photo={photoOf(layering.top, prefersDrawings())}
                       family={layering.top.perfumes.familias[0]}
                       seed={layering.top.perfumes.marca}
                       {...lookOf(layering.top)}

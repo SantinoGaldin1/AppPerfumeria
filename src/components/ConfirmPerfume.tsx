@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { es } from '../i18n/es.ts'
 import type { CatalogPerfume } from '../services/collection.ts'
 import { IntensityBar } from './IntensityBar.tsx'
@@ -23,6 +23,8 @@ type Props = {
   /** La foto que sacó el usuario, recortada al frasco */
   photo: string
   onRotate: () => void
+  /** Elegir entre la foto y el dibujo, debajo de la foto */
+  artChoice?: ReactNode
   /** Si viene, se puede quitar el fondo de la foto */
   onEdit?: (photo: string) => void
   /** Devuelve el mensaje de error, o null si guardó */
@@ -74,6 +76,7 @@ export function ConfirmPerfume(props: Props) {
       <h2>{t.title}</h2>
       {/* Sin foto cuando se buscó por nombre */}
       {photo && <ResultPhoto photo={photo} onRotate={onRotate} onEdit={onEdit} />}
+      {props.artChoice}
       {several && <p className="confirm__count">{t.swipe(candidates.length)}</p>}
 
       <ul className="carousel" ref={list} onScroll={handleScroll}>

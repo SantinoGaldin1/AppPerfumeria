@@ -1,7 +1,8 @@
 // Ver y editar un perfume.
-import { formatAccords, lookOf } from '../lib/perfume.ts'
+import { formatAccords, lookOf, photoOf } from '../lib/perfume.ts'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
+import { ArtChoice } from '../components/ArtChoice.tsx'
 import { BackLink } from '../components/BackLink.tsx'
 import { BottleDetails } from '../components/BottleDetails.tsx'
 import { ConfirmButton } from '../components/ConfirmButton.tsx'
@@ -16,6 +17,7 @@ import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
 import { useSession } from '../components/useSession.ts'
 import { es } from '../i18n/es.ts'
+import { prefersDrawings } from '../lib/preferences.ts'
 import { getItem, removeItem, saveBottle, updateItem } from '../services/collection.ts'
 
 const t = es.perfume
@@ -70,7 +72,7 @@ export function PerfumeDetailPage() {
       <BackLink to="/" />
       <header className="detail__header">
         <PerfumeArt
-          photo={item.foto}
+          photo={photoOf(item, prefersDrawings())}
           family={perfume.familias[0]}
           seed={perfume.marca}
           {...lookOf(item)}
@@ -104,6 +106,15 @@ export function PerfumeDetailPage() {
         )}
       </dl>
       <BottleDetails item={item} />
+      {item.foto && (
+        <ArtChoice
+          drawing={item.ver_dibujo ?? prefersDrawings()}
+          onChange={(ver_dibujo) => {
+            setFailed(false)
+            saveBottle(item.id, { ver_dibujo }).catch(() => setFailed(true))
+          }}
+        />
+      )}
       <LookPicker
         seed={perfume.marca}
         family={perfume.familias[0]}

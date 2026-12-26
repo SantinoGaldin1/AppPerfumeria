@@ -172,3 +172,11 @@ export function bottleKind(bottle: {
   if (bottle.es_dupe) return 'dupe'
   return bottle.es_dupe === false ? 'original' : null
 }
+
+/** La foto a mostrar: ninguna si para este frasco (o en general) se prefiere el dibujo. */
+export function photoOf(
+  item: { foto?: string | null; ver_dibujo?: boolean | null },
+  preferDrawings: boolean,
+) {
+  return (item.ver_dibujo ?? preferDrawings) ? null : item.foto
+}

@@ -1,6 +1,7 @@
 import { Image } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
+import { ArtChoice } from '../components/ArtChoice.tsx'
 import { Analyzing } from '../components/Analyzing.tsx'
 import { ConfirmPerfume } from '../components/ConfirmPerfume.tsx'
 import { NameSearch } from '../components/NameSearch.tsx'
@@ -21,6 +22,7 @@ import {
   type LabelReading,
 } from '../services/ai/index.ts'
 import { isSamePerfume } from '../lib/perfume.ts'
+import { prefersDrawings } from '../lib/preferences.ts'
 import {
   addPerfume,
   addToList,
@@ -56,6 +58,8 @@ export function AddPerfumePage() {
   const owned = useLoad(listCollection)?.data
 
   const [photo, setPhoto] = useState('')
+  // Foto o dibujo para este perfume; null mientras no se toque
+  const [drawing, setDrawing] = useState<boolean | null>(null)
   // Se guarda la última foto para buscar con IA sin tener que sacarla de nuevo
   const [file, setFile] = useState<File>()
   // En la carga manual: la foto elegida que se está encuadrando (no usa la IA)
@@ -81,13 +85,19 @@ export function AddPerfumePage() {
     setPhoto(await cropPhoto(photo, [], 90))
   }
 
+  const artChoice = photo && !wish && (
+    <ArtChoice drawing={drawing ?? prefersDrawings()} onChange={setDrawing} />
+  )
+
   function restart() {
+    setDrawing(null)
     setPhoto('')
     setFile(undefined)
     setStep({ name: 'photo' })
   }
 
   async function search(picked: File, reading?: LabelReading) {
+    setDrawing(null)
     setFile(picked)
     setPhoto('')
     setStep({ name: 'analyzing', message: t.searching })
@@ -122,6 +132,7 @@ export function AddPerfumePage() {
   )
 
   async function analyze(picked: File) {
+    setDrawing(null)
     setFile(picked)
     setPhoto('')
     setStep({ name: 'analyzing', message: t.analyzing })
@@ -188,6 +199,8 @@ export function AddPerfumePage() {
         />
       )}
 
+      {step.name === 'form' && artChoice}
+
       {step.name === 'owned' && (
         <>
           <div className="card" role="status">
@@ -214,19 +227,17 @@ export function AddPerfumePage() {
 
       {step.name === 'confirm' && (
         <ConfirmPerfume
+          artChoice={artChoice}
           candidates={step.found}
           photo={photo}
           onRotate={rotate}
           onEdit={editPhoto}
           onYes={async (index) => {
             // Lo que la IA vio en la foto sirve de dibujo para este frasco
-            const error = await addToList(
-              step.found[index].id,
-              '',
-              list,
-              photo,
-              step.reading,
-            )
+            const error = await addToList(step.found[index].id, '', list, photo, {
+              ...step.reading,
+              ver_dibujo: drawing,
+            })
             if (!error) await navigate(after)
             return error
           }}
@@ -237,6 +248,7 @@ export function AddPerfumePage() {
 
       {step.name === 'candidates' && (
         <ConfirmPerfume
+          artChoice={artChoice}
           candidates={step.list.map((candidate) => ({
             ...candidate,
             notice: owned?.some((item) => isSamePerfume(candidate, item.perfumes))
@@ -248,7 +260,7 @@ export function AddPerfumePage() {
           onEdit={editPhoto}
           onYes={async (index) => {
             const values = { ...step.list[index], nota_personal: '' }
-            const error = await addPerfume(values, 'estimado_ia', list, photo)
+            const error = await addPerfume(values, 'estimado_ia', list, photo, drawing)
             if (!error) await navigate(after)
             return error
           }}
@@ -287,7 +299,7 @@ export function AddPerfumePage() {
             defaults={step.reading ?? (step.typed ? { nombre: step.typed } : undefined)}
             onSubmit={async (values) => {
               const source = step.reading ? 'estimado_ia' : 'editado_por_usuario'
-              const error = await addPerfume(values, source, list, photo)
+              const error = await addPerfume(values, source, list, photo, drawing)
               if (!error) await navigate(after)
               return error
             }}
