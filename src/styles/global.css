@@ -5051,3 +5051,8 @@ body::before {
 .today__layering > .button-secondary {
   align-self: stretch;
 }
+
+/* El control oculto queda dentro de su pastilla: suelto, al tocarlo la pantalla saltaba */
+.chip {
+  position: relative;
+}
