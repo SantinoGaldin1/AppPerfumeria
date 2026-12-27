@@ -54,17 +54,17 @@ puede explicar.
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 📷 **Carga con foto**       | La IA lee la etiqueta, de un frasco o de varios. Si no está en el catálogo, propone candidatos; y siempre se puede cargar a mano. |
 | ☀️ **Recomendación diaria** | Para el día o la noche y según la ocasión, el clima y la lluvia, con cuántas veces atomizar.                                      |
-| ✍️ **Carga manual**          | Completar con IA, sugerencias del catálogo, acordes para tocar y 24 formas de frasco para elegir.                                 |
-| 🧴 **Mi frasco**            | Original, dupe o no original, duración y proyección de tu frasco; ajusta la dosis y avisa si hay que retocar.                                  |
+| ✍️ **Carga manual**         | Completar con IA, sugerencias del catálogo, acordes para tocar y 24 formas de frasco para elegir.                                 |
+| 🧴 **Mi frasco**            | Original, dupe o no original, duración y proyección de tu frasco; ajusta la dosis y avisa si hay que retocar.                     |
 | 🔎 **Buscar y filtrar**     | Por marca, nombre, familia, estación e intensidad.                                                                                |
 | 👍 **Aprende de vos**       | "Me gustó" o "No era para hoy", y podés corregir cómo es cada perfume para vos.                                                   |
-| 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, cuál va abajo y cuánto esperar.                                                   |
+| 🧪 **Combinar**             | Elegís dos perfumes y ves si van bien, por qué, dónde va cada uno y cuánto esperar; queda en el Diario.                           |
 | 🧍 **Dónde atomizar**       | Silueta 3D que se gira con el dedo, dibujada en canvas sin librerías.                                                             |
 | 🗓️ **Diario y Wishlist**    | Calendario de uso y lista de los que querés comprar.                                                                              |
 | ✂️ **Quitar fondo**         | Recorta la foto del frasco en el propio teléfono, sin subirla a ningún servicio de recorte.                                       |
 | 🔔 **Avisos**               | Campanita y notificación diaria que dice qué perfume usar, con un botón "Lo usé".                                                 |
 | ❓ **Preguntas frecuentes** | Con buscador, explica límites, privacidad y cómo usar cada parte.                                                                 |
-| 🛠️ **Administración**       | Catálogo por aprobar y editar, usuarios, suspensiones, apelaciones, reportes y errores.                                                              |
+| 🛠️ **Administración**       | Catálogo por aprobar y editar, usuarios, suspensiones, apelaciones, reportes y errores.                                           |
 
 ## Cómo decide
 
