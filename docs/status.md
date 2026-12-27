@@ -4,6 +4,10 @@
 
 ## Sigue
 
+2026-12-26, en `dev` sin publicar: zonas de atomización en Hoy, layering con más
+atomizaciones y "Uso la combinación hoy" en el Diario. Falta aplicar la migración
+`20261230000000`, publicar `notify` y pasar a `main` (con permiso del autor).
+
 2026-12-26, publicado (PR 50): "Completar con IA", sugerencias y acordes en la carga manual,
 24 formas y 12 colores de frasco y foto o dibujo por perfume. Migración `20261229000000` y
 `read-label` publicadas. Falta probar la IA real en un celular.

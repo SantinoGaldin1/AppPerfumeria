@@ -92,7 +92,7 @@ export default {
             'coleccion',
             'agregado_en, perfumes (id, marca, nombre, familias, intensidad)',
           ),
-          own('usos', 'perfume_id, fecha')
+          own('usos', 'perfume_id, encima_id, fecha')
             .order('fecha', { ascending: false })
             .limit(500),
           own('opiniones', 'perfume_id, ocasion, clima, gusta'),
@@ -102,7 +102,13 @@ export default {
         if (items.error) throw items.error
         return dailyMessage({
           items: items.data,
-          uses: uses.data ?? [],
+          // En una combinación cuentan los dos como usados
+          uses: ((uses.data ?? []) as unknown as Record<string, string>[]).flatMap(
+            ({ perfume_id, encima_id, fecha }) =>
+              [perfume_id, encima_id].flatMap((id) =>
+                id ? [{ perfume_id: id, fecha }] : [],
+              ),
+          ),
           opinions: opinions.data ?? [],
           corrections: corrections.data ?? [],
           weather: await weatherAt(profile.data),

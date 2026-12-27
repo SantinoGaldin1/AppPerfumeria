@@ -2,6 +2,7 @@ import { Droplets, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
+import { LayeringSteps } from '../components/LayeringSteps.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
 import { SkyIcon } from '../components/SkyIcon.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
@@ -24,7 +25,7 @@ import {
   suits,
   type Occasion,
 } from '../lib/recommendation.ts'
-import { layeringSprays, spraysFor, type Presence } from '../lib/sprays.ts'
+import { layeringSprays, spraysFor, sprayZones, type Presence } from '../lib/sprays.ts'
 import { listCollection } from '../services/collection.ts'
 import { addUse, listUses } from '../services/diary.ts'
 import { listOpinions, rate } from '../services/feedback.ts'
@@ -77,7 +78,9 @@ export function TodayPage() {
   const navigate = useNavigate()
   const today = localDate(now)
   const recent = new Set(
-    uses.filter((use) => isRecent(use.fecha, today)).map((use) => use.perfumes.id),
+    uses
+      .filter((use) => isRecent(use.fecha, today))
+      .flatMap((use) => [use.perfumes.id, use.encima?.id ?? use.perfumes.id]),
   )
   const sky = weather ? skyOf(weather.code) : undefined
   const nightNow = isNight(now.getHours())
@@ -111,6 +114,7 @@ export function TodayPage() {
     proyeccion: item.proyeccion,
   })
   const family = pick?.perfumes.familias[0]
+  const dose = pick ? spraysFor(bottle(pick), climate, occasion, presence) : 0
   const sprays =
     layering &&
     layeringSprays(
@@ -249,9 +253,11 @@ export function TodayPage() {
                 <p className="today__dose">
                   <Droplets aria-hidden="true" />
                   <span>
-                    {t.dose}{' '}
-                    <b>{t.times(spraysFor(bottle(pick), climate, occasion, presence))}</b>
+                    {t.dose} <b>{t.times(dose)}</b>
                   </span>
+                </p>
+                <p>
+                  {t.whereEach} {es.spots(sprayZones(dose))}
                 </p>
               </Link>
               {pick.duracion === 'corta' && (
@@ -309,34 +315,20 @@ export function TodayPage() {
               {layering && sprays && (
                 <section className="card today__layering">
                   <h2>{t.layering.title}</h2>
-                  <div className="today__pair" aria-hidden="true">
-                    <PerfumeArt
-                      photo={photoOf(layering.base, prefersDrawings())}
-                      family={layering.base.perfumes.familias[0]}
-                      seed={layering.base.perfumes.marca}
-                      {...lookOf(layering.base)}
-                    />
-                    +
-                    <PerfumeArt
-                      photo={photoOf(layering.top, prefersDrawings())}
-                      family={layering.top.perfumes.familias[0]}
-                      seed={layering.top.perfumes.marca}
-                      {...lookOf(layering.top)}
-                    />
-                  </div>
-                  <p>
-                    {t.layering.text(
-                      sprays.base,
-                      layering.base.perfumes.nombre,
-                      sprays.top,
-                      layering.top.perfumes.nombre,
-                    )}
-                  </p>
+                  <LayeringSteps
+                    base={layering.base}
+                    top={layering.top}
+                    sprays={sprays}
+                  />
                   {layering.shared.length > 0 && (
                     <p>
                       {t.layering.shared} {formatAccords(layering.shared)}
                     </p>
                   )}
+                  <UseButton
+                    perfumeId={layering.base.perfumes.id}
+                    topId={layering.top.perfumes.id}
+                  />
                   <Link
                     className="button-secondary"
                     to={`/combinar?a=${layering.base.id}&b=${layering.top.id}`}
