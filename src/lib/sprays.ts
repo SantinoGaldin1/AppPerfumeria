@@ -17,11 +17,11 @@ type Perfume = {
 
 const MIN = 5
 const MAX = 9
-const MAX_NIGHT_OUT = 12 // solo en una salida en la que se pide presencia
+const MAX_INTENSE = 11 // solo pidiendo "Intenso"
 
 // Se evaporan rápido: hace falta un poco más
 const VOLATILE: Family[] = ['citrica', 'acuatica', 'fresca']
-// Si su frasco proyecta poco, una más; si proyecta mucho, una menos
+// Si su frasco proyecta poco, un par más; si proyecta mucho, un par menos
 const BY_PROJECTION: Record<Projection, number> = { suave: 1, moderada: 0, fuerte: -1 }
 const BY_INTENSITY: Record<Intensity, number> = { liviano: 1, medio: 0, pesado: -0.5 }
 const BY_OCCASION: Record<Occasion, number> = {
@@ -46,44 +46,24 @@ function usual(perfume: Perfume, climate: Climate | undefined, occasion: Occasio
   return Math.min(MAX - 1, Math.max(MIN + 1, Math.round(sprays)))
 }
 
+/**
+ * Siempre un número impar: las zonas van de a pares y la que sobra va a la nuca, así
+ * nunca queda sin atomizar (pedido del autor). Los botones suben o bajan de a dos.
+ */
 export function spraysFor(
   perfume: Perfume,
   climate: Climate | undefined,
   occasion: Occasion,
   presence: Presence = 'normal',
 ): number {
-  const max = occasion === 'salida' && presence === 'presencia' ? MAX_NIGHT_OUT : MAX
+  const sprays = usual(perfume, climate, occasion)
   const shift = perfume.proyeccion ? BY_PROJECTION[perfume.proyeccion] : 0
-  const sprays = byPresence(perfume, climate, occasion, presence) + shift
-  return Math.min(max, Math.max(MIN, sprays))
-}
-
-/**
- * "presencia" recorre parte del camino hasta el máximo y "tranquila" hasta el mínimo.
- * Cuánto depende del clima y del perfume, y siempre cambia al menos una.
- */
-function byPresence(
-  perfume: Perfume,
-  climate: Climate | undefined,
-  occasion: Occasion,
-  presence: Presence,
-): number {
-  const normal = usual(perfume, climate, occasion)
+  const odd = sprays % 2 ? sprays : sprays + 1
+  const normal = Math.min(MAX, Math.max(MIN, odd + 2 * shift))
+  if (presence === 'tranquila') return Math.max(MIN, normal - 2)
   if (presence === 'normal') return normal
-
-  if (presence === 'presencia') {
-    const max = occasion === 'salida' ? MAX_NIGHT_OUT : MAX
-    const share =
-      climate === 'frio'
-        ? 0.9
-        : climate === 'calor' && perfume.intensidad === 'pesado'
-          ? 0.4
-          : 0.7
-    return normal + Math.max(1, Math.round((max - normal) * share))
-  }
-
-  const share = climate === 'calor' ? 1 : climate === 'frio' ? 0.5 : 0.7
-  return normal - Math.max(1, Math.round((normal - MIN) * share))
+  // En una salida se nota más la diferencia
+  return Math.min(MAX_INTENSE, normal + (occasion === 'salida' ? 4 : 2))
 }
 
 const MAX_LAYERING = 12
@@ -105,7 +85,9 @@ export function layeringSprays(
     2
   const total = Math.min(MAX_LAYERING, Math.round(average) + 3)
   const above = Math.round(total * 0.4)
-  return { base: total - above, top: above }
+  const below = total - above
+  // La base también termina en impar: una va siempre a la nuca
+  return { base: below % 2 ? below : below + 1, top: above }
 }
 
 // Las zonas van de a pares (un lado y el otro), en este orden. Si el total es impar, la
