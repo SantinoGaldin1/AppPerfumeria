@@ -4,10 +4,13 @@
 
 ## Sigue
 
-2026-12-26, en `dev` y **sin publicar**: "Completar con IA", sugerencias del catálogo y
-acordes para tocar en la carga manual; 24 formas y 12 colores de frasco
-(`docs/decisions/0015-manual-entry-and-bottles.md`). Para publicar: primero la migración
-`20261229000000`, después `read-label` y recién entonces `main`.
+2026-12-26, publicado: zonas de atomización en Hoy, layering con más atomizaciones y la
+combinación en el Diario (migración `20261230000000` aplicada y `notify` publicada). Falta
+probarlo en un celular real.
+
+2026-12-26, publicado (PR 50): "Completar con IA", sugerencias y acordes en la carga manual,
+24 formas y 12 colores de frasco y foto o dibujo por perfume. Migración `20261229000000` y
+`read-label` publicadas. Falta probar la IA real en un celular.
 
 Hecho el 2026-12-25, a pedido del autor: aprobación del catálogo, edición del catálogo,
 "Body Splash", "No original", "Reportar un error", avisos al administrador y arreglo de la

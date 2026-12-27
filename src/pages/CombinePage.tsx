@@ -1,4 +1,6 @@
-import { ArrowDown, Plus, RefreshCw } from 'lucide-react'
+import { LayeringSteps } from '../components/LayeringSteps.tsx'
+import { UseButton } from '../components/UseButton.tsx'
+import { Plus, RefreshCw } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { BackLink } from '../components/BackLink.tsx'
@@ -279,26 +281,8 @@ function Result({ rating, degrees }: ResultProps) {
       {level !== 'evitar' && (
         <section className="card">
           <h2>{t.howTitle}</h2>
-          <ol className="combine__steps">
-            <li>
-              <Art item={base} />
-              <p>
-                <strong>{t.step.base(sprays.base)}</strong>
-                {t.step.baseWhere(base.perfumes.nombre)}
-              </p>
-            </li>
-            <li className="combine__wait">
-              <ArrowDown aria-hidden="true" />
-              {t.step.wait}
-            </li>
-            <li>
-              <Art item={top} />
-              <p>
-                <strong>{t.step.top(sprays.top)}</strong>
-                {t.step.topWhere(top.perfumes.nombre)}
-              </p>
-            </li>
-          </ol>
+          <LayeringSteps base={base} top={top} sprays={sprays} />
+          <UseButton perfumeId={base.perfumes.id} topId={top.perfumes.id} />
           <Link className="button-secondary" to="/atomizar">
             {es.today.where}
           </Link>

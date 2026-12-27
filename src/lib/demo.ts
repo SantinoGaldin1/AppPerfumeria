@@ -114,6 +114,14 @@ export function createDemoDb(now = new Date()) {
   function matches(row: Row, params: URLSearchParams) {
     return [...params].every(([key, value]) => {
       if (value.startsWith('eq.')) return String(row[key]) === value.slice(3)
+      if (value === 'is.null') return row[key] == null
+      if (value.startsWith('in.')) {
+        return value
+          .slice(4, -1)
+          .replaceAll('"', '')
+          .split(',')
+          .includes(String(row[key]))
+      }
       if (key !== 'or') return true
       return value
         .slice(1, -1)

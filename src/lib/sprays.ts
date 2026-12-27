@@ -1,5 +1,6 @@
 // Cuántas atomizaciones usar. Los guías suelen recomendar menos; estos valores se fijaron
 // para que el perfume se sienta bien y se ajustan acá sin tocar la interfaz.
+import type { Zone } from './body3d.ts'
 import type { Climate, Occasion } from './recommendation.ts'
 import type { Family, Intensity, Projection } from './perfume.ts'
 
@@ -85,9 +86,11 @@ function byPresence(
   return normal - Math.max(1, Math.round((normal - MIN) * share))
 }
 
+const MAX_LAYERING = 12
+
 /**
- * Al combinar, el total es el promedio de los dos y se reparte dos a uno: la base
- * manda y el de arriba acompaña.
+ * Al combinar van más que con uno solo (pedido del autor): el promedio de los dos más
+ * tres. La base se lleva alrededor del 60 %.
  */
 export function layeringSprays(
   base: Perfume,
@@ -96,11 +99,41 @@ export function layeringSprays(
   occasion: Occasion,
   presence: Presence = 'normal',
 ) {
-  const total = Math.round(
+  const average =
     (spraysFor(base, climate, occasion, presence) +
       spraysFor(top, climate, occasion, presence)) /
-      2,
-  )
-  const heavy = Math.round((total * 2) / 3)
-  return { base: heavy, top: total - heavy }
+    2
+  const total = Math.min(MAX_LAYERING, Math.round(average) + 3)
+  const above = Math.round(total * 0.4)
+  return { base: total - above, top: above }
+}
+
+// En qué orden se van ocupando las zonas: cada atomización suma la siguiente de la lista.
+// Al combinar, las dos listas pasan por el pecho (y la nuca): ahí se mezclan.
+const ORDER = {
+  solo: [
+    'pecho',
+    'cuello',
+    'cuello',
+    'nuca',
+    'pecho',
+    'munecas',
+    'munecas',
+    'brazos',
+    'brazos',
+    'pecho',
+    'nuca',
+    'brazos',
+  ],
+  base: ['pecho', 'pecho', 'nuca', 'brazos', 'brazos', 'pecho', 'nuca', 'cuello'],
+  encima: ['pecho', 'cuello', 'cuello', 'munecas', 'munecas', 'nuca'],
+} satisfies Record<string, Zone[]>
+
+/** Cuántas atomizaciones van en cada zona. */
+export function sprayZones(count: number, layer: keyof typeof ORDER = 'solo') {
+  const zones = new Map<Zone, number>()
+  for (const zone of ORDER[layer].slice(0, count)) {
+    zones.set(zone, (zones.get(zone) ?? 0) + 1)
+  }
+  return [...zones]
 }

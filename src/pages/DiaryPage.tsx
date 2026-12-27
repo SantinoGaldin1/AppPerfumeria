@@ -47,24 +47,37 @@ export function DiaryPage() {
     items?.map((item) => [item.perfumes.id, photoOf(item, prefersDrawings())]),
   )
   const looks = new Map(items?.map((item) => [item.perfumes.id, lookOf(item)]))
+  const familiesOf = (use: Use) => [
+    ...use.perfumes.familias,
+    ...(use.encima?.familias ?? []),
+  ]
   const families = FAMILIES.filter((family) =>
-    uses?.some((use) => use.perfumes.familias.includes(family)),
+    uses?.some((use) => familiesOf(use).includes(family)),
   )
   const filtered = (uses ?? []).filter(
-    (use) => !chosen.length || use.perfumes.familias.some((f) => chosen.includes(f)),
+    (use) => !chosen.length || familiesOf(use).some((f) => chosen.includes(f)),
   )
+
+  const art = (perfume: Use['perfumes']) => (
+    <PerfumeArt
+      photo={photos.get(perfume.id)}
+      family={perfume.familias[0]}
+      seed={perfume.marca}
+      {...looks.get(perfume.id)}
+    />
+  )
+  const nameOf = (use: Use) =>
+    [use.perfumes.nombre, use.encima?.nombre].filter(Boolean).join(' + ')
+  // Una combinación es una sola entrada, distinta de sus perfumes sueltos
+  const keyOf = (use: Use) => use.perfumes.id + (use.encima_id ?? '')
 
   const entry = (use: Use, extra: ReactNode, key: string) => (
     <li className="card" key={key}>
-      <PerfumeArt
-        photo={photos.get(use.perfumes.id)}
-        family={use.perfumes.familias[0]}
-        seed={use.perfumes.marca}
-        {...looks.get(use.perfumes.id)}
-      />
+      {art(use.perfumes)}
+      {use.encima && art(use.encima)}
       <span className="diary__name">
-        <small>{use.perfumes.marca}</small>
-        {use.perfumes.nombre}
+        <small>{use.encima ? t.combination : use.perfumes.marca}</small>
+        {nameOf(use)}
       </span>
       {extra}
     </li>
@@ -107,7 +120,7 @@ export function DiaryPage() {
                     <button
                       className="diary__remove"
                       type="button"
-                      aria-label={t.remove(use.perfumes.nombre)}
+                      aria-label={t.remove(nameOf(use))}
                       onClick={() => {
                         setFailed(false)
                         removeUse(use.id).catch(() => setFailed(true))
@@ -128,7 +141,11 @@ export function DiaryPage() {
                 <RecordSheet
                   date={selected}
                   label={selected === localDate(new Date()) ? t.add : t.addDay}
-                  used={new Set(ofDay.map((use) => use.perfumes.id))}
+                  used={
+                    new Set(
+                      ofDay.filter((use) => !use.encima).map((use) => use.perfumes.id),
+                    )
+                  }
                 />
               )}
             </>
@@ -139,8 +156,8 @@ export function DiaryPage() {
               )}
               {!filtered.length && <p>{uses.length ? t.noneOfFamily : t.empty}</p>}
               <ul>
-                {mostUsed(filtered, (use) => use.perfumes.id, 10).map(({ use, times }) =>
-                  entry(use, <span>{t.times(times)}</span>, use.perfumes.id),
+                {mostUsed(filtered, keyOf, 10).map(({ use, times }) =>
+                  entry(use, <span>{t.times(times)}</span>, keyOf(use)),
                 )}
               </ul>
             </>

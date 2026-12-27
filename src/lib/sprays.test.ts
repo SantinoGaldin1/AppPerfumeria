@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { INTENSITIES, CONCENTRATIONS } from './perfume.ts'
 import { OCCASIONS } from './recommendation.ts'
-import { layeringSprays, spraysFor } from './sprays.ts'
+import { layeringSprays, spraysFor, sprayZones } from './sprays.ts'
 
 const heavy = {
   intensidad: 'pesado' as const,
@@ -79,4 +79,15 @@ describe('body splash', () => {
     )
     expect(splash).toBe(parfum + 1)
   })
+})
+
+it('al combinar van más y los dos comparten el pecho', () => {
+  const perfume = { intensidad: 'medio' as const, familias: [], concentracion: '' }
+  const { base, top } = layeringSprays(perfume, perfume, 'templado', 'diario')
+  expect([base, top]).toEqual([6, 4])
+  expect(sprayZones(base, 'base').map(([zone]) => zone)).toContain('pecho')
+  expect(sprayZones(top, 'encima').map(([zone]) => zone)).toContain('pecho')
+  for (const count of [5, 9, 12]) {
+    expect(sprayZones(count).reduce((sum, [, n]) => sum + n, 0)).toBe(count)
+  }
 })

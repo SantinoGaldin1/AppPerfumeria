@@ -4979,3 +4979,7 @@ body::before {
   gap: var(--space-2);
   text-align: center;
 }
+
+.today__layering .combine__steps {
+  text-align: left;
+}

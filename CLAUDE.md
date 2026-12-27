@@ -118,7 +118,7 @@ Tablas y columnas en español, minúsculas, sin tildes. El código (variables y 
 - **`perfiles`**: `id` (igual al id del usuario del login), `nombre`, `foto` (miniatura), `ciudad`, `latitud`, `longitud`.
 - **`coleccion`**: `id`, `usuario_id`, `perfume_id`, `foto` (miniatura de 320 px en Storage, bucket `fotos`; se guarda la ruta), `nota_personal`, `es_dupe`, `no_original`, `dupe_de`, `duracion`, `proyeccion`, `agregado_en`. Único por (`usuario_id`, `perfume_id`).
 - **`deseados`** (Wishlist): como `coleccion`, sin `foto`.
-- **`usos`** (Diario): `usuario_id`, `perfume_id`, `fecha` local. Único por los tres.
+- **`usos`** (Diario): `usuario_id`, `perfume_id`, `encima_id` (solo en combinaciones), `fecha` local. Único por los cuatro.
 - **`busquedas_ia`**: `usuario_id`, `fecha`, `cantidad`. Límite inicial: 3 búsquedas con IA por usuario por día.
 
 Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de buscar o guardar. Más adelante se podrá agregar una tabla `recomendaciones`.
@@ -148,7 +148,7 @@ Normalizar siempre (minúsculas, sin tildes, espacios recortados) antes de busca
 - Trabajar con familias, acordes e intensidad, no con la pirámide completa de notas.
 - Base más pesada abajo y perfume liviano arriba, nunca al revés. Mejor si comparten al menos un acorde.
 - Evitar combinar dos perfumes pesados y dulces. Máximo 2 perfumes por combinación.
-- Atomizaciones según intensidad, familia, concentración, clima, ocasión y presencia elegida: `src/lib/sprays.ts` (mínimo 5, máximo 9; 12 solo en salida con presencia; pedido del autor). En layering la base lleva dos tercios.
+- Atomizaciones según intensidad, familia, concentración, clima, ocasión y presencia elegida: `src/lib/sprays.ts` (mínimo 5, máximo 9; 12 solo en salida con presencia; pedido del autor). En layering van el promedio más 3 (tope 12), la base alrededor del 60 %, y los dos pasan por el pecho (`sprayZones`).
 - Pantalla "Dónde atomizar": silueta 3D propia en canvas, sin librerías (`src/lib/body3d.ts`).
 
 ## Diseño
