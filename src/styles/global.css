@@ -1059,29 +1059,6 @@ textarea {
   text-transform: uppercase;
 }
 
-.today__weather {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.today__weather strong {
-  display: block;
-  font-size: var(--fs-xl);
-}
-
-.today__weather span,
-.today__weather small {
-  color: var(--text-secondary);
-}
-
-.today__label {
-  color: var(--accent-gold);
-  text-align: center;
-}
-
 .today__pick {
   display: flex;
   flex-direction: column;
@@ -1318,19 +1295,6 @@ textarea {
   color: var(--text-secondary);
 }
 
-.today__pair {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  color: var(--accent-gold);
-  font-size: var(--fs-xl);
-}
-
-.today__pair .bottle {
-  width: var(--space-5);
-}
-
 /* ---------- Wishlist ---------- */
 
 .screen a.button-primary {
@@ -1534,12 +1498,6 @@ button.perfume-card {
 .detail__header .perfume-photo {
   width: calc(var(--photo-thumb) * 2);
   height: calc(var(--photo-thumb) * 2);
-}
-
-.today__pair .perfume-photo,
-.diary__pick .perfume-photo {
-  width: 3rem;
-  height: 3rem;
 }
 
 /* ---------- Respuesta al toque ---------- */
@@ -1851,21 +1809,6 @@ a.card:active,
 }
 
 /* Lado a lado; si hay uno solo, ocupa todo el ancho */
-.today__actions {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: var(--space-2);
-}
-
-.today__actions > * {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-2);
-  font-size: var(--fs-sm);
-  text-align: center;
-}
 
 /* En las pantallas de cuenta y legales el botón no se estira a todo el ancho */
 .back-link {
@@ -1887,11 +1830,6 @@ a.card:active,
 
 .grid .perfume-card [data-family] .bottle-art {
   height: 100%;
-}
-
-.today__pair .bottle-art,
-.diary .bottle-art {
-  height: 3rem;
 }
 
 .detail__header .bottle-art {
@@ -4470,15 +4408,6 @@ body::before {
 /* Colección: el frasco suelto con su destello */
 .grid .perfume-card,
 .profile .card,
-.today__weather {
-  border-color: color-mix(in srgb, var(--accent-purple-soft) 26%, transparent);
-  background: radial-gradient(
-    120% 90% at 50% 0%,
-    color-mix(in srgb, var(--accent-purple) 22%, var(--bg-card)),
-    var(--bg-card) 70%
-  );
-}
-
 .glow {
   position: relative;
   display: grid;
@@ -4600,27 +4529,6 @@ body::before {
 
 .today__dose b {
   color: var(--accent-gold-light);
-}
-
-.today__sky {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-}
-
-.today__sky .sky-icon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--accent-gold-light);
-  filter: drop-shadow(0 0 0.5rem var(--accent-gold));
-}
-
-.today__sky .sky-icon[data-sky='lluvia'],
-.today__sky .sky-icon[data-sky='tormenta'],
-.today__sky .sky-icon[data-sky='nieve'] {
-  color: var(--family-acuatica);
-  filter: drop-shadow(0 0 0.5rem var(--family-acuatica));
 }
 
 .today__presence button,
@@ -4982,4 +4890,115 @@ body::before {
 
 .today__layering .combine__steps {
   text-align: left;
+}
+
+/* ---------- Hoy, versión prolija ---------- */
+.today__date small {
+  display: block;
+  font-size: var(--fs-sm);
+}
+
+.today__pick .today__perfume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.today__pick .segmented,
+.today__pick > .zones,
+.today__pick > .button-primary {
+  align-self: stretch;
+}
+
+.today__body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--accent-gold);
+  font-size: var(--fs-sm);
+}
+
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zones li {
+  display: flex;
+  flex: 1 1 6.5rem;
+  flex-direction: column;
+  padding: var(--space-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+
+.zones span {
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+}
+
+.today__opinion {
+  grid-template-columns: auto auto 1fr;
+}
+
+.today__opinion button {
+  min-width: 56px;
+  padding: 0 var(--space-3);
+}
+
+.today__layering summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+
+.today__layering summary small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.today__layering[open] summary svg {
+  rotate: 180deg;
+}
+
+.today__layering[open] > :not(summary) {
+  margin-top: var(--space-3);
+}
+
+.combine__steps li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.combine__steps small {
+  color: var(--text-secondary);
+}
+
+/* Tres opciones en una fila */
+.today__pick .segmented {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.combine__steps .zones li {
+  flex-basis: 5.5rem;
+  gap: 0;
 }

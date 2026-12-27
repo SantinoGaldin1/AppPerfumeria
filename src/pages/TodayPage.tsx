@@ -1,10 +1,10 @@
-import { Droplets, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { ChevronDown, Droplets, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { LayeringSteps } from '../components/LayeringSteps.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
-import { SkyIcon } from '../components/SkyIcon.tsx'
+import { SprayZones } from '../components/SprayZones.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { UseButton } from '../components/UseButton.tsx'
 import { useLoad } from '../components/useLoad.ts'
@@ -160,31 +160,26 @@ export function TodayPage() {
   return (
     <main className="screen">
       <ScreenTitle title={es.nav.today} />
+      {/* Fecha y clima en un renglón: la temperatura ya está arriba */}
       <p className="today__date">
         {now.toLocaleDateString('es-AR', {
           weekday: 'long',
           day: 'numeric',
           month: 'long',
         })}
+        {weather && sky && (
+          <small>
+            {weather.city.split(',')[0]} · {t.sky[sky]} ·{' '}
+            {t.range(Math.round(weather.min), Math.round(weather.max))}
+          </small>
+        )}
       </p>
       {!state && <Skeleton />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
       {state?.data && (
         <>
-          {weather && sky ? (
-            <section className="card today__weather">
-              <div>
-                <span>{weather.city.split(',')[0]}</span>
-                <strong>{Math.round(weather.temperature)}°C</strong>
-              </div>
-              <div className="today__sky">
-                <SkyIcon code={weather.code} night={nightNow} />
-                <p>{t.sky[sky]}</p>
-                <small>{t.range(Math.round(weather.min), Math.round(weather.max))}</small>
-              </div>
-            </section>
-          ) : (
+          {!weather && (
             <p className="today__date">
               {t.noWeather} <Link to="/perfil">{t.addLocation}</Link>
             </p>
@@ -227,94 +222,93 @@ export function TodayPage() {
                   {t.noMatch}
                 </p>
               )}
-              <Link
-                className="card today__pick"
-                to={`/perfume/${pick.id}`}
-                aria-live="polite"
-              >
+              {/* Todo lo del perfume elegido en una sola tarjeta */}
+              <section className="card today__pick" aria-live="polite">
                 <h2 className="today__badge">
                   <Sparkles aria-hidden="true" /> {t.title}
                 </h2>
-                <PerfumeArt
-                  photo={photoOf(pick, prefersDrawings())}
-                  family={pick.perfumes.familias[0]}
-                  seed={pick.perfumes.marca}
-                  {...lookOf(pick)}
-                  glow
-                />
-                <span className="today__brand">{pick.perfumes.marca}</span>
-                <strong className="today__name">{pick.perfumes.nombre}</strong>
+                <Link className="today__perfume" to={`/perfume/${pick.id}`}>
+                  <PerfumeArt
+                    photo={photoOf(pick, prefersDrawings())}
+                    family={pick.perfumes.familias[0]}
+                    seed={pick.perfumes.marca}
+                    {...lookOf(pick)}
+                    glow
+                  />
+                  <span className="today__brand">{pick.perfumes.marca}</span>
+                  <strong className="today__name">{pick.perfumes.nombre}</strong>
+                </Link>
                 <p>
                   {t.reason(
                     climate ? t.climateWhy[climate] : t.noClimate,
                     family ? t.familyWhy[family] : '',
                   )}
                 </p>
+                {pick.duracion === 'corta' && <p>{es.bottle.shortTip}</p>}
+
                 <p className="today__dose">
-                  <Droplets aria-hidden="true" />
-                  <span>
-                    {t.dose} <b>{t.times(dose)}</b>
-                  </span>
+                  <Droplets aria-hidden="true" /> <b>{t.times(dose)}</b>
                 </p>
-                <p>
-                  {t.whereEach} {es.spots(sprayZones(dose))}
-                </p>
-              </Link>
-              {pick.duracion === 'corta' && (
-                <p className="today__date">{es.bottle.shortTip}</p>
-              )}
-              {/* Tocar el elegido de nuevo vuelve a la cantidad normal */}
-              <div className="today__presence" role="group" aria-label={t.presenceLabel}>
-                {(['tranquila', 'presencia'] as const).map((name) => (
-                  <button
-                    type="button"
-                    key={name}
-                    aria-pressed={presence === name}
-                    onClick={() => setPresence(presence === name ? 'normal' : name)}
-                  >
-                    {t.presence[name]}
-                  </button>
-                ))}
-              </div>
+                <div className="segmented" role="group" aria-label={t.presenceLabel}>
+                  {(['tranquila', 'normal', 'presencia'] as const).map((name) => (
+                    <button
+                      type="button"
+                      key={name}
+                      aria-pressed={presence === name}
+                      onClick={() => setPresence(name)}
+                    >
+                      {t.presence[name]}
+                    </button>
+                  ))}
+                </div>
+                <SprayZones zones={sprayZones(dose)} />
+                <Link className="today__body" to="/atomizar">
+                  {t.seeBody}
+                </Link>
+                <UseButton perfumeId={pick.perfumes.id} />
+              </section>
+
               <div className="today__opinion" role="group" aria-label={t.opinionLabel}>
                 <button
                   type="button"
+                  aria-label={t.like}
                   aria-pressed={opinion?.gusta === true}
                   onClick={() => giveOpinion(true)}
                 >
-                  <ThumbsUp aria-hidden="true" /> {t.like}
+                  <ThumbsUp aria-hidden="true" />
                 </button>
                 <button
                   type="button"
+                  aria-label={t.dislike}
                   aria-pressed={opinion?.gusta === false}
                   onClick={() => giveOpinion(false)}
                 >
-                  <ThumbsDown aria-hidden="true" /> {t.dislike}
+                  <ThumbsDown aria-hidden="true" />
                 </button>
+                {ranked.length > 1 && (
+                  <button type="button" onClick={() => setSkip(skip + 1)}>
+                    {t.another}
+                  </button>
+                )}
               </div>
               {message && (
                 <p className="today__date" role="status">
                   {message}
                 </p>
               )}
-              <UseButton perfumeId={pick.perfumes.id} />
-              <div className="today__actions">
-                {ranked.length > 1 && (
-                  <button
-                    className="button-secondary"
-                    type="button"
-                    onClick={() => setSkip(skip + 1)}
-                  >
-                    {t.another}
-                  </button>
-                )}
-                <Link className="button-secondary" to="/atomizar">
-                  {t.where}
-                </Link>
-              </div>
+
+              {/* La combinación queda plegada: se abre si interesa */}
               {layering && sprays && (
-                <section className="card today__layering">
-                  <h2>{t.layering.title}</h2>
+                <details className="card today__layering">
+                  <summary>
+                    <span>
+                      <b>{t.layering.title}</b>
+                      <small>
+                        {layering.base.perfumes.nombre} + {layering.top.perfumes.nombre}
+                      </small>
+                    </span>
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
                   <LayeringSteps
                     base={layering.base}
                     top={layering.top}
@@ -330,12 +324,12 @@ export function TodayPage() {
                     topId={layering.top.perfumes.id}
                   />
                   <Link
-                    className="button-secondary"
+                    className="today__body"
                     to={`/combinar?a=${layering.base.id}&b=${layering.top.id}`}
                   >
                     {t.layering.open}
                   </Link>
-                </section>
+                </details>
               )}
             </>
           )}
