@@ -51,28 +51,17 @@ export async function listUses(): Promise<Use[]> {
 }
 
 /**
- * La combinación usada hoy, como una sola anotación. Si la base ya estaba anotada sola,
- * la reemplaza.
+ * Anota un perfume o, con topId, una combinación (una sola fila). fecha: "2026-12-23";
+ * sin ella, hoy. Solo y combinado conviven; repetir lo mismo el mismo día no suma.
  */
-export async function addLayering(baseId: string, topId: string) {
-  const fecha = localDate(new Date())
+export async function addUse(
+  perfumeId: string,
+  fecha = localDate(new Date()),
+  topId?: string,
+) {
   const { error } = await supabase
     .from('usos')
-    .insert({ perfume_id: baseId, encima_id: topId, fecha })
-  if (error && error.code !== DUPLICATE) throw error
-  const alone = await supabase
-    .from('usos')
-    .delete()
-    .eq('perfume_id', baseId)
-    .eq('fecha', fecha)
-    .is('encima_id', null)
-  if (alone.error) throw alone.error
-  cache.refresh()
-}
-
-/** fecha: "2026-12-23"; sin ella, hoy. */
-export async function addUse(perfumeId: string, fecha = localDate(new Date())) {
-  const { error } = await supabase.from('usos').insert({ perfume_id: perfumeId, fecha })
+    .insert({ perfume_id: perfumeId, fecha, ...(topId && { encima_id: topId }) })
   if (error && error.code !== DUPLICATE) throw error
   cache.refresh()
 }

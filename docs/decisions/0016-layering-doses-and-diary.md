@@ -10,6 +10,7 @@ Fecha: 2026-12-26
   promedio de los dos más tres, con tope de 12.
 - **Diario:** una combinación es una fila de `usos` con `encima_id`, sin clave foránea para
   no romper la app ya publicada al pedir `perfumes`.
+  El mismo perfume solo y combinado se pueden anotar el mismo día; repetir lo mismo, no.
 
 Fuentes: <https://www.makeup.com/product-and-reviews/fragrance/how-to-layer-perfume>,
 <https://eclataur.com/the-guide/how-to-layer-perfume/>,
