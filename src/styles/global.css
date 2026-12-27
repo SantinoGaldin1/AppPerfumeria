@@ -4893,11 +4893,6 @@ body::before {
 }
 
 /* ---------- Hoy, versión prolija ---------- */
-.today__date small {
-  display: block;
-  font-size: var(--fs-sm);
-}
-
 .today__pick .today__perfume {
   display: flex;
   flex-direction: column;
@@ -4911,15 +4906,6 @@ body::before {
 .today__pick > .zones,
 .today__pick > .button-primary {
   align-self: stretch;
-}
-
-.today__body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  color: var(--accent-gold);
-  font-size: var(--fs-sm);
 }
 
 .zones {
@@ -5001,4 +4987,67 @@ body::before {
 .combine__steps .zones li {
   flex-basis: 5.5rem;
   gap: 0;
+}
+
+/* Clima: el ícono grande, los grados y el detalle, en una sola fila */
+.today__weather {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border-color: color-mix(in srgb, var(--accent-purple-soft) 26%, transparent);
+  background: radial-gradient(
+    120% 90% at 20% 0%,
+    color-mix(in srgb, var(--accent-purple) 28%, var(--bg-card)),
+    var(--bg-card) 70%
+  );
+}
+
+.today__weather .sky-icon {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  color: var(--accent-gold-light);
+  filter: drop-shadow(0 0 0.6rem var(--accent-gold));
+}
+
+.today__weather .sky-icon[data-sky='lluvia'],
+.today__weather .sky-icon[data-sky='tormenta'],
+.today__weather .sky-icon[data-sky='nieve'] {
+  color: var(--family-acuatica);
+  filter: drop-shadow(0 0 0.6rem var(--family-acuatica));
+}
+
+.today__weather > strong {
+  font-size: calc(var(--fs-xl) * 1.3);
+  line-height: 1;
+}
+
+.today__weather div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.today__weather small {
+  color: var(--text-secondary);
+}
+
+.screen .today__button,
+.today__opinion button:last-child {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.today__button svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.today__layering > .button-secondary {
+  align-self: stretch;
 }

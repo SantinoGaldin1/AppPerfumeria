@@ -1,9 +1,19 @@
-import { ChevronDown, Droplets, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react'
+import {
+  ChevronDown,
+  Droplets,
+  PersonStanding,
+  RefreshCw,
+  Shuffle,
+  Sparkles,
+  ThumbsDown,
+  ThumbsUp,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { BottleIllustration } from '../components/BottleIllustration.tsx'
 import { LayeringSteps } from '../components/LayeringSteps.tsx'
 import { PerfumeArt } from '../components/PerfumeArt.tsx'
+import { SkyIcon } from '../components/SkyIcon.tsx'
 import { SprayZones } from '../components/SprayZones.tsx'
 import { Skeleton } from '../components/Skeleton.tsx'
 import { UseButton } from '../components/UseButton.tsx'
@@ -160,26 +170,29 @@ export function TodayPage() {
   return (
     <main className="screen">
       <ScreenTitle title={es.nav.today} />
-      {/* Fecha y clima en un renglón: la temperatura ya está arriba */}
       <p className="today__date">
         {now.toLocaleDateString('es-AR', {
           weekday: 'long',
           day: 'numeric',
           month: 'long',
         })}
-        {weather && sky && (
-          <small>
-            {weather.city.split(',')[0]} · {t.sky[sky]} ·{' '}
-            {t.range(Math.round(weather.min), Math.round(weather.max))}
-          </small>
-        )}
       </p>
       {!state && <Skeleton />}
       {state?.failed && <p role="alert">{es.perfume.errors.load}</p>}
 
       {state?.data && (
         <>
-          {!weather && (
+          {weather && sky ? (
+            <section className="card today__weather">
+              <SkyIcon code={weather.code} night={nightNow} />
+              <strong>{Math.round(weather.temperature)}°</strong>
+              <div>
+                <b>{t.sky[sky]}</b>
+                <small>{weather.city.split(',')[0]}</small>
+                <small>{t.range(Math.round(weather.min), Math.round(weather.max))}</small>
+              </div>
+            </section>
+          ) : (
             <p className="today__date">
               {t.noWeather} <Link to="/perfil">{t.addLocation}</Link>
             </p>
@@ -262,8 +275,8 @@ export function TodayPage() {
                   ))}
                 </div>
                 <SprayZones zones={sprayZones(dose)} />
-                <Link className="today__body" to="/atomizar">
-                  {t.seeBody}
+                <Link className="button-secondary today__button" to="/atomizar">
+                  <PersonStanding aria-hidden="true" /> {t.seeBody}
                 </Link>
                 <UseButton perfumeId={pick.perfumes.id} />
               </section>
@@ -287,7 +300,7 @@ export function TodayPage() {
                 </button>
                 {ranked.length > 1 && (
                   <button type="button" onClick={() => setSkip(skip + 1)}>
-                    {t.another}
+                    <RefreshCw aria-hidden="true" /> {t.another}
                   </button>
                 )}
               </div>
@@ -324,10 +337,10 @@ export function TodayPage() {
                     topId={layering.top.perfumes.id}
                   />
                   <Link
-                    className="today__body"
+                    className="button-secondary today__button"
                     to={`/combinar?a=${layering.base.id}&b=${layering.top.id}`}
                   >
-                    {t.layering.open}
+                    <Shuffle aria-hidden="true" /> {t.layering.open}
                   </Link>
                 </details>
               )}
