@@ -4,6 +4,9 @@
 
 ## Sigue
 
+2026-12-26, publicado: Hoy más prolijo (versión 2 elegida por el autor) y atomizaciones
+parejas por lado.
+
 2026-12-26, publicado: zonas de atomización en Hoy, layering con más atomizaciones y la
 combinación en el Diario (migración `20261230000000` aplicada y `notify` publicada). Falta
 probarlo en un celular real.

@@ -108,32 +108,19 @@ export function layeringSprays(
   return { base: total - above, top: above }
 }
 
-// En qué orden se van ocupando las zonas: cada atomización suma la siguiente de la lista.
-// Al combinar, las dos listas pasan por el pecho (y la nuca): ahí se mezclan.
-const ORDER = {
-  solo: [
-    'pecho',
-    'cuello',
-    'cuello',
-    'nuca',
-    'pecho',
-    'munecas',
-    'munecas',
-    'brazos',
-    'brazos',
-    'pecho',
-    'nuca',
-    'brazos',
-  ],
-  base: ['pecho', 'pecho', 'nuca', 'brazos', 'brazos', 'pecho', 'nuca', 'cuello'],
-  encima: ['pecho', 'cuello', 'cuello', 'munecas', 'munecas', 'nuca'],
+// Las zonas van de a pares (un lado y el otro), en este orden. Si el total es impar, la
+// que sobra va a la nuca, que está al centro. Al combinar, las dos pasan por el pecho.
+const PAIRS = {
+  solo: ['pecho', 'cuello', 'munecas', 'brazos', 'pecho', 'nuca'],
+  base: ['pecho', 'brazos', 'pecho', 'cuello', 'munecas', 'nuca'],
+  encima: ['pecho', 'cuello', 'munecas', 'brazos'],
 } satisfies Record<string, Zone[]>
 
 /** Cuántas atomizaciones van en cada zona. */
-export function sprayZones(count: number, layer: keyof typeof ORDER = 'solo') {
+export function sprayZones(count: number, layer: keyof typeof PAIRS = 'solo') {
   const zones = new Map<Zone, number>()
-  for (const zone of ORDER[layer].slice(0, count)) {
-    zones.set(zone, (zones.get(zone) ?? 0) + 1)
-  }
+  const add = (zone: Zone, n: number) => zones.set(zone, (zones.get(zone) ?? 0) + n)
+  for (const zone of PAIRS[layer].slice(0, Math.floor(count / 2))) add(zone, 2)
+  if (count % 2) add('nuca', 1)
   return [...zones]
 }

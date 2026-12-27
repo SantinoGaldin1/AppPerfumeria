@@ -188,6 +188,7 @@ test('el perfume solo y la combinación se anotan por separado', async ({ page }
   await tab(page, 'Hoy').click()
   await screen(page).getByRole('button', { name: 'Lo uso hoy' }).click()
   await expect(screen(page).getByText('Anotado para hoy')).toBeVisible()
+  await screen(page).getByText('Combinación sugerida').click()
   await screen(page).getByRole('button', { name: 'Uso la combinación hoy' }).click()
   await tab(page, 'Diario').click()
   await expect(screen(page).locator('li.card')).toHaveCount(2)

@@ -5,6 +5,7 @@ import { prefersDrawings } from '../lib/preferences.ts'
 import { sprayZones } from '../lib/sprays.ts'
 import type { CollectionItem } from '../services/collection.ts'
 import { PerfumeArt } from './PerfumeArt.tsx'
+import { SprayZones } from './SprayZones.tsx'
 
 const t = es.combine.step
 
@@ -29,10 +30,11 @@ export function LayeringSteps({ base, top, sprays }: Props) {
     <ol className="combine__steps">
       <li>
         {art(base)}
-        <p>
+        <div>
           <strong>{t.base(sprays.base)}</strong>
-          {t.baseWhere(base.perfumes.nombre, es.spots(sprayZones(sprays.base, 'base')))}
-        </p>
+          <span>{base.perfumes.nombre}</span>
+          <SprayZones zones={sprayZones(sprays.base, 'base')} />
+        </div>
       </li>
       <li className="combine__wait">
         <ArrowDown aria-hidden="true" />
@@ -40,10 +42,12 @@ export function LayeringSteps({ base, top, sprays }: Props) {
       </li>
       <li>
         {art(top)}
-        <p>
+        <div>
           <strong>{t.top(sprays.top)}</strong>
-          {t.topWhere(top.perfumes.nombre, es.spots(sprayZones(sprays.top, 'encima')))}
-        </p>
+          <span>{top.perfumes.nombre}</span>
+          <SprayZones zones={sprayZones(sprays.top, 'encima')} />
+          <small>{t.onTop}</small>
+        </div>
       </li>
     </ol>
   )

@@ -91,3 +91,13 @@ it('al combinar van más y los dos comparten el pecho', () => {
     expect(sprayZones(count).reduce((sum, [, n]) => sum + n, 0)).toBe(count)
   }
 })
+
+it('ninguna zona de dos lados queda despareja', () => {
+  for (const layer of ['solo', 'base', 'encima'] as const) {
+    for (let count = 3; count <= 8; count++) {
+      const zones = sprayZones(count, layer)
+      expect(zones.reduce((sum, [, n]) => sum + n, 0)).toBe(count)
+      for (const [zone, n] of zones) if (zone !== 'nuca') expect(n % 2).toBe(0)
+    }
+  }
+})

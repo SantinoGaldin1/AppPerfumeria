@@ -5,29 +5,15 @@
 const times = (count: number) =>
   count === 1 ? '1 atomización' : `${count} atomizaciones`
 
-// Cómo se dice cuántas van en cada zona
-const spot = {
-  pecho: (n: number) => `${n} en el pecho`,
-  nuca: (n: number) => `${n} en la nuca`,
-  cuello: (n: number) =>
-    n === 1
-      ? '1 en un costado del cuello'
-      : n === 2
-        ? '1 en cada costado del cuello'
-        : `${n} en el cuello`,
-  munecas: (n: number) => (n === 1 ? '1 en una muñeca' : `${n / 2} en cada muñeca`),
-  brazos: (n: number) =>
-    n === 1
-      ? '1 en el pliegue de un codo'
-      : n === 2
-        ? '1 en el pliegue de cada codo'
-        : `${n} en los pliegues de los codos`,
-}
-const spots = (zones: [keyof typeof spot, number][]) =>
-  zones.map(([zone, n]) => spot[zone](n)).join(', ') + '.'
-
 export const es = {
-  spots,
+  // Cómo se reparten en cada zona
+  zones: {
+    pecho: { name: 'Pecho', each: (n: number) => `${n / 2} por lado` },
+    cuello: { name: 'Cuello', each: (n: number) => `${n / 2} por lado` },
+    nuca: { name: 'Nuca', each: (n: number) => `${n} al centro` },
+    munecas: { name: 'Muñecas', each: (n: number) => `${n / 2} en cada una` },
+    brazos: { name: 'Codos', each: (n: number) => `${n / 2} en cada pliegue` },
+  },
   appName: 'FragApp',
   tagline: 'Sacá una foto de tus perfumes y descubrí cuál usar hoy.',
   comingSoon: 'Muy pronto',
@@ -473,8 +459,6 @@ export const es = {
     used: (name: string) => `Anotaste ${name} en tu Diario.`,
     another: 'Otra sugerencia',
     sprays: (count: number) => `Usá ${times(count)}.`,
-    dose: 'Dosis recomendada:',
-    whereEach: 'Dónde:',
     times: (count: number) => times(count),
     layering: {
       title: 'Combinación sugerida',
@@ -530,8 +514,9 @@ export const es = {
       gourmand: 'Sus notas dulces son cálidas y muy recordables.',
     },
     presenceLabel: 'Cuánta presencia querés',
-    presence: { tranquila: 'Actividad tranquila', presencia: 'Quiero presencia' },
+    presence: { tranquila: 'Suave', normal: 'Normal', presencia: 'Intenso' },
     where: '¿Dónde atomizar?',
+    seeBody: 'Verlo en el cuerpo',
     noMatch:
       'Ninguno de tu colección es ideal para esta ocasión. Este es el que mejor zafa.',
   },
@@ -572,11 +557,9 @@ export const es = {
     howTitle: 'Cómo ponértelos',
     step: {
       base: (n: number) => `1. La base: ${times(n)}`,
-      baseWhere: (name: string, where: string) => `${name}: ${where}`,
       wait: 'Esperá 1 o 2 minutos, sin frotar, hasta que se seque',
       top: (n: number) => `2. Arriba: ${times(n)}`,
-      topWhere: (name: string, where: string) =>
-        `${name}: ${where} En el pecho va encima del primero.`,
+      onTop: 'En el pecho va encima del primero.',
     },
     helpTitle: '¿Cómo funciona combinar?',
     help: [
